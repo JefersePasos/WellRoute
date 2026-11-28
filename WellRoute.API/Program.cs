@@ -12,6 +12,7 @@ using WellRoute.Arquitecture.Security;
 using WellRoute.Arquitecture.Usuarios;
 using WellRoute.DataAccess.Context;
 using Microsoft.AspNetCore.Authorization;
+using WellRoute.API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +43,9 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IContextoSolicitud, ContextoSolicitud>();
 builder.Services.AddScoped<IAuditoriaService, AuditoriaService>();
 
+builder.Services.AddScoped<IValidadorSesion, ValidadorSesion>();
+builder.Services.AddScoped<EventosJwt>();
+
 var jwt = builder.Configuration.GetSection(JwtOptions.Seccion).Get<JwtOptions>() ?? new JwtOptions();
 
 if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
@@ -52,7 +56,8 @@ if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 	.AddJwtBearer(options =>
 	{
-		options.MapInboundClaims = false;
+        options.EventsType = typeof(EventosJwt);
+        options.MapInboundClaims = false;
 		options.TokenValidationParameters = new TokenValidationParameters
 		{
 			ValidateIssuer = true,
@@ -79,6 +84,8 @@ builder.Services.AddAuthorization(opciones =>
 			.RequireAuthenticatedUser()
 			.RequireClaim(ClaimNombres.DebeCambiarContrasena, "true"));
 	});
+
+
 
 // Add services to the container.
 builder.Services.AddControllers();

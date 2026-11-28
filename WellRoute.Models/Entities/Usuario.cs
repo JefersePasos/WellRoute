@@ -36,5 +36,8 @@ namespace WellRoute.Models.Entities
 
 		// Relación: Un Usuario puede tener muchos Usuario_Rol
 		public ICollection<Usuario_Rol> UsuarioRoles { get; set; } = new List<Usuario_Rol>();
-	}
+        
+		// Cambia cuando deben invalidarse las sesiones anteriores de esta cuenta.
+        public string SelloSeguridad { get; set; } = Guid.NewGuid().ToString();
+    }
 }
