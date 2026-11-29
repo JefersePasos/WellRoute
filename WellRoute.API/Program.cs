@@ -12,6 +12,9 @@ using WellRoute.Arquitecture.Security;
 using WellRoute.Arquitecture.Usuarios;
 using WellRoute.DataAccess.Context;
 using Microsoft.AspNetCore.Authorization;
+using System.Net.Http.Headers;
+using Microsoft.Extensions.Options;
+using WellRoute.Arquitecture.Paises;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -84,6 +87,50 @@ builder.Services.AddAuthorization(opciones =>
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Configuración de REST Countries.
+builder.Services.Configure<RestCountriesOptions>(
+    builder.Configuration.GetSection(RestCountriesOptions.Seccion));
+
+// Caché compartida por las instancias del cliente.
+builder.Services.AddMemoryCache();
+
+// Cliente HTTP dedicado al proveedor externo.
+builder.Services.AddHttpClient<IPaisService, RestCountriesClient>(
+    (servicios, cliente) =>
+    {
+        var configuracion = servicios
+            .GetRequiredService<IOptions<RestCountriesOptions>>()
+            .Value;
+
+        var direccion = configuracion.BaseUrl.TrimEnd('/') + "/";
+
+        if (!Uri.TryCreate(
+                direccion,
+                UriKind.Absolute,
+                out var baseUrl) ||
+            baseUrl.Scheme != Uri.UriSchemeHttps)
+        {
+            throw new InvalidOperationException(
+                "RestCountries:BaseUrl debe ser una dirección HTTPS válida.");
+        }
+
+        cliente.BaseAddress = baseUrl;
+
+        cliente.Timeout = TimeSpan.FromSeconds(
+            Math.Clamp(configuracion.TimeoutSegundos, 1, 10));
+
+        cliente.DefaultRequestHeaders.Accept.Add(
+            new MediaTypeWithQualityHeaderValue("application/json"));
+
+        if (!string.IsNullOrWhiteSpace(configuracion.ApiKey))
+        {
+            cliente.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue(
+                    "Bearer",
+                    configuracion.ApiKey.Trim());
+        }
+    });
 
 var app = builder.Build();
 

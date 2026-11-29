@@ -121,6 +121,38 @@ dotnet tool install --global dotnet-ef
 
 Cada integrante deberá obtener sus propias API keys para los servicios utilizados (YouTube Data API, Google Places, OpenWeatherMap, Unsplash, TikTok API, Viator/GetYourGuide, etc.) y colocarlas en un archivo de configuración local o en `user-secrets`, que **no se debe subir al repositorio** (ver `.gitignore`).
 
+### Información del país con REST Countries
+
+La ficha de un destino consulta REST Countries v5 para mostrar
+bandera, capitales, idiomas, monedas y región de su país.
+
+Cada integrante debe configurar una clave propia en la API.
+Desde la raíz del repositorio, ejecutar:
+
+```powershell
+dotnet user-secrets set "RestCountries:ApiKey" "TU_CLAVE" --project WellRoute.API
+```
+
+Reemplazar `TU_CLAVE` por una clave válida de REST Countries.
+La clave real debe permanecer en los secretos de usuario y no
+debe incluirse en este README ni en archivos del repositorio.
+
+El endpoint de WellRoute es:
+
+```http
+GET /api/destinos/{id}/pais
+```
+
+Reemplazar `{id}` por el identificador de un destino activo.
+
+Las consultas exitosas se almacenan temporalmente en memoria,
+durante seis horas con la configuración predeterminada.
+
+Si el proveedor no está disponible, la ficha conserva los datos
+locales y muestra un aviso en la sección del país.
+
+Esta integración no requiere migraciones adicionales.
+
 ## 👥 Integrantes del grupo
 
 - Deyvin Pasos
