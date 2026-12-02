@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellRoute.API.Authorization;
 using WellRoute.Arquitecture.Destinos;
+using WellRoute.Arquitecture.Noticias;
 using WellRoute.Arquitecture.Paises;
 using WellRoute.Models.Dtos;
 
@@ -13,13 +14,16 @@ namespace WellRoute.API.Controllers
     {
         private readonly IDestinoService _destinos;
         private readonly IPaisService _paises;
+        private readonly INoticiaService _noticias;
 
         public DestinosController(
             IDestinoService destinos,
-            IPaisService paises)
+            IPaisService paises,
+            INoticiaService noticias)
         {
             _destinos = destinos;
             _paises = paises;
+            _noticias = noticias;
         }
 
         // ---------- Público: portada y ficha ----------
@@ -84,6 +88,35 @@ namespace WellRoute.API.Controllers
                             "La información del país no está disponible en este momento."
                     })
             };
+        }
+
+        // Noticias recientes y artículos de viaje de un destino activo.
+        [AllowAnonymous]
+        [HttpGet("{id:int}/noticias")]
+        public async Task<IActionResult> ObtenerNoticias(
+            int id,
+            CancellationToken ct)
+        {
+            var destino = await _destinos.ObtenerPublicoAsync(id, ct);
+
+            if (destino.Estado != EstadoOperacion.Exitoso)
+            {
+                return this.ToActionResult(destino);
+            }
+
+            var resultado = await _noticias.ObtenerAsync(
+                destino.Datos!.Nombre,
+                ct);
+
+            return resultado.Estado == EstadoConsultaNoticias.Exitoso
+                ? Ok(resultado.Datos)
+                : StatusCode(
+                    StatusCodes.Status503ServiceUnavailable,
+                    new
+                    {
+                        mensaje =
+                            "Las noticias no están disponibles en este momento."
+                    });
         }
 
         // ---------- Gestión: incluye inactivos ----------
