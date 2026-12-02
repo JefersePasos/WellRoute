@@ -26,8 +26,15 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        // La información externa es complementaria.
-        var respuestaPais = await api.ObtenerPaisDestinoAsync(id, ct);
+        // La información externa es complementaria. Se piden a la vez
+        // para que la ficha no espere una consulta tras otra.
+        var tareaPais = api.ObtenerPaisDestinoAsync(id, ct);
+        var tareaNoticias = api.ObtenerNoticiasDestinoAsync(id, ct);
+
+        await Task.WhenAll(tareaPais, tareaNoticias);
+
+        var respuestaPais = await tareaPais;
+        var respuestaNoticias = await tareaNoticias;
 
         var pais = respuestaPais.Exitosa
             ? respuestaPais.Datos
@@ -64,7 +71,15 @@ public sealed class DestinosController(AdminApiClient api) : Controller
 
             ErrorPais = pais is null
                 ? "Información del país no disponible en este momento."
-                : null
+                : null,
+
+            Noticias = respuestaNoticias.Exitosa
+                ? respuestaNoticias.Datos
+                : null,
+
+            ErrorNoticias = respuestaNoticias.Exitosa
+                ? null
+                : "Las noticias no están disponibles en este momento."
         });
     }
 }

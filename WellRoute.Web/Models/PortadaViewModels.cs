@@ -50,4 +50,9 @@ public sealed class DestinoFichaViewModel
     public PaisInfoDto? Pais { get; init; }
 
     public string? ErrorPais { get; init; }
+
+    // Será null cuando no se puedan obtener las noticias.
+    public NoticiasDestinoDto? Noticias { get; init; }
+
+    public string? ErrorNoticias { get; init; }
 }

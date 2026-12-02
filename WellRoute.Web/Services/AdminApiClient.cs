@@ -57,6 +57,9 @@ public sealed class AdminApiClient(HttpClient http)
     public Task<RespuestaApi<PaisInfoDto>> ObtenerPaisDestinoAsync(int id, CancellationToken ct) => 
         EnviarAsync<PaisInfoDto>(HttpMethod.Get,$"api/destinos/{id}/pais", null, null, ct);
 
+    public Task<RespuestaApi<NoticiasDestinoDto>> ObtenerNoticiasDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<NoticiasDestinoDto>(HttpMethod.Get, $"api/destinos/{id}/noticias", null, null, ct);
+
     public Task<RespuestaApi<List<DestinoListaDto>>> ListarDestinosGestionAsync(string token, CancellationToken ct) =>
         EnviarAsync<List<DestinoListaDto>>(HttpMethod.Get, "api/destinos/gestion", token, null, ct);
 

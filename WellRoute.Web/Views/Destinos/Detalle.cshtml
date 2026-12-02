@@ -121,6 +121,97 @@
     </div>
 </section>
 
+<section class="card my-4" aria-labelledby="titulo-noticias">
+    <div class="card-body">
+        <h2 id="titulo-noticias" class="h4 mb-3">
+            Noticias del destino
+        </h2>
+
+        @if (Model.Noticias is { } noticias)
+        {
+            if (noticias.Noticias.Count > 0)
+            {
+                <ul class="list-unstyled mb-3">
+                    @foreach (var noticia in noticias.Noticias)
+                    {
+                        <li class="d-flex gap-3 mb-3">
+                            @if (!string.IsNullOrWhiteSpace(noticia.ImagenUrl))
+                            {
+                                <img src="@noticia.ImagenUrl"
+                                     alt=""
+                                     width="96"
+                                     height="64"
+                                     style="object-fit: cover;"
+                                     loading="lazy"
+                                     referrerpolicy="no-referrer" />
+                            }
+
+                            <div>
+                                <a href="@noticia.Url"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="fw-semibold">
+                                    @noticia.Titulo
+                                </a>
+
+                                <div class="small text-muted">
+                                    @noticia.Fuente
+                                    @if (noticia.FechaPublicacionUtc is { } fecha)
+                                    {
+                                        <span>· @fecha.ToString("dd/MM/yyyy")</span>
+                                    }
+                                </div>
+
+                                @if (!string.IsNullOrWhiteSpace(noticia.Resumen))
+                                {
+                                    <p class="small mb-0">@noticia.Resumen</p>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="mb-3">
+                    No encontramos noticias recientes sobre este destino.
+                </p>
+            }
+
+            @if (noticias.ProveedoresNoDisponibles.Count > 0)
+            {
+                <p class="small text-muted">
+                    No respondieron en este momento:
+                    @(string.Join(", ", noticias.ProveedoresNoDisponibles)).
+                </p>
+            }
+
+            <p class="small text-muted mb-0">
+                Fuentes:
+                <a href="https://newsdata.io/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    NewsData.io
+                </a>
+                y
+                <a href="https://www.theguardian.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    The Guardian
+                </a>.
+                Consultado por WellRoute:
+                @noticias.FechaConsultaUtc.ToString("dd/MM/yyyy HH:mm") UTC.
+            </p>
+        }
+        else
+        {
+            <div class="alert alert-secondary mb-0">
+                @Model.ErrorNoticias
+            </div>
+        }
+    </div>
+</section>
+
 <div class="d-flex flex-wrap gap-2">
     @if (!string.IsNullOrWhiteSpace(destino.VideoUrl))
     {

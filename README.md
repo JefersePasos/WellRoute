@@ -35,6 +35,7 @@ La idea central es responder a la pregunta: **"Quiero ir a París, ¿y ahora qu�
 | Actividades | Tours, experiencias y cosas que hacer | GetYourGuide / Viator API |
 | Compra de entradas | Boletos a atracciones (ej. Torre Eiffel, Coliseo) | Viator API / Tiqets API |
 | Presupuesto de viaje | Conversión de moneda para estimar gastos | ExchangeRate API |
+| Noticias del destino | Noticias recientes y artículos de viaje sobre el destino | NewsData.io / The Guardian Open Platform |
 
 ## ✨ Funcionalidades principales
 
@@ -150,6 +151,43 @@ durante seis horas con la configuración predeterminada.
 
 Si el proveedor no está disponible, la ficha conserva los datos
 locales y muestra un aviso en la sección del país.
+
+Esta integración no requiere migraciones adicionales.
+
+### Noticias del destino con NewsData.io y The Guardian
+
+La ficha de un destino muestra noticias recientes (NewsData.io) y
+artículos de viaje (sección *travel* de The Guardian) sobre el destino.
+Se buscan por el nombre del destino, con y sin tildes.
+
+Cada integrante debe obtener una clave propia en
+[newsdata.io](https://newsdata.io/) y en
+[open-platform.theguardian.com](https://open-platform.theguardian.com/access/)
+y guardarlas en los secretos de usuario de la API.
+Desde la raíz del repositorio, ejecutar:
+
+```powershell
+dotnet user-secrets set "NewsData:ApiKey" "TU_CLAVE" --project WellRoute.API
+dotnet user-secrets set "Guardian:ApiKey" "TU_CLAVE" --project WellRoute.API
+```
+
+Las claves reales deben permanecer en los secretos de usuario y no
+deben incluirse en este README ni en archivos del repositorio.
+
+El endpoint de WellRoute es:
+
+```http
+GET /api/destinos/{id}/noticias
+```
+
+Los planes gratuitos tienen cupo diario limitado, por eso las consultas
+exitosas se guardan en memoria (una hora para NewsData.io y dos horas
+para The Guardian con la configuración predeterminada). Las secciones
+`NewsData` y `Guardian` de `appsettings.json` permiten cambiar la URL,
+el tiempo de espera, la caché y la cantidad de noticias.
+
+Si un proveedor falla, se muestran las noticias del otro. Si fallan los
+dos, la ficha conserva sus datos locales y muestra un aviso.
 
 Esta integración no requiere migraciones adicionales.
 
