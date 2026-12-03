@@ -1,94 +1,93 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Authentication
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WellRoute.Web</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>@ViewData["Title"] · WellRoute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/destinos.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WellRoute.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WellRoute.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        @if (User.IsInRole("Administrador") || User.IsInRole("Editor"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" href="/Admin/Destinos/Index">Gestión de destinos</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Administrador"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Roles" asp-action="Index">Roles</a>
-                            </li>
-                        }
-                    </ul>
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <a asp-controller="Favoritos" asp-action="Index" class="btn btn-outline-danger">
-                                Mis favoritos
-                            </a>
-                            <a asp-controller="Cuenta" asp-action="Perfil" class="btn btn-outline-primary">
-                                Mi cuenta
-                            </a>
-                            <form asp-controller="Cuenta" asp-action="CerrarSesion"
-                                  method="post" asp-antiforgery="true">
-                                <button type="submit" class="btn btn-outline-secondary">Cerrar sesión</button>
-                            </form>
-                        </div>
-                    }
-                    else
-                    {
-                        <a asp-controller="Cuenta" asp-action="Login" class="btn btn-primary">
-                            Iniciar sesión
-                        </a>
-                    }
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @if (TempData["Mensaje"] is string mensajeOk)
-            {
-                <div class="alert alert-success" role="alert">@mensajeOk</div>
-            }
-            @if (TempData["Error"] is string mensajeError)
-            {
-                <div class="alert alert-danger" role="alert">@mensajeError</div>
-            }
-            @RenderBody()
-        </main>
-    </div>
+    @await Html.PartialAsync("_Iconos")
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WellRoute.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <header class="app-nav">
+        <div class="app-nav-in">
+            <a class="logo" asp-controller="Home" asp-action="Index">
+                <span class="mark">
+                    <svg class="i" aria-hidden="true"><use href="#i-compass" /></svg>
+                </span>
+                WellRoute
+            </a>
+
+            <nav class="links" aria-label="Principal">
+                <a asp-controller="Home" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "on" : "")">Destinos</a>
+                <a asp-controller="Home" asp-action="Privacy">Privacidad</a>
+                @if (User.IsInRole("Administrador") || User.IsInRole("Editor"))
+                {
+                    <a href="/Admin/Destinos/Index">Gestión de destinos</a>
+                }
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-controller="Usuarios" asp-action="Index">Usuarios</a>
+                    <a asp-controller="Roles" asp-action="Index">Roles</a>
+                }
+            </nav>
+
+            <div class="acct">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Favoritos" asp-action="Index" class="btn ghost sm">
+                        <svg class="i" aria-hidden="true"><use href="#i-bookmark" /></svg>
+                        Mis favoritos
+                    </a>
+                    <a asp-controller="Cuenta" asp-action="Perfil" class="btn ghost sm">
+                        <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+                        Mi cuenta
+                    </a>
+                    <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" asp-antiforgery="true" class="m-0">
+                        <button type="submit" class="btn ghost sm">Cerrar sesión</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Cuenta" asp-action="Login" class="btn primary sm">Iniciar sesión</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        @if (TempData["Mensaje"] is string mensajeOk)
+        {
+            <div class="alerta ok" role="status">
+                <svg class="i" aria-hidden="true"><use href="#i-check" /></svg>
+                <span>@mensajeOk</span>
+            </div>
+        }
+        @if (TempData["Error"] is string mensajeError)
+        {
+            <div class="alerta error" role="alert">
+                <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+                <span>@mensajeError</span>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <div class="row wrap gap-3">
+            <span class="grow">© 2026 WellRoute · Proyecto SC-701</span>
+            <a asp-controller="Home" asp-action="Privacy">Privacidad</a>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
