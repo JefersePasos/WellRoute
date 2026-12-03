@@ -4,6 +4,7 @@
     var destino = Model.Destino;
     ViewData["Title"] = destino.Nombre;
     var retorno = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
 }
 
 <a asp-controller="Home"
@@ -121,7 +122,7 @@
     </div>
 </section>
 
-<div class="d-flex flex-wrap gap-2">
+<div class="d-flex flex-wrap gap-2 mb-4">
     @if (!string.IsNullOrWhiteSpace(destino.VideoUrl))
     {
         <a href="@destino.VideoUrl"
@@ -159,3 +160,115 @@
         </form>
     }
 </div>
+
+@* ---------- Clima ---------- *@
+<section class="mb-4">
+    <h2 class="h4">El clima del viajero</h2>
+
+    @if (Model.Clima is null)
+    {
+        <p class="text-muted">El clima no está disponible por ahora.</p>
+    }
+    else
+    {
+        var clima = Model.Clima;
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-baseline gap-3">
+                    <span class="display-5">@(clima.Actual.Temperatura?.ToString("0", es) ?? "-")&deg;C</span>
+                    <span class="fs-5">@clima.Actual.Descripcion</span>
+                </div>
+                <div class="text-muted">
+                    Ahora en @clima.Lugar
+                    @if (clima.Actual.SensacionTermica is double sensacion)
+                    {
+                        <text> &middot; Sensación @sensacion.ToString("0", es)&deg;C</text>
+                    }
+                    @if (clima.Actual.Humedad is double humedad)
+                    {
+                        <text> &middot; Humedad @humedad.ToString("0", es)%</text>
+                    }
+                    @if (clima.Actual.VientoKmH is double viento)
+                    {
+                        <text> &middot; Viento @viento.ToString("0", es) km/h</text>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-5 g-2">
+            @foreach (var dia in clima.Pronostico)
+            {
+                <div class="col">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-2">
+                            <div class="fw-semibold">@dia.Fecha.ToString("ddd d MMM", es)</div>
+                            <div>@dia.Descripcion</div>
+                            <div>
+                                @(dia.Maxima?.ToString("0", es) ?? "-")&deg; /
+                                <span class="text-muted">@(dia.Minima?.ToString("0", es) ?? "-")&deg;</span>
+                            </div>
+                            @if (dia.ProbabilidadLluvia is double lluvia)
+                            {
+                                <small class="text-muted">Lluvia @lluvia.ToString("0", es)%</small>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <small class="text-muted d-block mt-2">
+            Datos del clima:
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
+            (CC BY 4.0).
+        </small>
+    }
+</section>
+
+@* ---------- Lugares icónicos ---------- *@
+<section class="mb-4">
+    <h2 class="h4">Lugares cercanos para conocer</h2>
+
+    @if (Model.Lugares is null)
+    {
+        <p class="text-muted">Los lugares cercanos no están disponibles por ahora.</p>
+    }
+    else if (Model.Lugares.Count == 0)
+    {
+        <p class="text-muted">No encontramos lugares de interés registrados cerca de este destino.</p>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+            @foreach (var lugar in Model.Lugares)
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        @if (!string.IsNullOrEmpty(lugar.MiniaturaUrl))
+                        {
+                            <img class="card-img-top lugar-foto" src="@lugar.MiniaturaUrl" alt="@lugar.Titulo"
+                                 loading="lazy" referrerpolicy="no-referrer" />
+                        }
+                        <div class="card-body">
+                            <h3 class="h6 card-title">@lugar.Titulo</h3>
+                            @if (!string.IsNullOrWhiteSpace(lugar.Descripcion))
+                            {
+                                <p class="card-text small text-muted">@lugar.Descripcion</p>
+                            }
+                            <a href="@lugar.Url" target="_blank" rel="noopener noreferrer"
+                               class="small stretched-link">Leer más en Wikipedia</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <small class="text-muted d-block mt-2">
+            Lugares: artículos de
+            <a href="https://es.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+            (CC BY-SA).
+        </small>
+    }
+</section>

@@ -26,8 +26,16 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        // La información externa es complementaria.
-        var respuestaPais = await api.ObtenerPaisDestinoAsync(id, ct);
+        // La información externa es complementaria: se pide en paralelo para no hacer esperar
+        // de más a quien abre la ficha, y si una falla las demás secciones siguen funcionando.
+        var climaTarea = api.ObtenerClimaDestinoAsync(id, ct);
+        var lugaresTarea = api.ObtenerLugaresDestinoAsync(id, ct);
+        var paisTarea = api.ObtenerPaisDestinoAsync(id, ct);
+        await Task.WhenAll(climaTarea, lugaresTarea, paisTarea);
+
+        var clima = await climaTarea;
+        var lugares = await lugaresTarea;
+        var respuestaPais = await paisTarea;
 
         var pais = respuestaPais.Exitosa
             ? respuestaPais.Datos
@@ -60,6 +68,8 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             Destino = respuesta.Datos,
             PuedeFavoritos = puedeFavoritos,
             EsFavorito = esFavorito,
+            Clima = clima.Exitosa ? clima.Datos : null,
+            Lugares = lugares.Exitosa ? lugares.Datos : null,
             Pais = pais,
 
             ErrorPais = pais is null

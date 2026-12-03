@@ -76,6 +76,13 @@ public sealed class AdminApiClient(HttpClient http)
         EnviarAsync<bool>(HttpMethod.Post,
             $"api/destinos/{id}/{(activo ? "activar" : "desactivar")}", token, null, ct);
 
+    // ---------- Ficha: datos de APIs externas (públicos) ----------
+    public Task<RespuestaApi<ClimaDto>> ObtenerClimaDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<ClimaDto>(HttpMethod.Get, $"api/destinos/{id}/clima", null, null, ct);
+
+    public Task<RespuestaApi<List<LugarDto>>> ObtenerLugaresDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<List<LugarDto>>(HttpMethod.Get, $"api/destinos/{id}/lugares", null, null, ct);
+
     // ---------- Favoritos ----------
     public Task<RespuestaApi<List<DestinoListaDto>>> ListarFavoritosAsync(string token, CancellationToken ct) =>
         EnviarAsync<List<DestinoListaDto>>(HttpMethod.Get, "api/favoritos", token, null, ct);
