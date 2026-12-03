@@ -7,9 +7,16 @@
     var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
 }
 
-<a asp-controller="Home" asp-action="Index" class="btn btn-link px-0 mb-2">&larr; Volver a los destinos</a>
+<a asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-link px-0 mb-2">
+    &larr; Volver a los destinos
+</a>
 
-<img class="destino-portada mb-3" src="@destino.ImagenUrl" alt="@destino.Nombre" referrerpolicy="no-referrer" />
+<img class="destino-portada mb-3"
+     src="@destino.ImagenUrl"
+     alt="@destino.Nombre"
+     referrerpolicy="no-referrer" />
 
 <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
     <h1 class="mb-0">@destino.Nombre</h1>
@@ -20,22 +27,135 @@
 
 <p style="white-space: pre-line;">@destino.Descripcion</p>
 
+<section class="card my-4" aria-labelledby="titulo-pais">
+    <div class="card-body">
+        <h2 id="titulo-pais" class="h4 mb-3">
+            Información del país
+        </h2>
+
+        @if (Model.Pais is { } pais)
+        {
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                @if (!string.IsNullOrWhiteSpace(pais.BanderaUrl))
+                {
+                    <img src="@pais.BanderaUrl"
+                         alt="Bandera de @pais.Nombre"
+                         width="96"
+                         height="64"
+                         style="object-fit: contain;"
+                         loading="lazy"
+                         referrerpolicy="no-referrer" />
+                }
+
+                <div>
+                    <h3 class="h5 mb-1">@pais.Nombre</h3>
+                    <span class="text-muted">
+                        Código del país: @pais.CodigoIso2
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h3 class="h6">Capitales</h3>
+
+                    <p>
+                        @(pais.Capitales.Count > 0
+                            ? string.Join(", ", pais.Capitales)
+                            : "No disponible")
+                    </p>
+
+                    <h3 class="h6">Idiomas</h3>
+
+                    <p>
+                        @(pais.Idiomas.Count > 0
+                            ? string.Join(", ", pais.Idiomas)
+                            : "No disponible")
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <h3 class="h6">Monedas</h3>
+
+                    @if (pais.Monedas.Count > 0)
+                    {
+                        <ul class="mb-3">
+                            @foreach (var moneda in pais.Monedas)
+                            {
+                                <li>
+                                    @moneda.Nombre (@moneda.Codigo)
+                                    @moneda.Simbolo
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p>No disponible</p>
+                    }
+
+                    <h3 class="h6">Región</h3>
+                    <p>@(pais.Region ?? "No disponible")</p>
+
+                    <h3 class="h6">Subregión</h3>
+                    <p>@(pais.Subregion ?? "No disponible")</p>
+                </div>
+            </div>
+
+            <p class="small text-muted mb-0">
+                Fuente:
+                <a href="https://restcountries.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    REST Countries
+                </a>.
+                Consultado por WellRoute:
+                @pais.FechaConsultaUtc.ToString("dd/MM/yyyy HH:mm") UTC.
+            </p>
+        }
+        else
+        {
+            <div class="alert alert-secondary mb-0">
+                @Model.ErrorPais
+            </div>
+        }
+    </div>
+</section>
+
 <div class="d-flex flex-wrap gap-2 mb-4">
     @if (!string.IsNullOrWhiteSpace(destino.VideoUrl))
     {
-        <a href="@destino.VideoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
+        <a href="@destino.VideoUrl"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline-primary">
             Ver video informativo
         </a>
     }
 
     @if (Model.PuedeFavoritos)
     {
-        <form asp-controller="Favoritos" asp-action="Alternar" method="post">
-            <input type="hidden" name="destinoId" value="@destino.DestinoID" />
-            <input type="hidden" name="agregar" value="@((!Model.EsFavorito).ToString().ToLowerInvariant())" />
-            <input type="hidden" name="returnUrl" value="@retorno" />
-            <button type="submit" class="btn @(Model.EsFavorito ? "btn-danger" : "btn-outline-danger")">
-                @(Model.EsFavorito ? "♥ En tus favoritos (quitar)" : "♡ Guardar en favoritos")
+        <form asp-controller="Favoritos"
+              asp-action="Alternar"
+              method="post">
+
+            <input type="hidden"
+                   name="destinoId"
+                   value="@destino.DestinoID" />
+
+            <input type="hidden"
+                   name="agregar"
+                   value="@((!Model.EsFavorito).ToString().ToLowerInvariant())" />
+
+            <input type="hidden"
+                   name="returnUrl"
+                   value="@retorno" />
+
+            <button type="submit"
+                    class="btn @(Model.EsFavorito ? "btn-danger" : "btn-outline-danger")">
+                @(Model.EsFavorito
+                    ? "♥ En tus favoritos (quitar)"
+                    : "♡ Guardar en favoritos")
             </button>
         </form>
     }

@@ -13,6 +13,10 @@ using WellRoute.Arquitecture.Security;
 using WellRoute.Arquitecture.Usuarios;
 using WellRoute.DataAccess.Context;
 using Microsoft.AspNetCore.Authorization;
+using System.Net.Http.Headers;
+using Microsoft.Extensions.Options;
+using WellRoute.Arquitecture.Paises;
+using WellRoute.API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,6 +76,9 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IContextoSolicitud, ContextoSolicitud>();
 builder.Services.AddScoped<IAuditoriaService, AuditoriaService>();
 
+builder.Services.AddScoped<IValidadorSesion, ValidadorSesion>();
+builder.Services.AddScoped<EventosJwt>();
+
 var jwt = builder.Configuration.GetSection(JwtOptions.Seccion).Get<JwtOptions>() ?? new JwtOptions();
 
 if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
@@ -82,7 +89,8 @@ if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 	.AddJwtBearer(options =>
 	{
-		options.MapInboundClaims = false;
+        options.EventsType = typeof(EventosJwt);
+        options.MapInboundClaims = false;
 		options.TokenValidationParameters = new TokenValidationParameters
 		{
 			ValidateIssuer = true,
@@ -110,10 +118,56 @@ builder.Services.AddAuthorization(opciones =>
 			.RequireClaim(ClaimNombres.DebeCambiarContrasena, "true"));
 	});
 
+
+
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Configuración de REST Countries.
+builder.Services.Configure<RestCountriesOptions>(
+    builder.Configuration.GetSection(RestCountriesOptions.Seccion));
+
+// Caché compartida por las instancias del cliente.
+builder.Services.AddMemoryCache();
+
+// Cliente HTTP dedicado al proveedor externo.
+builder.Services.AddHttpClient<IPaisService, RestCountriesClient>(
+    (servicios, cliente) =>
+    {
+        var configuracion = servicios
+            .GetRequiredService<IOptions<RestCountriesOptions>>()
+            .Value;
+
+        var direccion = configuracion.BaseUrl.TrimEnd('/') + "/";
+
+        if (!Uri.TryCreate(
+                direccion,
+                UriKind.Absolute,
+                out var baseUrl) ||
+            baseUrl.Scheme != Uri.UriSchemeHttps)
+        {
+            throw new InvalidOperationException(
+                "RestCountries:BaseUrl debe ser una dirección HTTPS válida.");
+        }
+
+        cliente.BaseAddress = baseUrl;
+
+        cliente.Timeout = TimeSpan.FromSeconds(
+            Math.Clamp(configuracion.TimeoutSegundos, 1, 10));
+
+        cliente.DefaultRequestHeaders.Accept.Add(
+            new MediaTypeWithQualityHeaderValue("application/json"));
+
+        if (!string.IsNullOrWhiteSpace(configuracion.ApiKey))
+        {
+            cliente.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue(
+                    "Bearer",
+                    configuracion.ApiKey.Trim());
+        }
+    });
 
 var app = builder.Build();
 

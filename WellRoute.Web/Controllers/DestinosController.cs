@@ -10,8 +10,11 @@ namespace WellRoute.Web.Controllers;
 public sealed class DestinosController(AdminApiClient api) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Detalle(int id, CancellationToken ct)
+    public async Task<IActionResult> Detalle(
+        int id,
+        CancellationToken ct)
     {
+        // Primero se obtiene el destino local.
         var respuesta = await api.ObtenerDestinoPublicoAsync(id, ct);
 
         if (!respuesta.Exitosa || respuesta.Datos is null)
@@ -19,27 +22,38 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             TempData["Error"] = respuesta.Estado == HttpStatusCode.NotFound
                 ? "Ese destino no existe o ya no está disponible."
                 : "No se pudo cargar el destino. Intenta de nuevo.";
+
             return RedirectToAction("Index", "Home");
         }
 
-        // Los datos externos se piden en paralelo para no hacer esperar de más a quien abre la ficha.
+        // La información externa es complementaria: se pide en paralelo para no hacer esperar
+        // de más a quien abre la ficha, y si una falla las demás secciones siguen funcionando.
         var climaTarea = api.ObtenerClimaDestinoAsync(id, ct);
         var lugaresTarea = api.ObtenerLugaresDestinoAsync(id, ct);
-        await Task.WhenAll(climaTarea, lugaresTarea);
+        var paisTarea = api.ObtenerPaisDestinoAsync(id, ct);
+        await Task.WhenAll(climaTarea, lugaresTarea, paisTarea);
 
         var clima = await climaTarea;
         var lugares = await lugaresTarea;
+        var respuestaPais = await paisTarea;
+
+        var pais = respuestaPais.Exitosa
+            ? respuestaPais.Datos
+            : null;
 
         var puedeFavoritos = false;
         var esFavorito = false;
 
+        // Se conserva el funcionamiento actual de favoritos.
         if (User.Identity?.IsAuthenticated == true)
         {
             var token = await HttpContext.GetTokenAsync("access_token");
 
             if (!string.IsNullOrEmpty(token))
             {
-                var favoritos = await api.ListarIdsFavoritosAsync(token, ct);
+                var favoritos = await api.ListarIdsFavoritosAsync(
+                    token,
+                    ct);
 
                 if (favoritos.Exitosa && favoritos.Datos is not null)
                 {
@@ -55,7 +69,12 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             PuedeFavoritos = puedeFavoritos,
             EsFavorito = esFavorito,
             Clima = clima.Exitosa ? clima.Datos : null,
-            Lugares = lugares.Exitosa ? lugares.Datos : null
+            Lugares = lugares.Exitosa ? lugares.Datos : null,
+            Pais = pais,
+
+            ErrorPais = pais is null
+                ? "Información del país no disponible en este momento."
+                : null
         });
     }
 }
