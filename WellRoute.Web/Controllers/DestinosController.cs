@@ -22,6 +22,14 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             return RedirectToAction("Index", "Home");
         }
 
+        // Los datos externos se piden en paralelo para no hacer esperar de más a quien abre la ficha.
+        var climaTarea = api.ObtenerClimaDestinoAsync(id, ct);
+        var lugaresTarea = api.ObtenerLugaresDestinoAsync(id, ct);
+        await Task.WhenAll(climaTarea, lugaresTarea);
+
+        var clima = await climaTarea;
+        var lugares = await lugaresTarea;
+
         var puedeFavoritos = false;
         var esFavorito = false;
 
@@ -45,7 +53,9 @@ public sealed class DestinosController(AdminApiClient api) : Controller
         {
             Destino = respuesta.Datos,
             PuedeFavoritos = puedeFavoritos,
-            EsFavorito = esFavorito
+            EsFavorito = esFavorito,
+            Clima = clima.Exitosa ? clima.Datos : null,
+            Lugares = lugares.Exitosa ? lugares.Datos : null
         });
     }
 }

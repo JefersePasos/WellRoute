@@ -6,6 +6,7 @@ using WellRoute.API;
 using WellRoute.Arquitecture.Auditoria;
 using WellRoute.Arquitecture.Auth;
 using WellRoute.Arquitecture.Destinos;
+using WellRoute.Arquitecture.Externas;
 using WellRoute.Arquitecture.Favoritos;
 using WellRoute.Arquitecture.Roles;
 using WellRoute.Arquitecture.Security;
@@ -36,6 +37,35 @@ builder.Services.AddScoped<IRolService, RolService>();
 // Destinos (portada y gestión)
 builder.Services.AddScoped<IDestinoService, DestinoService>();
 builder.Services.AddScoped<IFavoritoService, FavoritoService>();
+
+// APIs externas gratuitas y sin llave: ubicación y clima (Open-Meteo) y lugares cercanos (Wikipedia).
+// Wikimedia pide un User-Agent con datos de contacto; se puede cambiar en ApisExternas:UserAgent.
+builder.Services.AddMemoryCache();
+var userAgentExterno = builder.Configuration["ApisExternas:UserAgent"]
+	?? "WellRoute/1.0 (https://github.com/JefersePasos/WellRoute; proyecto academico SC-701)";
+
+builder.Services.AddHttpClient<IGeocodificacionService, GeocodificacionService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://geocoding-api.open-meteo.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<IClimaService, ClimaService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://api.open-meteo.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<ILugaresService, LugaresService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://es.wikipedia.org/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddScoped<IFichaExternaService, FichaExternaService>();
 
 // Historial de accesos y bitácora (issue #7)
 builder.Services.AddHttpContextAccessor();

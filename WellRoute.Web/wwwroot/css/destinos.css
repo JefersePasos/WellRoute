@@ -93,3 +93,8 @@
     object-fit: cover;
     border-radius: 0.35rem;
 }
+
+.lugar-foto {
+    height: 140px;
+    object-fit: cover;
+}
