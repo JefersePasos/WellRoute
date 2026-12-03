@@ -1,0 +1,95 @@
+﻿@model WellRoute.Web.Mock.MundoDemo
+
+@{
+    ViewData["Title"] = "Mi mundo";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    var n = Model.Visitados.Count;
+    var pct = n * 100.0 / Model.TotalPaises;
+}
+
+<div class="page-head">
+    <div>
+        <span class="eyebrow-ej">Tu historia, sobre el mapa</span>
+        <h1>Mi mundo</h1>
+        <p>Los lugares que ya son parte de ti, y todos los que quedan por descubrir.</p>
+    </div>
+    <span class="chip t-grey">Datos de ejemplo</span>
+</div>
+
+<div class="mundo-grid">
+    <section class="card sec">
+        <div class="row wrap gap-3" style="justify-content:space-between">
+            <h2 class="serif" style="font-size:22px">Un mundo por recorrer</h2>
+            <div class="legend">
+                <span><i style="background:var(--teal)"></i>Visitado</span>
+                <span><i class="borde"></i>Por visitar</span>
+            </div>
+        </div>
+
+        <div class="mapbox mt-3" role="img" aria-label="Mapa de ejemplo con los países visitados">
+            @foreach (var pais in Model.Visitados)
+            {
+                <span class="pin" title="@pais.Nombre"
+                      style="left:@pais.X.ToString("0.0", inv)%;top:@pais.Y.ToString("0.0", inv)%"></span>
+            }
+        </div>
+        <p class="muted mt-2" style="font-size:12px">Mapa de ejemplo: las posiciones son aproximadas.</p>
+
+        <div class="wish">
+            <b class="serif" style="font-size:18px">Por visitar</b>
+            <div class="row wrap gap-2 mt-2">
+                @foreach (var pais in Model.PorVisitar)
+                {
+                    <span class="chip t-primary">
+                        <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>@pais
+                    </span>
+                }
+            </div>
+        </div>
+    </section>
+
+    <aside class="side">
+        <section class="prog">
+            <span class="eyebrow-w">Cada país, una nueva historia.</span>
+            <div class="row" style="align-items:baseline;gap:8px">
+                <b class="serif" style="font-size:56px;line-height:1">@n</b>
+                <span class="serif">de @Model.TotalPaises</span>
+            </div>
+            <span>países visitados</span>
+            <div class="track"><i style="width:@pct.ToString("0.0", inv)%"></i></div>
+            <div class="row" style="justify-content:space-between">
+                <span style="font-size:13px">Has recorrido</span>
+                <b class="serif" style="font-size:20px;color:var(--sun)">@pct.ToString("0.0", es) %</b>
+            </div>
+        </section>
+
+        <section class="card sec">
+            <h2 style="font-size:20px">Por continente</h2>
+            @foreach (var c in Model.Continentes)
+            {
+                var ancho = Math.Min(100, Math.Max(4, c.Visitados * 100.0 / c.Total * 2.2));
+                <div class="cont-fila">
+                    <div class="row" style="justify-content:space-between">
+                        <span>@c.Nombre</span>
+                        <span><b>@c.Visitados</b> / @c.Total</span>
+                    </div>
+                    <div class="track"><i style="width:@ancho.ToString("0.0", inv)%"></i></div>
+                </div>
+            }
+        </section>
+
+        <section class="card sec">
+            <h2 style="font-size:20px">Visitados</h2>
+            <ul class="lista-simple">
+                @foreach (var pais in Model.Visitados)
+                {
+                    <li class="row" style="justify-content:space-between">
+                        <span>@pais.Nombre</span>
+                        <span class="muted">@pais.Fecha</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    </aside>
+</div>
