@@ -2,273 +2,262 @@
 
 @{
     var destino = Model.Destino;
+    var pais = Model.Pais;
     ViewData["Title"] = destino.Nombre;
     var retorno = $"{Context.Request.Path}{Context.Request.QueryString}";
     var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    var claseFondo = destino.Categoria switch
+    {
+        "Playa" => "ph-playa",
+        "Aventura" => "ph-aventura",
+        "Gastronomía" => "ph-gastronomia",
+        _ => "ph-cultura"
+    };
 }
 
-<a asp-controller="Home"
-   asp-action="Index"
-   class="btn btn-link px-0 mb-2">
-    &larr; Volver a los destinos
-</a>
+<nav class="crumbs" aria-label="Ruta de navegación">
+    <span class="row g6">
+        <a asp-controller="Home" asp-action="Index">Destinos</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@destino.Nombre</b>
+    </span>
+</nav>
 
-<img class="destino-portada mb-3"
-     src="@destino.ImagenUrl"
-     alt="@destino.Nombre"
-     referrerpolicy="no-referrer" />
-
-<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-    <h1 class="mb-0">@destino.Nombre</h1>
-    <span class="badge bg-primary">@destino.Categoria</span>
-</div>
-
-<p class="text-muted fs-5">@destino.Pais</p>
-
-<p style="white-space: pre-line;">@destino.Descripcion</p>
-
-<section class="card my-4" aria-labelledby="titulo-pais">
-    <div class="card-body">
-        <h2 id="titulo-pais" class="h4 mb-3">
-            Información del país
-        </h2>
-
-        @if (Model.Pais is { } pais)
-        {
-            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-                @if (!string.IsNullOrWhiteSpace(pais.BanderaUrl))
-                {
-                    <img src="@pais.BanderaUrl"
-                         alt="Bandera de @pais.Nombre"
-                         width="96"
-                         height="64"
-                         style="object-fit: contain;"
-                         loading="lazy"
-                         referrerpolicy="no-referrer" />
-                }
-
-                <div>
-                    <h3 class="h5 mb-1">@pais.Nombre</h3>
-                    <span class="text-muted">
-                        Código del país: @pais.CodigoIso2
-                    </span>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <h3 class="h6">Capitales</h3>
-
-                    <p>
-                        @(pais.Capitales.Count > 0
-                            ? string.Join(", ", pais.Capitales)
-                            : "No disponible")
-                    </p>
-
-                    <h3 class="h6">Idiomas</h3>
-
-                    <p>
-                        @(pais.Idiomas.Count > 0
-                            ? string.Join(", ", pais.Idiomas)
-                            : "No disponible")
-                    </p>
-                </div>
-
-                <div class="col-md-6">
-                    <h3 class="h6">Monedas</h3>
-
-                    @if (pais.Monedas.Count > 0)
-                    {
-                        <ul class="mb-3">
-                            @foreach (var moneda in pais.Monedas)
-                            {
-                                <li>
-                                    @moneda.Nombre (@moneda.Codigo)
-                                    @moneda.Simbolo
-                                </li>
-                            }
-                        </ul>
-                    }
-                    else
-                    {
-                        <p>No disponible</p>
-                    }
-
-                    <h3 class="h6">Región</h3>
-                    <p>@(pais.Region ?? "No disponible")</p>
-
-                    <h3 class="h6">Subregión</h3>
-                    <p>@(pais.Subregion ?? "No disponible")</p>
-                </div>
-            </div>
-
-            <p class="small text-muted mb-0">
-                Fuente:
-                <a href="https://restcountries.com/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    REST Countries
-                </a>.
-                Consultado por WellRoute:
-                @pais.FechaConsultaUtc.ToString("dd/MM/yyyy HH:mm") UTC.
-            </p>
-        }
-        else
-        {
-            <div class="alert alert-secondary mb-0">
-                @Model.ErrorPais
-            </div>
-        }
+<section class="ficha-hero ph @claseFondo">
+    @if (!string.IsNullOrWhiteSpace(destino.ImagenUrl))
+    {
+        <img src="@destino.ImagenUrl" alt="" referrerpolicy="no-referrer" />
+    }
+    <div class="ficha-hero-txt">
+        <span class="chip">@destino.Categoria</span>
+        <h1 class="serif">@destino.Nombre</h1>
+        <p>@destino.Pais</p>
     </div>
 </section>
 
-<div class="d-flex flex-wrap gap-2 mb-4">
-    @if (!string.IsNullOrWhiteSpace(destino.VideoUrl))
-    {
-        <a href="@destino.VideoUrl"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-outline-primary">
-            Ver video informativo
-        </a>
-    }
+<div class="ficha-grid">
+    <div class="col-main">
 
-    @if (Model.PuedeFavoritos)
-    {
-        <form asp-controller="Favoritos"
-              asp-action="Alternar"
-              method="post">
+        <section class="card sec">
+            <h2>Sobre el destino</h2>
+            <p class="pre-line">@destino.Descripcion</p>
+        </section>
 
-            <input type="hidden"
-                   name="destinoId"
-                   value="@destino.DestinoID" />
+        <section class="card sec" aria-labelledby="titulo-clima">
+            <h2 id="titulo-clima">El clima del viajero</h2>
 
-            <input type="hidden"
-                   name="agregar"
-                   value="@((!Model.EsFavorito).ToString().ToLowerInvariant())" />
-
-            <input type="hidden"
-                   name="returnUrl"
-                   value="@retorno" />
-
-            <button type="submit"
-                    class="btn @(Model.EsFavorito ? "btn-danger" : "btn-outline-danger")">
-                @(Model.EsFavorito
-                    ? "♥ En tus favoritos (quitar)"
-                    : "♡ Guardar en favoritos")
-            </button>
-        </form>
-    }
-</div>
-
-@* ---------- Clima ---------- *@
-<section class="mb-4">
-    <h2 class="h4">El clima del viajero</h2>
-
-    @if (Model.Clima is null)
-    {
-        <p class="text-muted">El clima no está disponible por ahora.</p>
-    }
-    else
-    {
-        var clima = Model.Clima;
-
-        <div class="card mb-3">
-            <div class="card-body">
-                <div class="d-flex flex-wrap align-items-baseline gap-3">
-                    <span class="display-5">@(clima.Actual.Temperatura?.ToString("0", es) ?? "-")&deg;C</span>
-                    <span class="fs-5">@clima.Actual.Descripcion</span>
-                </div>
-                <div class="text-muted">
-                    Ahora en @clima.Lugar
-                    @if (clima.Actual.SensacionTermica is double sensacion)
-                    {
-                        <text> &middot; Sensación @sensacion.ToString("0", es)&deg;C</text>
-                    }
-                    @if (clima.Actual.Humedad is double humedad)
-                    {
-                        <text> &middot; Humedad @humedad.ToString("0", es)%</text>
-                    }
-                    @if (clima.Actual.VientoKmH is double viento)
-                    {
-                        <text> &middot; Viento @viento.ToString("0", es) km/h</text>
-                    }
-                </div>
-            </div>
-        </div>
-
-        <div class="row row-cols-2 row-cols-md-5 g-2">
-            @foreach (var dia in clima.Pronostico)
+            @if (Model.Clima is null)
             {
-                <div class="col">
-                    <div class="card h-100 text-center">
-                        <div class="card-body p-2">
-                            <div class="fw-semibold">@dia.Fecha.ToString("ddd d MMM", es)</div>
+                <p class="muted">El clima no está disponible por ahora.</p>
+            }
+            else
+            {
+                var clima = Model.Clima;
+
+                <div class="clima-hero">
+                    <span class="clima-temp">@(clima.Actual.Temperatura?.ToString("0", es) ?? "-")°C</span>
+                    <div>
+                        <b>@clima.Actual.Descripcion</b>
+                        <small>
+                            Ahora en @clima.Lugar
+                            @if (clima.Actual.SensacionTermica is double sensacion)
+                            {
+                                <text> · Sensación @sensacion.ToString("0", es)°C</text>
+                            }
+                            @if (clima.Actual.Humedad is double humedad)
+                            {
+                                <text> · Humedad @humedad.ToString("0", es)%</text>
+                            }
+                            @if (clima.Actual.VientoKmH is double viento)
+                            {
+                                <text> · Viento @viento.ToString("0", es) km/h</text>
+                            }
+                        </small>
+                    </div>
+                </div>
+
+                <div class="dias">
+                    @foreach (var dia in clima.Pronostico)
+                    {
+                        <div class="dia">
+                            <b>@dia.Fecha.ToString("ddd d MMM", es)</b>
                             <div>@dia.Descripcion</div>
                             <div>
-                                @(dia.Maxima?.ToString("0", es) ?? "-")&deg; /
-                                <span class="text-muted">@(dia.Minima?.ToString("0", es) ?? "-")&deg;</span>
+                                @(dia.Maxima?.ToString("0", es) ?? "-")° /
+                                <span class="muted">@(dia.Minima?.ToString("0", es) ?? "-")°</span>
                             </div>
                             @if (dia.ProbabilidadLluvia is double lluvia)
                             {
-                                <small class="text-muted">Lluvia @lluvia.ToString("0", es)%</small>
+                                <small class="muted">Lluvia @lluvia.ToString("0", es)%</small>
                             }
                         </div>
-                    </div>
+                    }
                 </div>
+
+                <p class="aviso-ejemplo">
+                    Datos del clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0).
+                </p>
             }
-        </div>
+        </section>
 
-        <small class="text-muted d-block mt-2">
-            Datos del clima:
-            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
-            (CC BY 4.0).
-        </small>
-    }
-</section>
+        <section class="card sec" aria-labelledby="titulo-lugares">
+            <h2 id="titulo-lugares">Lugares cercanos para conocer</h2>
 
-@* ---------- Lugares icónicos ---------- *@
-<section class="mb-4">
-    <h2 class="h4">Lugares cercanos para conocer</h2>
-
-    @if (Model.Lugares is null)
-    {
-        <p class="text-muted">Los lugares cercanos no están disponibles por ahora.</p>
-    }
-    else if (Model.Lugares.Count == 0)
-    {
-        <p class="text-muted">No encontramos lugares de interés registrados cerca de este destino.</p>
-    }
-    else
-    {
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
-            @foreach (var lugar in Model.Lugares)
+            @if (Model.Lugares is null)
             {
-                <div class="col">
-                    <div class="card h-100">
-                        @if (!string.IsNullOrEmpty(lugar.MiniaturaUrl))
-                        {
-                            <img class="card-img-top lugar-foto" src="@lugar.MiniaturaUrl" alt="@lugar.Titulo"
-                                 loading="lazy" referrerpolicy="no-referrer" />
-                        }
-                        <div class="card-body">
-                            <h3 class="h6 card-title">@lugar.Titulo</h3>
-                            @if (!string.IsNullOrWhiteSpace(lugar.Descripcion))
+                <p class="muted">Los lugares cercanos no están disponibles por ahora.</p>
+            }
+            else if (Model.Lugares.Count == 0)
+            {
+                <p class="muted">No encontramos lugares de interés registrados cerca de este destino.</p>
+            }
+            else
+            {
+                <div class="lugares">
+                    @foreach (var lugar in Model.Lugares)
+                    {
+                        <article class="lugar">
+                            @if (!string.IsNullOrEmpty(lugar.MiniaturaUrl))
                             {
-                                <p class="card-text small text-muted">@lugar.Descripcion</p>
+                                <img src="@lugar.MiniaturaUrl" alt="" loading="lazy" referrerpolicy="no-referrer" />
                             }
-                            <a href="@lugar.Url" target="_blank" rel="noopener noreferrer"
-                               class="small stretched-link">Leer más en Wikipedia</a>
-                        </div>
+                            <div class="lugar-body">
+                                <h3>@lugar.Titulo</h3>
+                                @if (!string.IsNullOrWhiteSpace(lugar.Descripcion))
+                                {
+                                    <p>@lugar.Descripcion</p>
+                                }
+                                <a href="@lugar.Url" target="_blank" rel="noopener noreferrer">Leer más en Wikipedia</a>
+                            </div>
+                        </article>
+                    }
+                </div>
+                <p class="aviso-ejemplo">
+                    Lugares: artículos de <a href="https://es.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a> (CC BY-SA).
+                </p>
+            }
+        </section>
+
+        <section class="card sec" aria-labelledby="titulo-pais">
+            <h2 id="titulo-pais">Información del país</h2>
+
+            @if (pais is not null)
+            {
+                <div class="pais-head">
+                    @if (!string.IsNullOrWhiteSpace(pais.BanderaUrl))
+                    {
+                        <img src="@pais.BanderaUrl" alt="Bandera de @pais.Nombre" loading="lazy" referrerpolicy="no-referrer" />
+                    }
+                    <div>
+                        <b>@pais.Nombre</b>
+                        <div class="muted">Código: @pais.CodigoIso2</div>
                     </div>
                 </div>
-            }
-        </div>
 
-        <small class="text-muted d-block mt-2">
-            Lugares: artículos de
-            <a href="https://es.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>
-            (CC BY-SA).
-        </small>
-    }
-</section>
+                <dl class="facts">
+                    <div>
+                        <dt>Capitales</dt>
+                        <dd>@(pais.Capitales.Count > 0 ? string.Join(", ", pais.Capitales) : "No disponible")</dd>
+                    </div>
+                    <div>
+                        <dt>Idiomas</dt>
+                        <dd>@(pais.Idiomas.Count > 0 ? string.Join(", ", pais.Idiomas) : "No disponible")</dd>
+                    </div>
+                    <div>
+                        <dt>Monedas</dt>
+                        <dd>
+                            @(pais.Monedas.Count > 0
+                                ? string.Join(", ", pais.Monedas.Select(m => $"{m.Nombre} ({m.Codigo}) {m.Simbolo}".Trim()))
+                                : "No disponible")
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Región</dt>
+                        <dd>@(pais.Region ?? "No disponible") · @(pais.Subregion ?? "")</dd>
+                    </div>
+                </dl>
+
+                <p class="aviso-ejemplo">
+                    Fuente: <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">REST Countries</a>.
+                    Consultado por WellRoute: @pais.FechaConsultaUtc.ToString("dd/MM/yyyy HH:mm") UTC.
+                </p>
+            }
+            else
+            {
+                <div class="alerta neutral" role="status">@Model.ErrorPais</div>
+            }
+        </section>
+
+        <section class="card sec" aria-labelledby="titulo-actividades">
+            <h2 id="titulo-actividades">Qué hacer</h2>
+            <p class="sec-sub">Próximamente, con tours y experiencias de Viator / GetYourGuide.</p>
+
+            <div class="acts">
+                <article class="act">
+                    <span class="chip t-grey">Datos de ejemplo</span>
+                    <h3>Recorrido guiado a pie</h3>
+                    <p>Dos horas por los puntos más conocidos, con guía local.</p>
+                    <b>Desde 35 €</b>
+                </article>
+                <article class="act">
+                    <span class="chip t-grey">Datos de ejemplo</span>
+                    <h3>Clase de cocina local</h3>
+                    <p>Prepara un plato típico y compártelo al final.</p>
+                    <b>Desde 60 €</b>
+                </article>
+                <article class="act">
+                    <span class="chip t-grey">Datos de ejemplo</span>
+                    <h3>Excursión de medio día</h3>
+                    <p>Salida desde el centro, con transporte incluido.</p>
+                    <b>Desde 75 €</b>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <aside class="col-aside">
+        <section class="card sec">
+            <h2 style="font-size:20px">Tu viaje</h2>
+
+            @if (Model.PuedeFavoritos)
+            {
+                <form asp-controller="Favoritos" asp-action="Alternar" method="post" class="mb-3">
+                    <input type="hidden" name="destinoId" value="@destino.DestinoID" />
+                    <input type="hidden" name="agregar" value="@((!Model.EsFavorito).ToString().ToLowerInvariant())" />
+                    <input type="hidden" name="returnUrl" value="@retorno" />
+                    <button type="submit" class="btn block @(Model.EsFavorito ? "danger" : "ghost")">
+                        <svg class="i" aria-hidden="true"><use href="#i-bookmark" /></svg>
+                        @(Model.EsFavorito ? "En tus favoritos (quitar)" : "Guardar en favoritos")
+                    </button>
+                </form>
+            }
+            else
+            {
+                <p class="muted mb-3" style="font-size:14px">
+                    <a asp-controller="Cuenta" asp-action="Login">Inicia sesión</a> para guardar este destino en tus favoritos.
+                </p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(destino.VideoUrl))
+            {
+                <a href="@destino.VideoUrl" target="_blank" rel="noopener noreferrer" class="btn ghost block">
+                    Ver video informativo
+                    <svg class="i" aria-hidden="true"><use href="#i-ext" /></svg>
+                </a>
+            }
+        </section>
+
+        <section class="card sec">
+            <h2 style="font-size:20px">Presupuesto estimado</h2>
+            <p class="sec-sub">Ejemplo para dos personas, en euros.</p>
+
+            <div class="presu-row"><span>Vuelos</span><span>780 €</span></div>
+            <div class="presu-row"><span>Alojamiento (4 noches)</span><span>560 €</span></div>
+            <div class="presu-row"><span>Comida</span><span>215 €</span></div>
+            <div class="presu-row"><span>Transporte</span><span>120 €</span></div>
+            <div class="presu-row presu-total"><span>Total</span><span>1.675 €</span></div>
+
+            <p class="aviso-ejemplo">Datos de ejemplo. El cálculo real llegará con el módulo de presupuesto.</p>
+        </section>
+    </aside>
+</div>

@@ -4,46 +4,69 @@
     ViewData["Title"] = "Cambiar contraseña temporal";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <h1 class="mb-3">Cambia tu contraseña temporal</h1>
-        <p>Antes de continuar, define una contraseña nueva para tu cuenta.</p>
+<section class="cuenta-centro card sec">
+    <span class="icono-circulo" aria-hidden="true">
+        <svg class="i"><use href="#i-lock" /></svg>
+    </span>
 
-        <form asp-controller="Cuenta" asp-action="CambiarContrasena"
-              method="post" asp-antiforgery="true">
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <h1>Cambia tu contraseña temporal</h1>
+    <p class="muted">Antes de continuar, define una contraseña nueva para tu cuenta.</p>
 
-            <div class="mb-3">
-                <label asp-for="ContrasenaActual" class="form-label"></label>
-                <input asp-for="ContrasenaActual" type="password" class="form-control"
-                       autocomplete="current-password" />
-                <span asp-validation-for="ContrasenaActual" class="text-danger"></span>
-            </div>
+    <form asp-controller="Cuenta" asp-action="CambiarContrasena" method="post" asp-antiforgery="true" class="form-stack">
+        <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
 
-            <div class="mb-3">
-                <label asp-for="ContrasenaNueva" class="form-label"></label>
-                <input asp-for="ContrasenaNueva" type="password" class="form-control"
-                       autocomplete="new-password" />
-                <span asp-validation-for="ContrasenaNueva" class="text-danger"></span>
-            </div>
+        <div class="field">
+            <label asp-for="ContrasenaActual"></label>
+            <span class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                <input asp-for="ContrasenaActual" type="password" autocomplete="current-password" />
+                <button type="button" class="lnk mostrar-clave" aria-pressed="false">Mostrar</button>
+            </span>
+            <span asp-validation-for="ContrasenaActual" class="field-error"></span>
+        </div>
 
-            <div class="mb-3">
-                <label asp-for="Confirmacion" class="form-label"></label>
-                <input asp-for="Confirmacion" type="password" class="form-control"
-                       autocomplete="new-password" />
-                <span asp-validation-for="Confirmacion" class="text-danger"></span>
-            </div>
+        <div class="field">
+            <label asp-for="ContrasenaNueva"></label>
+            <span class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                <input asp-for="ContrasenaNueva" type="password" autocomplete="new-password" />
+                <button type="button" class="lnk mostrar-clave" aria-pressed="false">Mostrar</button>
+            </span>
+            <span class="hint">Entre 12 y 128 caracteres.</span>
+            <span asp-validation-for="ContrasenaNueva" class="field-error"></span>
+        </div>
 
-            <button type="submit" class="btn btn-primary">Guardar contraseña</button>
-        </form>
+        <div class="field">
+            <label asp-for="Confirmacion"></label>
+            <span class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                <input asp-for="Confirmacion" type="password" autocomplete="new-password" />
+                <button type="button" class="lnk mostrar-clave" aria-pressed="false">Mostrar</button>
+            </span>
+            <span asp-validation-for="Confirmacion" class="field-error"></span>
+        </div>
 
-        <form asp-controller="Cuenta" asp-action="CerrarSesion"
-              method="post" asp-antiforgery="true" class="mt-3">
-            <button type="submit" class="btn btn-outline-secondary">Cancelar</button>
-        </form>
-    </div>
-</div>
+        <button type="submit" class="btn primary block grande">Guardar contraseña</button>
+    </form>
+
+    <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" asp-antiforgery="true">
+        <button type="submit" class="btn ghost block">Cancelar</button>
+    </form>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            document.querySelectorAll('.mostrar-clave').forEach(function (boton) {
+                boton.addEventListener('click', function () {
+                    var campo = boton.closest('.inp').querySelector('input');
+                    var mostrar = campo.type === 'password';
+                    campo.type = mostrar ? 'text' : 'password';
+                    boton.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+                    boton.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+                });
+            });
+        })();
+    </script>
 }
