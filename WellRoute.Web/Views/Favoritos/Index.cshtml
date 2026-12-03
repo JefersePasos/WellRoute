@@ -5,32 +5,47 @@
     var retorno = $"{Context.Request.Path}{Context.Request.QueryString}";
 }
 
-<h1 class="my-4">Mis favoritos</h1>
+<div class="page-head">
+    <div>
+        <h1>Mis favoritos</h1>
+        <p>Los destinos que guardaste para tu próximo viaje.</p>
+    </div>
+    @if (Model.Count > 0)
+    {
+        <span class="chip t-primary">@Model.Count guardados</span>
+    }
+</div>
 
 @if (ViewBag.Error is string errorCarga)
 {
-    <div class="alert alert-danger" role="alert">@errorCarga</div>
+    <div class="alerta error" role="alert">
+        <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+        <span>@errorCarga</span>
+    </div>
 }
 
-@if (Model.Count == 0 && ViewBag.Error is null)
+@if (Model.Count == 0)
 {
-    <p class="text-muted">
-        Todavía no guardaste ningún destino.
-        <a asp-controller="Home" asp-action="Index">Explora los destinos</a> y toca el corazón para guardarlos aquí.
-    </p>
+    if (ViewBag.Error is null)
+    {
+        <section class="empty">
+            <p>Todavía no guardaste ningún destino.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn primary sm mt-3">Explorar destinos</a>
+        </section>
+    }
 }
 else
 {
-    <div class="collage">
+    <div class="grid-destinos">
         @foreach (var destino in Model)
         {
             <partial name="_TarjetaDestino" model="@(new WellRoute.Web.Models.TarjetaDestinoViewModel
-            {
-                Destino = destino,
-                MostrarFavorito = true,
-                EsFavorito = true,
-                ReturnUrl = retorno
-            })" />
+                     {
+                         Destino = destino,
+                         MostrarFavorito = true,
+                         EsFavorito = true,
+                         ReturnUrl = retorno
+                     })" />
         }
     </div>
 }

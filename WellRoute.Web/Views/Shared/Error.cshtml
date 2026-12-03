@@ -1,25 +1,25 @@
 ﻿@model ErrorViewModel
+
 @{
     ViewData["Title"] = "Error";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<section class="card sec pagina-error">
+    <span class="icono-circulo coral" aria-hidden="true">
+        <svg class="i"><use href="#i-info" /></svg>
+    </span>
 
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
-    </p>
-}
+    <h1 class="serif" style="font-size:36px;margin-top:16px">Algo salió mal</h1>
+    <p class="muted mt-3">No pudimos completar tu solicitud. Intenta de nuevo en unos minutos.</p>
 
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="muted mt-3" style="font-size:13px">
+            Código de referencia: <span class="codigo">@Model.RequestId</span>
+        </p>
+    }
+
+    <div class="form-acciones">
+        <a asp-controller="Home" asp-action="Index" class="btn primary">Volver a destinos</a>
+    </div>
+</section>
