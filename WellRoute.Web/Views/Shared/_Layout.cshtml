@@ -7,6 +7,7 @@
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/destinos.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WellRoute.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
@@ -26,10 +27,28 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        @if (User.IsInRole("Administrador") || User.IsInRole("Editor"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Admin/Destinos/Index">Gestión de destinos</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Administrador"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Roles" asp-action="Index">Roles</a>
+                            </li>
+                        }
                     </ul>
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <div class="d-flex flex-wrap align-items-center gap-2">
+                            <a asp-controller="Favoritos" asp-action="Index" class="btn btn-outline-danger">
+                                Mis favoritos
+                            </a>
                             <a asp-controller="Cuenta" asp-action="Perfil" class="btn btn-outline-primary">
                                 Mi cuenta
                             </a>
@@ -51,6 +70,14 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @if (TempData["Mensaje"] is string mensajeOk)
+            {
+                <div class="alert alert-success" role="alert">@mensajeOk</div>
+            }
+            @if (TempData["Error"] is string mensajeError)
+            {
+                <div class="alert alert-danger" role="alert">@mensajeError</div>
+            }
             @RenderBody()
         </main>
     </div>
