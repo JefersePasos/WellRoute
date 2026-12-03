@@ -45,4 +45,9 @@ public sealed class DestinoFichaViewModel
     public bool PuedeFavoritos { get; init; }
 
     public bool EsFavorito { get; init; }
+
+    // Será null cuando no se pueda obtener la información externa.
+    public PaisInfoDto? Pais { get; init; }
+
+    public string? ErrorPais { get; init; }
 }
