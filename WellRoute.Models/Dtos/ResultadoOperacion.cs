@@ -5,7 +5,8 @@ public enum EstadoOperacion
     Exitoso,
     NoEncontrado,
     Conflicto,
-    Invalido
+    Invalido,
+    NoDisponible
 }
 
 // Resultado de una operación de los servicios de usuarios y roles.
