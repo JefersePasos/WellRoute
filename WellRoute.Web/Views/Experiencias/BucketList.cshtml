@@ -1,0 +1,109 @@
+﻿@model WellRoute.Web.Mock.BucketDemo
+
+@{
+    ViewData["Title"] = "Mi bucket list";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    var categorias = new[] { "Aventura", "Naturaleza", "Gastronomía", "Cultura", "Compras" };
+    var estados = new[] { "Todas", "Pendientes", "Cumplidas" };
+    var pct = Model.Total == 0 ? 0 : Model.Cumplidas * 100.0 / Model.Total;
+}
+
+<div class="page-head">
+    <div>
+        <span class="eyebrow-ej" style="color:var(--coral-ink)">Antes de que se acabe el año</span>
+        <h1>Mi bucket list</h1>
+        <p>Las experiencias que quieres vivir, una por una.</p>
+    </div>
+    <span class="chip t-grey">Datos de ejemplo</span>
+</div>
+
+<section class="card bprog">
+    <div>
+        <div class="serif" style="font-size:40px;line-height:1">
+            <b>@Model.Cumplidas</b> de @Model.Total
+        </div>
+        <span class="muted">experiencias cumplidas</span>
+    </div>
+    <div class="grow" style="flex:1;min-width:200px">
+        <div class="track"><i style="width:@pct.ToString("0.0", inv)%"></i></div>
+        <span>
+            @if (Model.Siguiente is null)
+            {
+                <b>¡Lista completa!</b>
+                <text> Añade nuevas experiencias cuando quieras.</text>
+            }
+            else
+            {
+                <text>Siguiente en tu lista: </text><b>@Model.Siguiente</b>
+            }
+        </span>
+    </div>
+</section>
+
+<div class="bfil">
+    <nav class="chips" aria-label="Filtrar por categoría">
+        <a asp-action="BucketList" asp-route-estado="@Model.Estado"
+           class="fchip @(Model.Categoria == "Todas" ? "on" : "")">Todas</a>
+        @foreach (var cat in categorias)
+        {
+            <a asp-action="BucketList" asp-route-categoria="@cat" asp-route-estado="@Model.Estado"
+               class="fchip @(Model.Categoria == cat ? "on" : "")">@cat</a>
+        }
+    </nav>
+
+    <nav class="seg" aria-label="Filtrar por estado">
+        @foreach (var est in estados)
+        {
+            <a asp-action="BucketList" asp-route-categoria="@Model.Categoria" asp-route-estado="@est"
+               class="@(Model.Estado == est ? "on" : "")">@est</a>
+        }
+    </nav>
+</div>
+
+<div class="bgrid">
+    @foreach (var b in Model.Experiencias)
+    {
+        var claseFondo = b.Categoria switch
+        {
+            "Aventura" => "ph-aventura",
+            "Naturaleza" => "ph-playa",
+            "Gastronomía" => "ph-gastronomia",
+            _ => "ph-cultura"
+        };
+
+        <article class="card bcard @(b.Cumplida ? "done" : "")">
+            <div class="ph @claseFondo">
+                <span class="chip tag">@b.Categoria</span>
+                <span class="check @(b.Cumplida ? "on" : "")" aria-hidden="true">
+                    <svg class="i"><use href="#i-check" /></svg>
+                </span>
+                @if (b.Cumplida)
+                {
+                    <span class="stamp">Cumplida</span>
+                }
+            </div>
+            <div class="bd">
+                <h3 class="serif">@b.Titulo</h3>
+                <div class="meta">
+                    <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                    <span>@b.Pais</span>
+                    <span>·</span>
+                    <span>≈ @b.Costo.ToString("#,0", es) €</span>
+                </div>
+                <div class="row wrap gap-2">
+                    <button type="button" class="btn ghost sm" disabled>
+                        <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
+                        Añadir al presupuesto
+                    </button>
+                </div>
+                <small class="pendiente">Próximamente</small>
+            </div>
+        </article>
+    }
+
+    @if (Model.Experiencias.Count == 0)
+    {
+        <div class="empty" style="grid-column:1/-1">No hay experiencias con ese filtro.</div>
+    }
+</div>
