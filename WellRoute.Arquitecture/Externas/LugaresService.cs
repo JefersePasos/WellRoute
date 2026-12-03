@@ -39,13 +39,27 @@ public sealed class LugaresService(
             if (!respuesta.IsSuccessStatusCode)
             {
                 // Queda en la consola de la API para saber por qué falló (por ejemplo 403 si Wikipedia rechaza el User-Agent).
+                var cuerpoError = await respuesta.Content.ReadAsStringAsync(ct);
                 logger.LogWarning(
-                    "Wikipedia respondió {Codigo} al buscar lugares cerca de {Lugar}",
-                    (int)respuesta.StatusCode, ubicacion.Nombre);
+                    "Wikipedia respondió {Codigo} al buscar lugares cerca de {Lugar}. Detalle: {Detalle}",
+                    (int)respuesta.StatusCode, ubicacion.Nombre,
+                    cuerpoError.Length > 300 ? cuerpoError[..300] : cuerpoError);
                 return null;
             }
 
-            var lugares = Convertir(await respuesta.Content.ReadAsStringAsync(ct));
+            var contenido = await respuesta.Content.ReadAsStringAsync(ct);
+
+            // Wikipedia a veces responde 200 con un objeto "error" dentro del JSON.
+            if (contenido.Contains("\"error\"", StringComparison.Ordinal))
+            {
+                logger.LogWarning(
+                    "Wikipedia devolvió un error en el JSON para {Lugar}: {Detalle}",
+                    ubicacion.Nombre,
+                    contenido.Length > 300 ? contenido[..300] : contenido);
+                return null;
+            }
+
+            var lugares = Convertir(contenido);
 
             cache.Set(clave, lugares, TimeSpan.FromHours(6));
             return lugares;
