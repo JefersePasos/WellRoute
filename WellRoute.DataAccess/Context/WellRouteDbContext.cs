@@ -60,6 +60,11 @@ namespace WellRoute.DataAccess.Context
                 entity.Property(e => e.FechaCreacion)
                     .HasDefaultValueSql("GETUTCDATE()");
 
+                entity.Property(e => e.SelloSeguridad)
+                    .IsRequired()
+                    .HasMaxLength(36)
+                    .HasDefaultValueSql("CONVERT(nvarchar(36), NEWID())");
+
                 // Relación: Un Usuario → Muchos Usuario_Rol
                 entity.HasMany(u => u.UsuarioRoles)
                     .WithOne(ur => ur.Usuario)
