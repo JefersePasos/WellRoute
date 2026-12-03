@@ -30,12 +30,15 @@ namespace WellRoute.Arquitecture.Auth
 
 			var expira = DateTime.UtcNow.AddMinutes(_opciones.MinutosExpiracion);
 
-			var claims = new List<Claim>
+            var claims = new List<Claim>
 			{
 				new(ClaimNombres.UsuarioId, usuario.UsuarioID.ToString()),
 				new(ClaimNombres.Email, usuario.Email),
 				new(ClaimNombres.Nombre, usuario.Nombre),
-				new(ClaimNombres.DebeCambiarContrasena, usuario.DebeCambiarContrasena ? "true" : "false")
+				new(ClaimNombres.SelloSeguridad, usuario.SelloSeguridad),
+				new(
+					ClaimNombres.DebeCambiarContrasena,
+					usuario.DebeCambiarContrasena ? "true" : "false")
 			};
 
             if (!usuario.DebeCambiarContrasena)

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using WellRoute.Web.Services;
+using WellRoute.Web.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,6 +41,7 @@ builder.Services.AddSession(opciones =>
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(opciones =>
     {
+        opciones.EventsType = typeof(EventosCookie);
         opciones.LoginPath = "/Cuenta/Login";
         opciones.AccessDeniedPath = "/Home/Index";
         opciones.Cookie.Name = ".WellRoute.Auth";
@@ -50,6 +52,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddScoped<EventosCookie>();
 
 var app = builder.Build();
 

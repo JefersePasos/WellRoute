@@ -543,6 +543,13 @@ namespace WellRoute.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("SelloSeguridad")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("CONVERT(nvarchar(36), NEWID())");
+
                     b.Property<string>("Telefono")
                         .IsRequired()
                         .HasMaxLength(20)
