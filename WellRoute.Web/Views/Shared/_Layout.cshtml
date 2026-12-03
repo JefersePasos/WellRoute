@@ -27,6 +27,12 @@
                 <a asp-controller="Home" asp-action="Index"
                    class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "on" : "")">Destinos</a>
                 <a asp-controller="Home" asp-action="Privacy">Privacidad</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Experiencias" asp-action="MiMundo">Mi mundo</a>
+                    <a asp-controller="Experiencias" asp-action="BucketList">Bucket list</a>
+                    <a asp-controller="Experiencias" asp-action="Presupuesto">Mi presupuesto</a>
+                }
                 @if (User.IsInRole("Administrador") || User.IsInRole("Editor"))
                 {
                     <a href="/Admin/Destinos/Index">Gestión de destinos</a>
