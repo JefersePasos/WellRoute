@@ -5,56 +5,74 @@
     ViewData["Title"] = Model.EsAdministrador ? "Rol Administrador" : (esEdicion ? "Editar rol" : "Nuevo rol");
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <h1 class="mb-3">@ViewData["Title"]</h1>
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="Index">Roles</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@ViewData["Title"]</b>
+    </nav>
 
+    <div class="page-head">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+        </div>
+    </div>
+
+    <section class="card sec">
         @if (Model.EsAdministrador)
         {
-            <div class="alert alert-info" role="alert">
-                El rol Administrador tiene todos los permisos y no se puede modificar.
+            <div class="alerta info" role="status">
+                <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                <span>El rol Administrador tiene todos los permisos y no se puede modificar.</span>
             </div>
         }
 
-        <form asp-action="@(esEdicion ? "Editar" : "Crear")" asp-route-id="@Model.RolID" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <form asp-action="@(esEdicion ? "Editar" : "Crear")" asp-route-id="@Model.RolID" method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
 
-            <fieldset disabled="@Model.EsAdministrador">
-                <div class="mb-3">
-                    <label asp-for="Nombre" class="form-label"></label>
-                    <input asp-for="Nombre" class="form-control" autocomplete="off" />
-                    <span asp-validation-for="Nombre" class="text-danger"></span>
-                </div>
+            <fieldset disabled="@Model.EsAdministrador" class="form-stack" style="border:0;padding:0;margin:0">
+                <div class="form-grid">
+                    <div class="field">
+                        <label asp-for="Nombre"></label>
+                        <span class="inp"><input asp-for="Nombre" autocomplete="off" /></span>
+                        <span asp-validation-for="Nombre" class="field-error"></span>
+                    </div>
 
-                <div class="mb-3">
-                    <label asp-for="Descripcion" class="form-label"></label>
-                    <input asp-for="Descripcion" class="form-control" autocomplete="off" />
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
-                </div>
+                    <div class="field">
+                        <label asp-for="Descripcion"></label>
+                        <span class="inp"><input asp-for="Descripcion" autocomplete="off" /></span>
+                        <span asp-validation-for="Descripcion" class="field-error"></span>
+                    </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Permisos</label>
-                    @foreach (var permiso in Model.PermisosDisponibles)
-                    {
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="PermisoIds"
-                                   value="@permiso.PermisoID" id="permiso-@permiso.PermisoID"
-                                   checked="@Model.PermisoIds.Contains(permiso.PermisoID)" />
-                            <label class="form-check-label" for="permiso-@permiso.PermisoID">
-                                @permiso.Nombre <span class="text-muted">(@permiso.Codigo)</span>
-                            </label>
+                    <div class="field completo">
+                        <span class="field-titulo">Permisos</span>
+                        <div class="check-list">
+                            @foreach (var permiso in Model.PermisosDisponibles)
+                            {
+                                <label class="check-item" for="permiso-@permiso.PermisoID">
+                                    <input type="checkbox" name="PermisoIds" value="@permiso.PermisoID"
+                                           id="permiso-@permiso.PermisoID"
+                                           checked="@Model.PermisoIds.Contains(permiso.PermisoID)" />
+                                    <span>
+                                        <b>@permiso.Nombre</b>
+                                        <small class="codigo">@permiso.Codigo</small>
+                                    </span>
+                                </label>
+                            }
                         </div>
-                    }
+                    </div>
                 </div>
             </fieldset>
 
-            @if (!Model.EsAdministrador)
-            {
-                <button type="submit" class="btn btn-primary">Guardar</button>
-            }
-            <a asp-action="Index" class="btn btn-outline-secondary">@(Model.EsAdministrador ? "Volver" : "Cancelar")</a>
+            <div class="form-acciones">
+                <a asp-action="Index" class="btn ghost">@(Model.EsAdministrador ? "Volver" : "Cancelar")</a>
+                @if (!Model.EsAdministrador)
+                {
+                    <button type="submit" class="btn primary">Guardar</button>
+                }
+            </div>
         </form>
-    </div>
+    </section>
 </div>
 
 @section Scripts {

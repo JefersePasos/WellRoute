@@ -4,27 +4,69 @@
     ViewData["Title"] = Model.Titulo;
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <h1 class="mb-3">@Model.Titulo</h1>
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="Index">Usuarios</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@Model.Titulo</b>
+    </nav>
 
-        <div class="alert alert-warning" role="alert">
-            Copia esta contraseña ahora y entrégala al usuario. Por seguridad <strong>no se vuelve a mostrar</strong>.
-            Si se pierde, se puede restablecer desde la lista de usuarios.
+    <div class="page-head">
+        <div>
+            <h1>@Model.Titulo</h1>
+        </div>
+    </div>
+
+    <section class="card sec">
+        <div class="alerta info" role="alert">
+            <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+            <span>
+                Copia esta contraseña ahora y entrégala al usuario. Por seguridad <b>no se vuelve a mostrar</b>.
+                Si se pierde, se puede restablecer desde la lista de usuarios.
+            </span>
         </div>
 
-        <dl class="row">
-            <dt class="col-sm-4">Correo</dt>
-            <dd class="col-sm-8">@Model.Email</dd>
-
-            <dt class="col-sm-4">Contraseña temporal</dt>
-            <dd class="col-sm-8"><code class="fs-5 user-select-all">@Model.Contrasena</code></dd>
+        <dl class="facts">
+            <div>
+                <dt>Correo</dt>
+                <dd>@Model.Email</dd>
+            </div>
+            <div>
+                <dt>Contraseña temporal</dt>
+                <dd></dd>
+            </div>
         </dl>
 
-        <p class="text-muted">
+        <div class="clave-box mt-3">
+            <span id="clave">@Model.Contrasena</span>
+            <button type="button" class="btn sm ghost" id="copiar-clave">
+                <svg class="i" aria-hidden="true"><use href="#i-list" /></svg>
+                Copiar
+            </button>
+        </div>
+
+        <p class="muted mt-3" style="font-size:14px">
             El usuario deberá cambiarla en su primer inicio de sesión.
         </p>
 
-        <a asp-action="Index" class="btn btn-primary">Volver a usuarios</a>
-    </div>
+        <div class="form-acciones">
+            <a asp-action="Index" class="btn primary">Volver a usuarios</a>
+        </div>
+    </section>
 </div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var boton = document.getElementById('copiar-clave');
+            var texto = document.getElementById('clave');
+            if (!boton || !texto || !navigator.clipboard) return;
+
+            boton.addEventListener('click', function () {
+                navigator.clipboard.writeText(texto.textContent.trim()).then(function () {
+                    boton.lastChild.textContent = ' Copiada';
+                });
+            });
+        })();
+    </script>
+}
