@@ -1,0 +1,101 @@
+@model WellRoute.Web.Models.ExperienciaFormViewModel
+@using WellRoute.Models.Dtos
+
+@{
+    var esEdicion = Model.ExperienciaID.HasValue;
+    ViewData["Title"] = esEdicion ? "Editar experiencia" : "Nueva experiencia";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="BucketList">Mi bucket list</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@ViewData["Title"]</b>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p>Cuéntanos qué quieres vivir, dónde y cuánto calculas que costará.</p>
+        </div>
+    </div>
+
+    <section class="card sec">
+        <form asp-action="@(esEdicion ? "EditarExperiencia" : "CrearExperiencia")"
+              asp-route-id="@Model.ExperienciaID" method="post" class="form-stack">
+
+            <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+
+            <div class="form-grid">
+                <div class="field completo">
+                    <label asp-for="Titulo"></label>
+                    <span class="inp">
+                        <input asp-for="Titulo" autocomplete="off" placeholder="Ej. Ver la aurora boreal" />
+                    </span>
+                    <span asp-validation-for="Titulo" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="CodigoPais"></label>
+                    <span class="inp">
+                        <select asp-for="CodigoPais">
+                            <option value="">Selecciona un país</option>
+                            @foreach (var pais in Model.Paises)
+                            {
+                                <option value="@pais.Codigo">@pais.Nombre</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="CodigoPais" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Categoria"></label>
+                    <span class="inp">
+                        <select asp-for="Categoria">
+                            <option value="">Selecciona una categoría</option>
+                            @foreach (var categoria in CategoriasBucket.Todas)
+                            {
+                                <option value="@categoria">@categoria</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="Categoria" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="CostoEstimado">Costo estimado (@MonedaBucket.Codigo)</label>
+                    <span class="inp">
+                        <input type="number" id="CostoEstimado" name="CostoEstimado" min="0" step="0.01" inputmode="decimal"
+                               value="@(Model.CostoEstimado == 0m ? "" : Model.CostoEstimado.ToString("0.00", inv))" />
+                    </span>
+                    <span asp-validation-for="CostoEstimado" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="DestinoID"></label>
+                    <span class="inp">
+                        <select asp-for="DestinoID">
+                            <option value="">Sin destino del catálogo</option>
+                            @foreach (var destino in Model.DestinosDisponibles)
+                            {
+                                <option value="@destino.DestinoID">@destino.Nombre · @destino.Pais</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="DestinoID" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-acciones">
+                <a asp-action="BucketList" class="btn ghost">Cancelar</a>
+                <button type="submit" class="btn primary">Guardar</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

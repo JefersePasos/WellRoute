@@ -24,6 +24,7 @@ namespace WellRoute.DataAccess.Context
         public DbSet<Viaje> Viajes { get; set; }
         public DbSet<Gasto> Gastos { get; set; }
         public DbSet<PaisVisitado> PaisesVisitados { get; set; }
+        public DbSet<ExperienciaBucket> ExperienciasBucket { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -404,6 +405,47 @@ namespace WellRoute.DataAccess.Context
                     .WithMany()
                     .HasForeignKey(p => p.UsuarioID)
                     .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // ==================== BUCKET LIST ====================
+            modelBuilder.Entity<ExperienciaBucket>(entity =>
+            {
+                entity.ToTable("ExperienciasBucket");
+
+                entity.HasKey(e => e.ExperienciaID);
+
+                entity.Property(e => e.Titulo)
+                    .IsRequired()
+                    .HasMaxLength(150);
+
+                entity.Property(e => e.CodigoPais)
+                    .IsRequired()
+                    .HasMaxLength(2)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Categoria)
+                    .IsRequired()
+                    .HasMaxLength(30);
+
+                entity.Property(e => e.CostoEstimado)
+                    .HasColumnType("decimal(18,2)");
+
+                entity.Property(e => e.FechaCreacion)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                // Si se borra el usuario, su bucket list ya no tiene sentido
+                entity.HasOne(e => e.Usuario)
+                    .WithMany()
+                    .HasForeignKey(e => e.UsuarioID)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                // Si se borra el destino, la experiencia se queda sin enlace pero no se pierde
+                entity.HasOne(e => e.Destino)
+                    .WithMany()
+                    .HasForeignKey(e => e.DestinoID)
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasIndex(e => e.UsuarioID);
             });
 
             // ==================== SEED DATA: PERMISOS ====================

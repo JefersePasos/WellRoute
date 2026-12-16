@@ -16,6 +16,10 @@ using Microsoft.AspNetCore.Authorization;
 using System.Net.Http.Headers;
 using Microsoft.Extensions.Options;
 using WellRoute.Arquitecture.Paises;
+using WellRoute.Arquitecture.Presupuestos;
+using WellRoute.API.Authentication;
+using WellRoute.Arquitecture.MiMundo;
+using WellRoute.Arquitecture.BucketList;
 using WellRoute.Arquitecture.Noticias;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -221,6 +225,9 @@ builder.Services.AddTransient<INoticiaProveedor>(
 builder.Services.AddTransient<INoticiaProveedor>(
     servicios => servicios.GetRequiredService<GuardianClient>());
 
+// Servicio con DbContext por solicitud.
+builder.Services.AddScoped<IMiMundoService, MiMundoService>();
+builder.Services.AddScoped<IBucketListService, BucketListService>();
 builder.Services.AddScoped<INoticiaService, NoticiasService>();
 
 static void ConfigurarClienteNoticias(

@@ -1,0 +1,75 @@
+@model WellRoute.Web.Models.AlPresupuestoViewModel
+@using WellRoute.Models.Dtos
+
+@{
+    ViewData["Title"] = "Añadir al presupuesto";
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    var e = Model.Experiencia!;
+}
+
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="BucketList">Mi bucket list</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@ViewData["Title"]</b>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p>Se creará un gasto estimado en el viaje que elijas, con el costo de esta experiencia.</p>
+        </div>
+    </div>
+
+    <section class="card sec">
+        <div class="row wrap gap-2" style="margin-bottom:16px">
+            <span class="chip t-grey">@e.Titulo</span>
+            <span class="chip t-grey">@e.Pais</span>
+            <span class="chip t-grey">≈ @e.Costo.ToString("#,0.00", es) @MonedaBucket.Codigo</span>
+        </div>
+
+        @if (Model.Viajes.Count == 0)
+        {
+            <div class="alerta info" role="status">
+                <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+                <span>Todavía no tienes ningún viaje. Crea uno en Mi presupuesto y vuelve aquí.</span>
+            </div>
+            <div class="form-acciones">
+                <a asp-action="BucketList" class="btn ghost">Volver</a>
+                <a asp-controller="Presupuesto" asp-action="CrearViaje" class="btn primary">Crear un viaje</a>
+            </div>
+        }
+        else
+        {
+            <form asp-action="AlPresupuesto" method="post" class="form-stack">
+                <input type="hidden" name="ExperienciaID" value="@Model.ExperienciaID" />
+
+                <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+
+                <div class="field completo">
+                    <label asp-for="ViajeID"></label>
+                    <span class="inp">
+                        <select asp-for="ViajeID">
+                            <option value="0">Selecciona un viaje</option>
+                            @foreach (var viaje in Model.Viajes)
+                            {
+                                <option value="@viaje.ViajeID">@viaje.Nombre · @viaje.Moneda</option>
+                            }
+                        </select>
+                    </span>
+                    <span class="hint">El monto queda en @MonedaBucket.Codigo y se convierte a la moneda del viaje al mostrar los totales.</span>
+                    <span asp-validation-for="ViajeID" class="field-error"></span>
+                </div>
+
+                <div class="form-acciones">
+                    <a asp-action="BucketList" class="btn ghost">Cancelar</a>
+                    <button type="submit" class="btn primary">Añadir al presupuesto</button>
+                </div>
+            </form>
+        }
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
