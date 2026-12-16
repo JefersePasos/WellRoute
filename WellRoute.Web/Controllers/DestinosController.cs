@@ -31,6 +31,7 @@ public sealed class DestinosController(AdminApiClient api) : Controller
         var climaTarea = api.ObtenerClimaDestinoAsync(id, ct);
         var lugaresTarea = api.ObtenerLugaresDestinoAsync(id, ct);
         var paisTarea = api.ObtenerPaisDestinoAsync(id, ct);
+        var noticiasTarea = api.ObtenerNoticiasDestinoAsync(id, ct);
         var cuandoIrTarea = api.ObtenerCuandoIrDestinoAsync(id, ct);
         var feriadosTarea = api.ObtenerFeriadosDestinoAsync(id, ct);
         var sismosTarea = api.ObtenerSismosDestinoAsync(id, ct);
@@ -39,13 +40,14 @@ public sealed class DestinosController(AdminApiClient api) : Controller
         var videosTarea = api.ObtenerVideosDestinoAsync(id, ct);
 
         await Task.WhenAll(
-            climaTarea, lugaresTarea, paisTarea,
+            climaTarea, lugaresTarea, paisTarea, noticiasTarea,
             cuandoIrTarea, feriadosTarea, sismosTarea,
             emblematicosTarea, fotosTarea, videosTarea);
 
         var clima = await climaTarea;
         var lugares = await lugaresTarea;
         var respuestaPais = await paisTarea;
+        var respuestaNoticias = await noticiasTarea;
 
         var pais = respuestaPais.Exitosa
             ? respuestaPais.Datos
@@ -90,7 +92,15 @@ public sealed class DestinosController(AdminApiClient api) : Controller
 
             ErrorPais = pais is null
                 ? "Información del país no disponible en este momento."
-                : null
+                : null,
+
+            Noticias = respuestaNoticias.Exitosa
+                ? respuestaNoticias.Datos
+                : null,
+
+            ErrorNoticias = respuestaNoticias.Exitosa
+                ? null
+                : "Las noticias no están disponibles en este momento."
         });
     }
 }
