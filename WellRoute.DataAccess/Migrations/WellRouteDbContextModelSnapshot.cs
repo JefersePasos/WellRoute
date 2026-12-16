@@ -135,6 +135,59 @@ namespace WellRoute.DataAccess.Migrations
                     b.ToTable("Destinos", (string)null);
                 });
 
+            modelBuilder.Entity("WellRoute.Models.Entities.ExperienciaBucket", b =>
+                {
+                    b.Property<int>("ExperienciaID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ExperienciaID"));
+
+                    b.Property<string>("Categoria")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("CodigoPais")
+                        .IsRequired()
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(2)");
+
+                    b.Property<decimal>("CostoEstimado")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("Cumplida")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("DestinoID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<DateTime?>("FechaCumplida")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("UsuarioID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ExperienciaID");
+
+                    b.HasIndex("DestinoID");
+
+                    b.HasIndex("UsuarioID");
+
+                    b.ToTable("ExperienciasBucket", (string)null);
+                });
+
             modelBuilder.Entity("WellRoute.Models.Entities.Favorito", b =>
                 {
                     b.Property<int>("UsuarioID")
@@ -714,6 +767,24 @@ namespace WellRoute.DataAccess.Migrations
                         .WithMany()
                         .HasForeignKey("UsuarioID")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("WellRoute.Models.Entities.ExperienciaBucket", b =>
+                {
+                    b.HasOne("WellRoute.Models.Entities.Destino", "Destino")
+                        .WithMany()
+                        .HasForeignKey("DestinoID")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("WellRoute.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Destino");
 
                     b.Navigation("Usuario");
                 });

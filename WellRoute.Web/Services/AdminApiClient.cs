@@ -35,6 +35,49 @@ public sealed class AdminApiClient(HttpClient http)
                 Visitado = visitado
             },
             ct);
+    // ---------- Bucket list ----------
+
+    public Task<RespuestaApi<BucketListDto>> ListarBucketAsync(
+        string token, string? categoria, string? estado, CancellationToken ct)
+    {
+        var partes = new List<string>();
+        if (!string.IsNullOrWhiteSpace(categoria))
+            partes.Add($"categoria={Uri.EscapeDataString(categoria)}");
+        if (!string.IsNullOrWhiteSpace(estado))
+            partes.Add($"estado={Uri.EscapeDataString(estado)}");
+
+        var ruta = partes.Count == 0 ? "api/bucketlist" : $"api/bucketlist?{string.Join("&", partes)}";
+        return EnviarAsync<BucketListDto>(HttpMethod.Get, ruta, token, null, ct);
+    }
+
+    public Task<RespuestaApi<List<PaisOpcionDto>>> ListarPaisesBucketAsync(string token, CancellationToken ct) =>
+        EnviarAsync<List<PaisOpcionDto>>(HttpMethod.Get, "api/bucketlist/paises", token, null, ct);
+
+    public Task<RespuestaApi<ExperienciaBucketDto>> ObtenerExperienciaAsync(
+        string token, int id, CancellationToken ct) =>
+        EnviarAsync<ExperienciaBucketDto>(HttpMethod.Get, $"api/bucketlist/{id}", token, null, ct);
+
+    public Task<RespuestaApi<ExperienciaBucketDto>> CrearExperienciaAsync(
+        string token, GuardarExperienciaRequest solicitud, CancellationToken ct) =>
+        EnviarAsync<ExperienciaBucketDto>(HttpMethod.Post, "api/bucketlist", token, solicitud, ct);
+
+    public Task<RespuestaApi<ExperienciaBucketDto>> ActualizarExperienciaAsync(
+        string token, int id, GuardarExperienciaRequest solicitud, CancellationToken ct) =>
+        EnviarAsync<ExperienciaBucketDto>(HttpMethod.Put, $"api/bucketlist/{id}", token, solicitud, ct);
+
+    public Task<RespuestaApi<bool>> EliminarExperienciaAsync(string token, int id, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Delete, $"api/bucketlist/{id}", token, null, ct);
+
+    public Task<RespuestaApi<bool>> MarcarExperienciaAsync(
+        string token, int id, bool cumplida, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Put, $"api/bucketlist/{id}/cumplida", token,
+            new MarcarCumplidaRequest { Cumplida = cumplida }, ct);
+
+    public Task<RespuestaApi<bool>> AgregarExperienciaAlPresupuestoAsync(
+        string token, int id, int viajeId, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Post, $"api/bucketlist/{id}/presupuesto", token,
+            new AgregarAlPresupuestoRequest { ViajeID = viajeId }, ct);
+
     // ---------- Usuarios ----------
     public Task<RespuestaApi<List<UsuarioListaDto>>> ListarUsuariosAsync(string token, CancellationToken ct) =>
         EnviarAsync<List<UsuarioListaDto>>(HttpMethod.Get, "api/usuarios", token, null, ct);

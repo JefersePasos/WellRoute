@@ -19,6 +19,7 @@ using WellRoute.Arquitecture.Paises;
 using WellRoute.Arquitecture.Presupuestos;
 using WellRoute.API.Authentication;
 using WellRoute.Arquitecture.MiMundo;
+using WellRoute.Arquitecture.BucketList;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -193,6 +194,7 @@ builder.Services.AddSingleton<ICatalogoPaises>(catalogoPaises);
 
 // Servicio con DbContext por solicitud.
 builder.Services.AddScoped<IMiMundoService, MiMundoService>();
+builder.Services.AddScoped<IBucketListService, BucketListService>();
 
 var app = builder.Build();
 
