@@ -1,0 +1,141 @@
+.mm-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.mm-principal,
+.mm-lateral {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+}
+
+.mm-mapa {
+    height: 460px;
+    width: 100%;
+    margin-top: 16px;
+    border: 1px solid #8297a8;
+    border-radius: 14px;
+    background: #e8f1f7;
+    isolation: isolate;
+    z-index: 0;
+}
+
+    .mm-mapa .leaflet-control,
+    .mm-mapa .leaflet-popup-content-wrapper,
+    .mm-mapa .leaflet-tooltip {
+        color: #182536;
+        background: #fff;
+    }
+
+.mm-leyenda,
+.mm-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+    .mm-leyenda span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+.mm-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #526775;
+    border-radius: 3px;
+}
+
+.mm-visitado {
+    background: #168568;
+}
+
+.mm-pendiente {
+    background: #d8e0e7;
+}
+
+.mm-selector {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 12px;
+    border: 1px solid #8297a8;
+    border-radius: 10px;
+    color: #182536;
+    background: #fff;
+    font: inherit;
+}
+
+.mm-contador strong {
+    font-size: 42px;
+}
+
+.mm-fila {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mm-continente {
+    margin-top: 18px;
+}
+
+.mm-grid progress {
+    display: block;
+    width: 100%;
+    height: 14px;
+    margin: 10px 0;
+    accent-color: #168568;
+}
+
+.mm-lista {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+    .mm-lista li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #8297a8;
+    }
+
+    .mm-lista small {
+        display: block;
+        margin-top: 3px;
+    }
+
+.mm-fuentes {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .mm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mm-mapa {
+        height: 380px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mm-mapa {
+        height: 320px;
+    }
+
+    .mm-acciones .btn {
+        width: 100%;
+    }
+}
