@@ -153,6 +153,49 @@ locales y muestra un aviso en la sección del país.
 
 Esta integración no requiere migraciones adicionales.
 
+### Mi mundo
+
+Cada usuario puede marcar y desmarcar países visitados.
+Las visitas se guardan en SQL Server y se muestran mediante
+un mapa con Leaflet 1.9.4.
+
+La pantalla calcula el progreso total y por continente
+a partir de un catálogo fijo de 195 países.
+
+Antes de ejecutar:
+
+```powershell
+dotnet ef database update --project WellRoute.DataAccess --startup-project WellRoute.API
+```
+
+Endpoints autenticados:
+
+- GET /api/mimundo
+- PUT /api/mimundo/paises/{codigo}
+
+El cuerpo del PUT es:
+
+```json
+{
+  "visitado": true
+}
+```
+
+Usar false para retirar la visita.
+
+El usuario se identifica mediante su JWT; no se recibe
+un UsuarioID desde el cliente.
+
+Fuentes geográficas:
+- Natural Earth / world-atlas 2.0.2.
+- mledoze/countries, versión
+  f25f71e68111ea6f28144aa7dd83a56685419057, licencia ODbL.
+- Leaflet y topojson-client; licencias conservadas
+  junto a los archivos descargados.
+
+El catálogo derivado de países se distribuye bajo ODbL.
+Los datos geográficos no incluyen las visitas personales.
+
 ## 👥 Integrantes del grupo
 
 - Deyvin Pasos

@@ -9,6 +9,32 @@ namespace WellRoute.Web.Services;
 // Llamadas a la API para gestionar usuarios y roles. El token va en cada petición.
 public sealed class AdminApiClient(HttpClient http)
 {
+    // ---------- Mi mundo ----------
+
+    public Task<RespuestaApi<ResumenMundoDto>> ObtenerMiMundoAsync(
+        string token,
+        CancellationToken ct) =>
+        EnviarAsync<ResumenMundoDto>(
+            HttpMethod.Get,
+            "api/mimundo",
+            token,
+            null,
+            ct);
+
+    public Task<RespuestaApi<bool>> GuardarPaisVisitadoAsync(
+        string token,
+        string codigo,
+        bool visitado,
+        CancellationToken ct) =>
+        EnviarAsync<bool>(
+            HttpMethod.Put,
+            $"api/mimundo/paises/{Uri.EscapeDataString(codigo)}",
+            token,
+            new GuardarVisitaRequest
+            {
+                Visitado = visitado
+            },
+            ct);
     // ---------- Usuarios ----------
     public Task<RespuestaApi<List<UsuarioListaDto>>> ListarUsuariosAsync(string token, CancellationToken ct) =>
         EnviarAsync<List<UsuarioListaDto>>(HttpMethod.Get, "api/usuarios", token, null, ct);
