@@ -48,6 +48,20 @@ public sealed class DestinoFichaViewModel
     // null = los lugares cercanos no se pudieron obtener. Lista vacía = no hay lugares cerca.
     public List<LugarDto>? Lugares { get; init; }
 
+    // Más datos externos de la ficha. Cada uno es null si su API no respondió o falta su llave;
+    // la ficha oculta o avisa esa sección y sigue funcionando.
+    public CuandoIrDto? CuandoIr { get; init; }
+
+    public FeriadosDto? Feriados { get; init; }
+
+    public SismosDto? Sismos { get; init; }
+
+    public List<LugarEmblematicoDto>? Emblematicos { get; init; }
+
+    public List<FotoDestinoDto>? Fotos { get; init; }
+
+    public List<VideoDestinoDto>? Videos { get; init; }
+
     public bool PuedeFavoritos { get; init; }
 
     public bool EsFavorito { get; init; }

@@ -34,6 +34,23 @@ namespace WellRoute.API.Controllers
 			};
 		}
 
+		// "Continuar con Google": recibe el token de identidad que entrega Google y lo valida aquí.
+		[HttpPost("google")]
+		[AllowAnonymous]
+		public async Task<IActionResult> LoginGoogle([FromBody] GoogleLoginRequest request, CancellationToken ct)
+		{
+			var resultado = await _authService.LoginGoogleAsync(request.IdToken, ct);
+
+			return resultado.Resultado switch
+			{
+				ResultadoLogin.Exitoso => Ok(resultado),
+				ResultadoLogin.CuentaBloqueada => StatusCode(StatusCodes.Status423Locked, resultado),
+				ResultadoLogin.CuentaInactiva => StatusCode(StatusCodes.Status403Forbidden, resultado),
+				ResultadoLogin.NoDisponible => StatusCode(StatusCodes.Status503ServiceUnavailable, resultado),
+				_ => Unauthorized(resultado)
+			};
+		}
+
 		// El token no se guarda en el servidor, así que cerrar sesión es que el Web lo descarte.
 		// Aquí solo queda el registro del logout en Historial_Accesos (el usuario sale del token).
 		[HttpPost("logout")]

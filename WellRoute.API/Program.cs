@@ -36,6 +36,8 @@ builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptio
 builder.Services.AddSingleton<IPasswordHasher, PasswordHasher>();
 builder.Services.AddSingleton<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection(GoogleAuthOptions.Seccion));
+builder.Services.AddSingleton<IGoogleTokenValidator, GoogleTokenValidator>();
 
 // Gestión de usuarios y roles (issue #6)
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
@@ -83,6 +85,52 @@ builder.Services.AddHttpClient<ITasasCambioService, FrankfurterClient>(cliente =
 });
 
 builder.Services.AddScoped<IPresupuestoService, PresupuestoService>();
+
+// Más datos para la ficha del destino. Los cuatro primeros son gratis y sin llave;
+// Unsplash y YouTube necesitan llave en user-secrets (si falta, solo esa sección queda vacía).
+builder.Services.AddHttpClient<IClimaHistoricoService, ClimaHistoricoService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://archive-api.open-meteo.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(12);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<IFeriadosService, FeriadosService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://nagerholidays.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<ISismosService, SismosService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://earthquake.usgs.gov/");
+	cliente.Timeout = TimeSpan.FromSeconds(10);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<IEmblematicosService, EmblematicosService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://query.wikidata.org/");
+	cliente.Timeout = TimeSpan.FromSeconds(15);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.Configure<UnsplashOptions>(builder.Configuration.GetSection(UnsplashOptions.Seccion));
+builder.Services.AddHttpClient<IFotosService, FotosService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://api.unsplash.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.Configure<YouTubeOptions>(builder.Configuration.GetSection(YouTubeOptions.Seccion));
+builder.Services.AddHttpClient<IVideosService, VideosService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://www.googleapis.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
 
 // Historial de accesos y bitácora (issue #7)
 builder.Services.AddHttpContextAccessor();

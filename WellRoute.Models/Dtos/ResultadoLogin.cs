@@ -5,6 +5,7 @@
 		Exitoso,
 		CredencialesInvalidas,
 		CuentaBloqueada,
-		CuentaInactiva
+		CuentaInactiva,
+		NoDisponible
 	}
 }

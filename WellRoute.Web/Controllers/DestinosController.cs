@@ -31,7 +31,17 @@ public sealed class DestinosController(AdminApiClient api) : Controller
         var climaTarea = api.ObtenerClimaDestinoAsync(id, ct);
         var lugaresTarea = api.ObtenerLugaresDestinoAsync(id, ct);
         var paisTarea = api.ObtenerPaisDestinoAsync(id, ct);
-        await Task.WhenAll(climaTarea, lugaresTarea, paisTarea);
+        var cuandoIrTarea = api.ObtenerCuandoIrDestinoAsync(id, ct);
+        var feriadosTarea = api.ObtenerFeriadosDestinoAsync(id, ct);
+        var sismosTarea = api.ObtenerSismosDestinoAsync(id, ct);
+        var emblematicosTarea = api.ObtenerEmblematicosDestinoAsync(id, ct);
+        var fotosTarea = api.ObtenerFotosDestinoAsync(id, ct);
+        var videosTarea = api.ObtenerVideosDestinoAsync(id, ct);
+
+        await Task.WhenAll(
+            climaTarea, lugaresTarea, paisTarea,
+            cuandoIrTarea, feriadosTarea, sismosTarea,
+            emblematicosTarea, fotosTarea, videosTarea);
 
         var clima = await climaTarea;
         var lugares = await lugaresTarea;
@@ -70,6 +80,12 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             EsFavorito = esFavorito,
             Clima = clima.Exitosa ? clima.Datos : null,
             Lugares = lugares.Exitosa ? lugares.Datos : null,
+            CuandoIr = cuandoIrTarea.Result.Exitosa ? cuandoIrTarea.Result.Datos : null,
+            Feriados = feriadosTarea.Result.Exitosa ? feriadosTarea.Result.Datos : null,
+            Sismos = sismosTarea.Result.Exitosa ? sismosTarea.Result.Datos : null,
+            Emblematicos = emblematicosTarea.Result.Exitosa ? emblematicosTarea.Result.Datos : null,
+            Fotos = fotosTarea.Result.Exitosa ? fotosTarea.Result.Datos : null,
+            Videos = videosTarea.Result.Exitosa ? videosTarea.Result.Datos : null,
             Pais = pais,
 
             ErrorPais = pais is null

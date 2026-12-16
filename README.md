@@ -23,18 +23,24 @@ La idea central es responder a la pregunta: **"Quiero ir a París, ¿y ahora qu�
 
 ## 🗂️ Secciones y APIs
 
-| Sección | Contenido | API |
-|---|---|---|
-| Portada / Collage de destinos | Imágenes de destinos | Unsplash |
-| Video informativo | Video del destino | YouTube Data API |
-| Videos de viajeros | Clips cortos estilo TikTok de gente visitando el lugar | TikTok API |
-| Información general | Datos del país (idioma, moneda, bandera, región) | REST Countries |
-| Información de ciudad | Datos de la ciudad (población, coordenadas, zona horaria) | GeoDB Cities |
-| El Clima del Viajero | Clima actual y pronóstico del destino | OpenWeatherMap |
-| Lugares icónicos | Puntos de interés cercanos (monumentos, plazas, museos) | Google Places API |
-| Actividades | Tours, experiencias y cosas que hacer | GetYourGuide / Viator API |
-| Compra de entradas | Boletos a atracciones (ej. Torre Eiffel, Coliseo) | Viator API / Tiqets API |
-| Presupuesto de viaje | Conversión de moneda para estimar gastos | ExchangeRate API |
+APIs externas que consume WellRoute (12 en total). Todas tienen plan gratuito.
+
+| Sección | Contenido | API | Llave |
+|---|---|---|---|
+| Información del país | Bandera, capitales, idiomas, monedas y región | REST Countries v5 | Sí |
+| Ubicación del destino | Coordenadas a partir del nombre | Open-Meteo Geocoding | No |
+| El clima del viajero | Clima actual y pronóstico de 5 días | Open-Meteo Forecast | No |
+| Cuándo ir | Promedios de temperatura y lluvia por mes | Open-Meteo Archive | No |
+| Lugares cercanos | Puntos de interés y coordenadas de respaldo | Wikipedia (MediaWiki) | No |
+| Patrimonio de la Humanidad | Sitios UNESCO cercanos | Wikidata (SPARQL) | No |
+| Seguridad | Actividad sísmica reciente | USGS Earthquake Catalog | No |
+| Feriados | Próximos feriados nacionales | Nager.Date v4 | No |
+| Mi presupuesto | Conversión entre monedas | Frankfurter | No |
+| Fotos del destino | Galería con crédito al autor | Unsplash | Sí |
+| Videos del destino | Videos incrustados | YouTube Data API v3 | Sí |
+| Inicio de sesión | "Continuar con Google" | Google Identity Services | Client ID |
+
+Además, **Mi mundo** usa Leaflet y un catálogo local de países (no es una API externa).
 
 ## ✨ Funcionalidades principales
 
@@ -83,8 +89,8 @@ Estructura JSON acordada para publicar y descargar fichas de destino entre grupo
 
 ## 🛠️ Tecnologías
 
-- ASP.NET Core (.NET 10) — MVC y Web API
-- Entity Framework Core 10 (Code First con migraciones)
+- ASP.NET Core (.NET 11) — MVC y Web API
+- Entity Framework Core 11 (Code First con migraciones)
 - SQL Server
 - Autenticación con JWT (API) y cookies (Web)
 - Razor / Model Binding
@@ -94,7 +100,7 @@ Estructura JSON acordada para publicar y descargar fichas de destino entre grupo
 
 ## 🚀 Cómo correr el proyecto localmente
 
-**Requisitos:** SDK de .NET 10, SQL Server (LocalDB o Express) y la herramienta de migraciones de EF:
+**Requisitos:** SDK de .NET 11, SQL Server (LocalDB o Express) y la herramienta de migraciones de EF:
 
 ```bash
 dotnet tool install --global dotnet-ef
@@ -119,7 +125,21 @@ dotnet tool install --global dotnet-ef
 
 ## 🔑 Variables de entorno / API Keys
 
-Cada integrante deberá obtener sus propias API keys para los servicios utilizados (YouTube Data API, Google Places, OpenWeatherMap, Unsplash, TikTok API, Viator/GetYourGuide, etc.) y colocarlas en un archivo de configuración local o en `user-secrets`, que **no se debe subir al repositorio** (ver `.gitignore`).
+Cada integrante debe guardar sus propias llaves con `user-secrets`. Nunca van en `appsettings.json` ni en el repositorio (ver `.gitignore`). Si falta una llave, solo la sección que depende de ella queda sin datos y el resto del sitio sigue funcionando.
+
+```powershell
+dotnet user-secrets set "RestCountries:ApiKey" "TU_CLAVE" --project WellRoute.API
+dotnet user-secrets set "Unsplash:AccessKey" "TU_CLAVE" --project WellRoute.API
+dotnet user-secrets set "YouTube:ApiKey" "TU_CLAVE" --project WellRoute.API
+
+# El Client ID de Google se guarda en la API y en la Web
+dotnet user-secrets set "Google:ClientId" "TU_CLIENT_ID.apps.googleusercontent.com" --project WellRoute.API
+dotnet user-secrets set "Google:ClientId" "TU_CLIENT_ID.apps.googleusercontent.com" --project WellRoute.Web
+```
+
+Open-Meteo, Wikipedia, Wikidata, USGS, Nager.Date y Frankfurter no necesitan llave. El `User-Agent` con el que se identifica WellRoute ante estos servicios se puede cambiar en `ApisExternas:UserAgent`.
+
+Créditos que exigen sus licencias: Open-Meteo (CC BY 4.0), Wikipedia (CC BY-SA), Wikidata (CC0), imágenes de Wikimedia Commons (licencia propia de cada imagen) y fotos de Unsplash (autor y enlace, que la ficha ya muestra).
 
 ### Información del país con REST Countries
 

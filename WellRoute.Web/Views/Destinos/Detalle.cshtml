@@ -15,6 +15,10 @@
     };
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/ficha-extra.css" asp-append-version="true" />
+}
+
 <nav class="crumbs" aria-label="Ruta de navegación">
     <span class="row g6">
         <a asp-controller="Home" asp-action="Index">Destinos</a>
@@ -42,6 +46,28 @@
             <h2>Sobre el destino</h2>
             <p class="pre-line">@destino.Descripcion</p>
         </section>
+
+        @if (Model.Fotos is { Count: > 0 })
+        {
+            <section class="card sec" aria-labelledby="titulo-fotos">
+                <h2 id="titulo-fotos">Fotos del destino</h2>
+
+                <div class="fotos">
+                    @foreach (var foto in Model.Fotos)
+                    {
+                        <figure>
+                            <a href="@foto.PaginaUrl" target="_blank" rel="noopener noreferrer">
+                                <img src="@foto.UrlPequena" alt="@(foto.Descripcion ?? $"Foto de {destino.Nombre}")" loading="lazy" referrerpolicy="no-referrer" />
+                            </a>
+                            <figcaption>
+                                Foto de <a href="@foto.AutorUrl" target="_blank" rel="noopener noreferrer">@foto.Autor</a>
+                                en <a href="https://unsplash.com/?utm_source=WellRoute&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+                            </figcaption>
+                        </figure>
+                    }
+                </div>
+            </section>
+        }
 
         <section class="card sec" aria-labelledby="titulo-clima">
             <h2 id="titulo-clima">El clima del viajero</h2>
@@ -100,6 +126,49 @@
             }
         </section>
 
+        <section class="card sec" aria-labelledby="titulo-cuando">
+            <h2 id="titulo-cuando">Cuándo ir</h2>
+
+            @if (Model.CuandoIr is null)
+            {
+                <p class="muted">El historial del clima no está disponible por ahora.</p>
+            }
+            else
+            {
+                var cuando = Model.CuandoIr;
+                var mayorLluvia = Math.Max(1d, cuando.Meses.Max(m => m.LluviaMm ?? 0d));
+                var nombresMejores = cuando.Meses
+                    .Where(m => cuando.MejoresMeses.Contains(m.Mes))
+                    .Select(m => m.Nombre.ToLowerInvariant());
+
+                <p class="sec-sub">
+                    Promedios de @cuando.AnioDesde a @cuando.AnioHasta en @cuando.Lugar.
+                    @if (cuando.MejoresMeses.Count > 0)
+                    {
+                        <text>Según temperatura y lluvia, los meses más agradables son <b>@string.Join(", ", nombresMejores)</b>.</text>
+                    }
+                </p>
+
+                <div class="meses">
+                    @foreach (var mes in cuando.Meses)
+                    {
+                        var anchoLluvia = ((mes.LluviaMm ?? 0d) * 100d / mayorLluvia).ToString("0", System.Globalization.CultureInfo.InvariantCulture);
+
+                        <div class="mes @(cuando.MejoresMeses.Contains(mes.Mes) ? "mejor" : "")">
+                            <b>@mes.Nombre</b>
+                            <span>@(mes.Maxima?.ToString("0", es) ?? "-")° / <span class="muted">@(mes.Minima?.ToString("0", es) ?? "-")°</span></span>
+                            <div class="mes-barra" role="img" aria-label="Lluvia de @mes.Nombre"><i style="width:@anchoLluvia%"></i></div>
+                            <small>Lluvia @(mes.LluviaMm?.ToString("0", es) ?? "-") mm</small>
+                        </div>
+                    }
+                </div>
+
+                <p class="aviso-ejemplo">
+                    Orientativo. Datos históricos: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0).
+                </p>
+            }
+        </section>
+
         <section class="card sec" aria-labelledby="titulo-lugares">
             <h2 id="titulo-lugares">Lugares cercanos para conocer</h2>
 
@@ -137,6 +206,155 @@
                 </p>
             }
         </section>
+
+        <section class="card sec" aria-labelledby="titulo-emblematicos">
+            <h2 id="titulo-emblematicos">Patrimonio de la Humanidad cerca</h2>
+
+            @if (Model.Emblematicos is null)
+            {
+                <p class="muted">Los lugares emblemáticos no están disponibles por ahora.</p>
+            }
+            else if (Model.Emblematicos.Count == 0)
+            {
+                <p class="muted">No hay sitios de la UNESCO registrados en un radio de 150 km.</p>
+            }
+            else
+            {
+                <div class="lugares">
+                    @foreach (var sitio in Model.Emblematicos)
+                    {
+                        <article class="lugar">
+                            @if (!string.IsNullOrEmpty(sitio.ImagenUrl))
+                            {
+                                <img src="@sitio.ImagenUrl" alt="" loading="lazy" referrerpolicy="no-referrer" />
+                            }
+                            <div class="lugar-body">
+                                <h3>@sitio.Nombre</h3>
+                                @if (!string.IsNullOrWhiteSpace(sitio.Descripcion))
+                                {
+                                    <p>@sitio.Descripcion</p>
+                                }
+                                @if (sitio.DistanciaKm < 100000)
+                                {
+                                    <small class="muted">A unos @sitio.DistanciaKm.ToString("0", es) km</small>
+                                }
+                                <a href="@(sitio.WikipediaUrl ?? sitio.WikidataUrl)" target="_blank" rel="noopener noreferrer">
+                                    Leer más en @(sitio.WikipediaUrl is null ? "Wikidata" : "Wikipedia")
+                                </a>
+                            </div>
+                        </article>
+                    }
+                </div>
+                <p class="aviso-ejemplo">
+                    Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a> (CC0).
+                    Imágenes: Wikimedia Commons, cada una con su propia licencia.
+                </p>
+            }
+        </section>
+
+        <section class="card sec" aria-labelledby="titulo-seguridad">
+            <h2 id="titulo-seguridad">Seguridad: actividad sísmica</h2>
+
+            @if (Model.Sismos is null)
+            {
+                <p class="muted">Los datos de sismos no están disponibles por ahora.</p>
+            }
+            else
+            {
+                var sismos = Model.Sismos;
+
+                if (sismos.Total == 0)
+                {
+                    <p>
+                        No se registraron sismos de magnitud @sismos.MagnitudMinima.ToString("0.0", es) o mayor
+                        a menos de @sismos.RadioKm km en los últimos @sismos.Dias días.
+                    </p>
+                }
+                else
+                {
+                    <p>
+                        En los últimos @sismos.Dias días hubo <b>@sismos.Total @(sismos.Total == 1 ? "sismo" : "sismos")</b>
+                        de magnitud @sismos.MagnitudMinima.ToString("0.0", es) o mayor a menos de @sismos.RadioKm km.
+                        @if (sismos.MayorMagnitud is double mayor)
+                        {
+                            <text>El más fuerte fue de magnitud <b>@mayor.ToString("0.0", es)</b>.</text>
+                        }
+                    </p>
+
+                    <ul class="lista-simple">
+                        @foreach (var sismo in sismos.Recientes)
+                        {
+                            <li>
+                                <span>
+                                    <b>M @sismo.Magnitud.ToString("0.0", es)</b> · @sismo.Lugar
+                                </span>
+                                <span class="muted">@sismo.Fecha.ToString("d MMM yyyy", es)</span>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                <p class="aviso-ejemplo">
+                    Información orientativa, no sustituye las recomendaciones oficiales de viaje.
+                    Fuente: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS</a>.
+                </p>
+            }
+        </section>
+
+        <section class="card sec" aria-labelledby="titulo-feriados">
+            <h2 id="titulo-feriados">Feriados próximos</h2>
+
+            @if (Model.Feriados is null)
+            {
+                <p class="muted">Los feriados no están disponibles por ahora.</p>
+            }
+            else if (Model.Feriados.Proximos.Count == 0)
+            {
+                <p class="muted">No encontramos feriados nacionales próximos para @Model.Feriados.Pais.</p>
+            }
+            else
+            {
+                <p class="sec-sub">Conviene saberlo: en estas fechas muchos comercios y atracciones cambian su horario.</p>
+
+                <ul class="lista-simple">
+                    @foreach (var feriado in Model.Feriados.Proximos)
+                    {
+                        <li>
+                            <span>@feriado.Nombre</span>
+                            <span class="muted">@feriado.Fecha.ToString("ddd d MMM yyyy", es)</span>
+                        </li>
+                    }
+                </ul>
+
+                <p class="aviso-ejemplo">
+                    Feriados nacionales de @Model.Feriados.Pais. Fuente:
+                    <a href="https://nagerholidays.com/" target="_blank" rel="noopener noreferrer">Nager.Date</a>.
+                </p>
+            }
+        </section>
+
+        @if (Model.Videos is { Count: > 0 })
+        {
+            <section class="card sec" aria-labelledby="titulo-videos">
+                <h2 id="titulo-videos">Videos del destino</h2>
+
+                <div class="videos">
+                    @foreach (var video in Model.Videos)
+                    {
+                        <figure>
+                            <iframe src="https://www.youtube-nocookie.com/embed/@video.VideoId"
+                                    title="@video.Titulo"
+                                    loading="lazy"
+                                    allow="encrypted-media; picture-in-picture; fullscreen"
+                                    allowfullscreen
+                                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                            <figcaption>@video.Titulo · @video.Canal</figcaption>
+                        </figure>
+                    }
+                </div>
+                <p class="aviso-ejemplo">Videos de YouTube.</p>
+            </section>
+        }
 
         <section class="card sec" aria-labelledby="titulo-pais">
             <h2 id="titulo-pais">Información del país</h2>

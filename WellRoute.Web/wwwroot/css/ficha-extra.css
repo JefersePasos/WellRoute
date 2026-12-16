@@ -1,0 +1,129 @@
+/* Secciones de la ficha que vienen de APIs externas: fotos, cuándo ir, sismos, feriados y videos. */
+
+.fotos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+    .fotos figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .fotos img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+        display: block;
+        background: var(--line);
+    }
+
+    .fotos figcaption {
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+        .fotos figcaption a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+.meses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.mes {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+}
+
+    .mes.mejor {
+        background: var(--primary-soft);
+        border-color: transparent;
+    }
+
+    .mes small {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+.mes-barra {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+    .mes-barra i {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+    }
+
+.lista-simple {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+    .lista-simple li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+    }
+
+        .lista-simple li:last-child {
+            border-bottom: 0;
+        }
+
+    .lista-simple .muted {
+        white-space: nowrap;
+    }
+
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+    .videos figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .videos iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 12px;
+        background: var(--line);
+    }
+
+    .videos figcaption {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+@media (max-width: 700px) {
+    .fotos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

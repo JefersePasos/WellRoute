@@ -20,6 +20,20 @@ public sealed class AuthApiClient(HttpClient http)
         return (respuesta.StatusCode, datos);
     }
 
+    // "Continuar con Google": se envía a la API el token de identidad que entregó Google.
+    public async Task<(HttpStatusCode Estado, LoginResult? Datos)> LoginGoogleAsync(
+        string idToken, CancellationToken ct)
+    {
+        using var respuesta = await http.PostAsJsonAsync(
+            "api/auth/google", new GoogleLoginRequest { IdToken = idToken }, ct);
+
+        var datos = respuesta.IsSuccessStatusCode
+            ? await respuesta.Content.ReadFromJsonAsync<LoginResult>(cancellationToken: ct)
+            : null;
+
+        return (respuesta.StatusCode, datos);
+    }
+
     public async Task<PerfilApi?> ObtenerPerfilAsync(string token, CancellationToken ct)
     {
         using var solicitud = new HttpRequestMessage(HttpMethod.Get, "api/auth/me");

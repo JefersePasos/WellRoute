@@ -152,6 +152,24 @@ public sealed class AdminApiClient(HttpClient http)
     public Task<RespuestaApi<List<LugarDto>>> ObtenerLugaresDestinoAsync(int id, CancellationToken ct) =>
         EnviarAsync<List<LugarDto>>(HttpMethod.Get, $"api/destinos/{id}/lugares", null, null, ct);
 
+    public Task<RespuestaApi<CuandoIrDto>> ObtenerCuandoIrDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<CuandoIrDto>(HttpMethod.Get, $"api/destinos/{id}/cuando-ir", null, null, ct);
+
+    public Task<RespuestaApi<FeriadosDto>> ObtenerFeriadosDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<FeriadosDto>(HttpMethod.Get, $"api/destinos/{id}/feriados", null, null, ct);
+
+    public Task<RespuestaApi<SismosDto>> ObtenerSismosDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<SismosDto>(HttpMethod.Get, $"api/destinos/{id}/sismos", null, null, ct);
+
+    public Task<RespuestaApi<List<LugarEmblematicoDto>>> ObtenerEmblematicosDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<List<LugarEmblematicoDto>>(HttpMethod.Get, $"api/destinos/{id}/emblematicos", null, null, ct);
+
+    public Task<RespuestaApi<List<FotoDestinoDto>>> ObtenerFotosDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<List<FotoDestinoDto>>(HttpMethod.Get, $"api/destinos/{id}/fotos", null, null, ct);
+
+    public Task<RespuestaApi<List<VideoDestinoDto>>> ObtenerVideosDestinoAsync(int id, CancellationToken ct) =>
+        EnviarAsync<List<VideoDestinoDto>>(HttpMethod.Get, $"api/destinos/{id}/videos", null, null, ct);
+
     // ---------- Favoritos ----------
     public Task<RespuestaApi<List<DestinoListaDto>>> ListarFavoritosAsync(string token, CancellationToken ct) =>
         EnviarAsync<List<DestinoListaDto>>(HttpMethod.Get, "api/favoritos", token, null, ct);

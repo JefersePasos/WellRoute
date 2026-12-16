@@ -1,7 +1,12 @@
 ﻿@model WellRoute.Models.Dtos.LoginRequest
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuracion
 
 @{
     ViewData["Title"] = "Iniciar sesión";
+
+    // Si no hay Client ID en user-secrets, el botón de Google no se muestra.
+    var googleClientId = Configuracion["Google:ClientId"];
+    var googleActivo = !string.IsNullOrWhiteSpace(googleClientId);
 }
 
 <section class="login">
@@ -75,6 +80,21 @@
                 </button>
             </form>
 
+            @if (googleActivo)
+            {
+                <div class="row" style="align-items:center;gap:12px;margin:18px 0 14px" aria-hidden="true">
+                    <span style="flex:1;height:1px;background:var(--line)"></span>
+                    <span class="muted" style="font-size:13px">o</span>
+                    <span style="flex:1;height:1px;background:var(--line)"></span>
+                </div>
+
+                <div id="boton-google" style="display:flex;justify-content:center;min-height:44px"></div>
+
+                <form id="form-google" asp-controller="Cuenta" asp-action="LoginGoogle" method="post" asp-antiforgery="true">
+                    <input type="hidden" name="credential" id="credencial-google" />
+                </form>
+            }
+
             <a asp-controller="Home" asp-action="Index" class="volver">
                 Explorar destinos sin cuenta
                 <svg class="i" aria-hidden="true" style="width:16px;height:16px"><use href="#i-arrow" /></svg>
@@ -85,6 +105,31 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    @if (googleActivo)
+    {
+        <script>
+            // Google llama a esta función cuando termina de cargar su librería.
+            window.onGoogleLibraryLoad = function () {
+                google.accounts.id.initialize({
+                    client_id: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(googleClientId)),
+                    callback: function (respuesta) {
+                        document.getElementById('credencial-google').value = respuesta.credential;
+                        document.getElementById('form-google').submit();
+                    }
+                });
+
+                google.accounts.id.renderButton(document.getElementById('boton-google'), {
+                    theme: 'outline',
+                    size: 'large',
+                    text: 'continue_with',
+                    shape: 'pill',
+                    locale: 'es',
+                    width: 320
+                });
+            };
+        </script>
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+    }
     <script>
         (function () {
             var boton = document.getElementById('mostrar-clave');

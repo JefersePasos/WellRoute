@@ -1,6 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Security.Cryptography;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using WellRoute.Arquitecture.Auditoria;
+using WellRoute.Arquitecture.Roles;
 using WellRoute.Arquitecture.Security;
 using WellRoute.DataAccess.Context;
 using WellRoute.Models.Dtos;
@@ -11,6 +13,7 @@ namespace WellRoute.Arquitecture.Auth
 	public interface IAuthService
 	{
 		Task<LoginResult> LoginAsync(LoginRequest request);
+		Task<LoginResult> LoginGoogleAsync(string idToken, CancellationToken ct);
         Task<EstadoCambioContrasena> CambiarContrasenaTemporalAsync(
 			int usuarioId,
 			CambiarContrasenaTemporalRequest solicitud,
@@ -27,19 +30,22 @@ namespace WellRoute.Arquitecture.Auth
 		private readonly ITokenService _tokenService;
 		private readonly AuthOptions _opciones;
 		private readonly IAuditoriaService _auditoria;
+		private readonly IGoogleTokenValidator _google;
 
 		public AuthService(
 			WellRouteDbContext context,
 			IPasswordHasher hasher,
 			ITokenService tokenService,
 			IOptions<AuthOptions> opciones,
-			IAuditoriaService auditoria)
+			IAuditoriaService auditoria,
+			IGoogleTokenValidator google)
 		{
 			_context = context;
 			_hasher = hasher;
 			_tokenService = tokenService;
 			_opciones = opciones.Value;
 			_auditoria = auditoria;
+			_google = google;
 		}
 
 		public async Task<LoginResult> LoginAsync(LoginRequest request)
@@ -95,6 +101,130 @@ namespace WellRoute.Arquitecture.Auth
 				};
 			}
 
+			return await EmitirSesionAsync(usuario, ahora);
+		}
+		public async Task<LoginResult> LoginGoogleAsync(string idToken, CancellationToken ct)
+		{
+			if (!_google.Configurado)
+			{
+				return new LoginResult
+				{
+					Resultado = ResultadoLogin.NoDisponible,
+					Mensaje = "El acceso con Google no está disponible por ahora."
+				};
+			}
+
+			var perfil = await _google.ValidarAsync(idToken, ct);
+
+			if (perfil is null || !perfil.EmailVerificado)
+			{
+				await _auditoria.RegistrarAccesoAsync(TipoAcceso.LoginFallido, null, perfil?.Email);
+				return new LoginResult
+				{
+					Resultado = ResultadoLogin.CredencialesInvalidas,
+					Mensaje = "No se pudo verificar la cuenta de Google."
+				};
+			}
+
+			var ahora = DateTime.UtcNow;
+			var email = perfil.Email.Trim();
+
+			var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email, ct);
+
+			// Primera vez con esta cuenta: se crea un usuario estándar. Google ya comprobó el correo.
+			usuario ??= await CrearUsuarioDeGoogleAsync(perfil, email, ahora, ct);
+
+			if (usuario.FechaBloqueoHasta.HasValue && usuario.FechaBloqueoHasta.Value > ahora)
+			{
+				await _auditoria.RegistrarAccesoAsync(TipoAcceso.CuentaBloqueada, usuario.UsuarioID, email);
+				return CuentaBloqueada(usuario.FechaBloqueoHasta.Value, ahora);
+			}
+
+			if (!usuario.Activo)
+			{
+				await _auditoria.RegistrarAccesoAsync(TipoAcceso.CuentaInactiva, usuario.UsuarioID, email);
+				return new LoginResult
+				{
+					Resultado = ResultadoLogin.CuentaInactiva,
+					Mensaje = "La cuenta está desactivada. Contacta a un administrador."
+				};
+			}
+
+			// Una cuenta creada por un administrador debe cambiar su contraseña temporal antes de entrar por otra vía.
+			if (usuario.DebeCambiarContrasena)
+			{
+				await _auditoria.RegistrarAccesoAsync(TipoAcceso.LoginFallido, usuario.UsuarioID, email);
+				return new LoginResult
+				{
+					Resultado = ResultadoLogin.CredencialesInvalidas,
+					Mensaje = "Tu cuenta tiene una contraseña temporal pendiente. Inicia sesión con tu correo y contraseña para cambiarla."
+				};
+			}
+
+			return await EmitirSesionAsync(usuario, ahora);
+		}
+
+		private async Task<Usuario> CrearUsuarioDeGoogleAsync(
+			PerfilGoogle perfil, string email, DateTime ahora, CancellationToken ct)
+		{
+			// La contraseña es aleatoria y nadie la conoce: esta cuenta solo entra con Google
+			// hasta que un administrador le restablezca una contraseña.
+			var (hash, salt) = _hasher.Hashear(Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
+
+			var nombre = perfil.Nombre.Trim();
+			var foto = perfil.Foto ?? string.Empty;
+
+			var usuario = new Usuario
+			{
+				Nombre = nombre.Length > 100 ? nombre[..100] : nombre,
+				Email = email,
+				PasswordHash = hash,
+				PasswordSalt = salt,
+				Telefono = string.Empty,
+				FotoPerfil = foto.Length > 500 ? string.Empty : foto,
+				Activo = true,
+				FechaCreacion = ahora,
+				DebeCambiarContrasena = false
+			};
+
+			var rolEstandar = await _context.Roles
+				.AsNoTracking()
+				.FirstOrDefaultAsync(r => r.Nombre == RolesSistema.Usuario && r.Activo, ct);
+
+			if (rolEstandar is not null)
+				usuario.UsuarioRoles.Add(new Usuario_Rol { RolID = rolEstandar.RolID, FechaAsignacion = ahora });
+
+			_context.Usuarios.Add(usuario);
+
+			try
+			{
+				await _context.SaveChangesAsync(ct);
+			}
+			catch (DbUpdateException)
+			{
+				// Otra petición pudo crear la misma cuenta en ese instante: se usa la que ya existe.
+				_context.Entry(usuario).State = EntityState.Detached;
+
+				var existente = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email, ct);
+				if (existente is null)
+					throw;
+
+				return existente;
+			}
+
+			await _auditoria.RegistrarAsync(
+				ModulosBitacora.Autenticacion,
+				AccionesBitacora.Crear,
+				"Usuario",
+				usuario.UsuarioID.ToString(),
+				"Cuenta creada con Google");
+
+			return usuario;
+		}
+
+		// Genera el token y registra el acceso. Lo usan el login con contraseña y el de Google.
+		private async Task<LoginResult> EmitirSesionAsync(Usuario usuario, DateTime ahora)
+		{
 			var rolesActivos = _context.UsuarioRoles
 				.Where(ur => ur.UsuarioID == usuario.UsuarioID && ur.Rol.Activo);
 
@@ -125,6 +255,7 @@ namespace WellRoute.Arquitecture.Auth
 				DebeCambiarContrasena = usuario.DebeCambiarContrasena
 			};
 		}
+
         public async Task<EstadoCambioContrasena> CambiarContrasenaTemporalAsync(
 			int usuarioId,
 			CambiarContrasenaTemporalRequest solicitud,

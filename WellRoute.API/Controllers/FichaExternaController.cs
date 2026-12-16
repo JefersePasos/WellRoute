@@ -26,5 +26,41 @@ namespace WellRoute.API.Controllers
 		{
 			return this.ToActionResult(await _ficha.ObtenerLugaresAsync(id, ct));
 		}
+
+		[HttpGet("cuando-ir")]
+		public async Task<IActionResult> CuandoIr(int id, CancellationToken ct)
+		{
+			return this.ToActionResult(await _ficha.ObtenerCuandoIrAsync(id, ct));
+		}
+
+		[HttpGet("feriados")]
+		public async Task<IActionResult> Feriados(int id, CancellationToken ct)
+		{
+			return this.ToActionResult(await _ficha.ObtenerFeriadosAsync(id, ct));
+		}
+
+		[HttpGet("sismos")]
+		public async Task<IActionResult> Sismos(int id, CancellationToken ct)
+		{
+			return this.ToActionResult(await _ficha.ObtenerSismosAsync(id, ct));
+		}
+
+		[HttpGet("emblematicos")]
+		public async Task<IActionResult> Emblematicos(int id, CancellationToken ct)
+		{
+			return this.ToActionResult(await _ficha.ObtenerEmblematicosAsync(id, ct));
+		}
+
+		[HttpGet("fotos")]
+		public async Task<IActionResult> Fotos(int id, CancellationToken ct)
+		{
+			return this.ToActionResult(await _ficha.ObtenerFotosAsync(id, ct));
+		}
+
+		[HttpGet("videos")]
+		public async Task<IActionResult> Videos(int id, CancellationToken ct)
+		{
+			return this.ToActionResult(await _ficha.ObtenerVideosAsync(id, ct));
+		}
 	}
 }
