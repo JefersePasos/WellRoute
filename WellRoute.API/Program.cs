@@ -6,6 +6,7 @@ using WellRoute.API;
 using WellRoute.Arquitecture.Auditoria;
 using WellRoute.Arquitecture.Auth;
 using WellRoute.Arquitecture.Destinos;
+using WellRoute.Arquitecture.Externas;
 using WellRoute.Arquitecture.Favoritos;
 using WellRoute.Arquitecture.Roles;
 using WellRoute.Arquitecture.Security;
@@ -41,10 +42,52 @@ builder.Services.AddScoped<IRolService, RolService>();
 builder.Services.AddScoped<IDestinoService, DestinoService>();
 builder.Services.AddScoped<IFavoritoService, FavoritoService>();
 
+// APIs externas gratuitas y sin llave: ubicación y clima (Open-Meteo) y lugares cercanos (Wikipedia).
+// Wikimedia pide un User-Agent con datos de contacto; se puede cambiar en ApisExternas:UserAgent.
+builder.Services.AddMemoryCache();
+var userAgentExterno = builder.Configuration["ApisExternas:UserAgent"]
+	?? "WellRoute/1.0 (https://github.com/JefersePasos/WellRoute; proyecto academico SC-701)";
+
+builder.Services.AddHttpClient<IGeocodificacionService, GeocodificacionService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://geocoding-api.open-meteo.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<IClimaService, ClimaService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://api.open-meteo.com/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddHttpClient<ILugaresService, LugaresService>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://es.wikipedia.org/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddScoped<IFichaExternaService, FichaExternaService>();
+
+// Tipos de cambio (Frankfurter, gratis y sin llave) y presupuesto de viajes.
+builder.Services.AddHttpClient<ITasasCambioService, FrankfurterClient>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://api.frankfurter.dev/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddScoped<IPresupuestoService, PresupuestoService>();
+
 // Historial de accesos y bitácora (issue #7)
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IContextoSolicitud, ContextoSolicitud>();
 builder.Services.AddScoped<IAuditoriaService, AuditoriaService>();
+
+builder.Services.AddScoped<IValidadorSesion, ValidadorSesion>();
+builder.Services.AddScoped<EventosJwt>();
 
 var jwt = builder.Configuration.GetSection(JwtOptions.Seccion).Get<JwtOptions>() ?? new JwtOptions();
 
@@ -56,7 +99,8 @@ if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 	.AddJwtBearer(options =>
 	{
-		options.MapInboundClaims = false;
+        options.EventsType = typeof(EventosJwt);
+        options.MapInboundClaims = false;
 		options.TokenValidationParameters = new TokenValidationParameters
 		{
 			ValidateIssuer = true,
@@ -83,6 +127,8 @@ builder.Services.AddAuthorization(opciones =>
 			.RequireAuthenticatedUser()
 			.RequireClaim(ClaimNombres.DebeCambiarContrasena, "true"));
 	});
+
+
 
 // Add services to the container.
 builder.Services.AddControllers();

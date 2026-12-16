@@ -67,6 +67,8 @@ public sealed class DestinosController(AdminApiClient api) : Controller
             Destino = respuesta.Datos,
             PuedeFavoritos = puedeFavoritos,
             EsFavorito = esFavorito,
+            Clima = clima.Exitosa ? clima.Datos : null,
+            Lugares = lugares.Exitosa ? lugares.Datos : null,
             Pais = pais,
 
             ErrorPais = pais is null

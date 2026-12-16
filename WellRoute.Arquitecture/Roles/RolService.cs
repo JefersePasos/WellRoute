@@ -3,7 +3,7 @@ using WellRoute.Arquitecture.Auditoria;
 using WellRoute.DataAccess.Context;
 using WellRoute.Models.Dtos;
 using WellRoute.Models.Entities;
-
+using WellRoute.Arquitecture.Security;
 namespace WellRoute.Arquitecture.Roles;
 
 public interface IRolService
@@ -153,6 +153,8 @@ public class RolService(WellRouteDbContext db, IAuditoriaService auditoria) : IR
         foreach (var permisoId in permisoIds.Where(p => !actuales.Contains(p)))
             rol.RolPermisos.Add(new Rol_Permiso { PermisoID = permisoId, FechaAsignacion = ahora });
 
+        await SesionesUsuario.InvalidarUsuariosDelRolAsync(db, id, ct);
+
         try
         {
             await db.SaveChangesAsync(ct);
@@ -185,6 +187,9 @@ public class RolService(WellRouteDbContext db, IAuditoriaService auditoria) : IR
             return ResultadoOperacion<bool>.Ok(true);
 
         rol.Activo = activo;
+
+        await SesionesUsuario.InvalidarUsuariosDelRolAsync(db, id, ct);
+
         await db.SaveChangesAsync(ct);
 
         await auditoria.RegistrarAsync(

@@ -42,6 +42,12 @@ public sealed class DestinoFichaViewModel
 {
     public DestinoDetalleDto Destino { get; init; } = new();
 
+    // null = el clima no se pudo obtener (la ficha sigue funcionando sin esa sección).
+    public ClimaDto? Clima { get; init; }
+
+    // null = los lugares cercanos no se pudieron obtener. Lista vacía = no hay lugares cerca.
+    public List<LugarDto>? Lugares { get; init; }
+
     public bool PuedeFavoritos { get; init; }
 
     public bool EsFavorito { get; init; }

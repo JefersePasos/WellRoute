@@ -164,6 +164,9 @@ public class UsuarioService(
         usuario.Email = email;
         usuario.Telefono = solicitud.Telefono?.Trim() ?? string.Empty;
         usuario.FechaActualizacion = ahora;
+        // La edición puede cambiar la identidad o los roles.
+        // Las sesiones anteriores deberán iniciar sesión nuevamente.
+        SesionesUsuario.Invalidar(usuario);
 
         foreach (var ur in usuario.UsuarioRoles.Where(x => !rolIds.Contains(x.RolID)).ToList())
             db.UsuarioRoles.Remove(ur);
@@ -216,6 +219,9 @@ public class UsuarioService(
 
         usuario.Activo = activo;
         usuario.FechaActualizacion = DateTime.UtcNow;
+
+        SesionesUsuario.Invalidar(usuario);
+
         await db.SaveChangesAsync(ct);
 
         await auditoria.RegistrarAsync(
@@ -245,6 +251,9 @@ public class UsuarioService(
         usuario.IntentosFallidos = 0;
         usuario.FechaBloqueoHasta = null;
         usuario.FechaActualizacion = DateTime.UtcNow;
+
+        SesionesUsuario.Invalidar(usuario);
+
         await db.SaveChangesAsync(ct);
 
         await auditoria.RegistrarAsync(

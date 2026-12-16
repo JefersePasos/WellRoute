@@ -1,0 +1,127 @@
+﻿@model WellRoute.Web.Mock.PresupuestoDemo
+
+@{
+    ViewData["Title"] = "Mi presupuesto";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    Func<decimal, string> eur = v => v.ToString("#,0", es) + " €";
+    var ok = Model.Restante >= 0;
+    var categorias = new[] { "Vuelos", "Alojamiento", "Entradas", "Comida", "Transporte", "Otros" };
+}
+
+<div class="page-head">
+    <div>
+        <span class="eyebrow-ej" style="color:var(--teal-ink)">Plan de viaje</span>
+        <h1>Mi presupuesto</h1>
+        <p>Entiende cuánto cuesta tu viaje, qué ya has pagado y si te queda margen antes de reservar.</p>
+    </div>
+    <div class="row wrap gap-2">
+        <span class="chip t-grey">París · 4 días</span>
+        <span class="chip t-grey">18–22 may 2026</span>
+        <span class="chip t-grey">2 personas</span>
+        <span class="chip t-grey">EUR</span>
+        <span class="chip t-grey">Datos de ejemplo</span>
+    </div>
+</div>
+
+<div class="kpis">
+    <div class="card kpi" style="background:var(--primary-soft)">
+        <span class="kpi-t" style="color:var(--primary)">Presupuesto máximo</span>
+        <b>@eur(Model.Maximo)</b>
+        <small>Límite orientativo para 2 personas</small>
+    </div>
+    <div class="card kpi" style="background:var(--violet-soft)">
+        <span class="kpi-t" style="color:var(--violet-ink)">Coste total previsto</span>
+        <b>@eur(Model.Total)</b>
+        <small>Reservas, estimaciones y gastos</small>
+    </div>
+    <div class="card kpi" style="background:var(--sun-soft)">
+        <span class="kpi-t" style="color:var(--sun-ink)">Ya pagado</span>
+        <b>@eur(Model.Pagado)</b>
+        <small>Pagos completos y depósitos</small>
+    </div>
+    <div class="card kpi @(ok ? "ok" : "bad")">
+        <span class="kpi-t">Dinero disponible</span>
+        <b>@(ok ? "" : "−")@eur(Math.Abs(Model.Restante))</b>
+        <small>@(ok ? "Margen restante" : "Por encima del límite")</small>
+    </div>
+</div>
+
+<div class="bmain">
+    <section class="card tabla-card">
+        <div style="padding:20px 24px 8px">
+            <h2 class="serif" style="font-size:22px">Lista de gastos</h2>
+            <small class="muted">@Model.Gastos.Count gastos · @eur(Model.Total) total previsto</small>
+        </div>
+        <div class="tabla-wrap">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Categoría</th>
+                        <th class="text-end">Coste</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var g in Model.Gastos)
+                    {
+                        var claseEstado = g.Estado switch
+                        {
+                            "Pagado" => "t-teal",
+                            "Reservado" => "t-primary",
+                            _ => "t-sun"
+                        };
+
+                        <tr>
+                            <td>
+                                <b>@g.Concepto</b>
+                                <div class="muted" style="font-size:13px">@g.Detalle</div>
+                            </td>
+                            <td><span class="chip t-primary">@g.Categoria</span></td>
+                            <td class="text-end"><b>@eur(g.Monto)</b></td>
+                            <td><span class="chip @claseEstado">@g.Estado</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <aside class="side">
+        <section class="card sec">
+            <h2 style="font-size:20px">Distribución del coste</h2>
+            @foreach (var c in categorias)
+            {
+                var monto = Model.Gastos.Where(g => g.Categoria == c).Sum(g => g.Monto);
+                var p = Model.Total == 0 ? 0m : monto * 100m / Model.Total;
+                <div class="cat-fila">
+                    <div class="row" style="justify-content:space-between">
+                        <span>@c</span>
+                        <b>@p.ToString("0", es) %</b>
+                    </div>
+                    <div class="track"><i style="width:@p.ToString("0.0", inv)%"></i></div>
+                </div>
+            }
+        </section>
+
+        <section class="card sec">
+            <h2 style="font-size:20px">Más herramientas</h2>
+            <p class="muted" style="font-size:13px;margin-bottom:12px">Próximamente, con enlaces a proveedores.</p>
+            <div class="stack" style="gap:10px">
+                <div class="tool">
+                    <span class="ib t-primary"><svg class="i"><use href="#i-plane" /></svg></span>
+                    <span class="tx"><b>Buscar vuelos</b><small>Madrid → París · 18–22 may</small></span>
+                </div>
+                <div class="tool">
+                    <span class="ib t-violet"><svg class="i"><use href="#i-bed" /></svg></span>
+                    <span class="tx"><b>Buscar alojamiento</b><small>París · 4 noches · 2 personas</small></span>
+                </div>
+                <div class="tool">
+                    <span class="ib t-coral"><svg class="i"><use href="#i-ticket" /></svg></span>
+                    <span class="tx"><b>Buscar entradas</b><small>Torre Eiffel, Louvre y más</small></span>
+                </div>
+            </div>
+        </section>
+    </aside>
+</div>

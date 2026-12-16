@@ -1,0 +1,136 @@
+@model WellRoute.Web.Models.GastoFormViewModel
+@using WellRoute.Models.Dtos
+
+@{
+    var esEdicion = Model.GastoID.HasValue;
+    ViewData["Title"] = esEdicion ? "Editar gasto" : "Nuevo gasto";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="Index" asp-route-id="@Model.ViajeID">Mi presupuesto</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@ViewData["Title"]</b>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p>Guarda el monto en la moneda en la que lo pagas; el total se convierte solo a la moneda del viaje.</p>
+        </div>
+    </div>
+
+    <section class="card sec">
+        <form asp-action="@(esEdicion ? "EditarGasto" : "CrearGasto")" method="post" class="form-stack">
+            <input type="hidden" name="ViajeID" value="@Model.ViajeID" />
+            @if (esEdicion)
+            {
+                <input type="hidden" name="GastoID" value="@Model.GastoID" />
+            }
+
+            <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+
+            <div class="form-grid">
+                <div class="field completo">
+                    <label asp-for="Concepto"></label>
+                    <span class="inp">
+                        <input asp-for="Concepto" autocomplete="off" placeholder="Ej. Vuelos Madrid–París" />
+                    </span>
+                    <span asp-validation-for="Concepto" class="field-error"></span>
+                </div>
+
+                <div class="field completo">
+                    <label asp-for="Detalle"></label>
+                    <span class="inp">
+                        <input asp-for="Detalle" autocomplete="off" placeholder="Aerolínea, fechas, personas..." />
+                    </span>
+                    <span asp-validation-for="Detalle" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Categoria"></label>
+                    <span class="inp">
+                        <select asp-for="Categoria">
+                            <option value="">Selecciona una categoría</option>
+                            @foreach (var categoria in CategoriasGasto.Todas)
+                            {
+                                <option value="@categoria">@categoria</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="Categoria" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Estado"></label>
+                    <span class="inp">
+                        <select asp-for="Estado">
+                            @foreach (var estado in EstadosGasto.Todos)
+                            {
+                                <option value="@estado">@estado</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="Estado" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="Monto">Monto</label>
+                    <span class="inp">
+                        <input type="number" id="Monto" name="Monto" min="0.01" step="0.01" inputmode="decimal"
+                               value="@(Model.Monto == 0m ? "" : Model.Monto.ToString("0.00", inv))" />
+                    </span>
+                    <span asp-validation-for="Monto" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Moneda"></label>
+                    <span class="inp">
+                        <select asp-for="Moneda">
+                            @foreach (var moneda in MonedasPresupuesto.Soportadas)
+                            {
+                                <option value="@moneda">@moneda</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="Moneda" class="field-error"></span>
+                </div>
+
+                <div class="field completo" id="campo-deposito">
+                    <label for="Deposito">Depósito adelantado (opcional)</label>
+                    <span class="inp">
+                        <input type="number" id="Deposito" name="Deposito" min="0" step="0.01" inputmode="decimal"
+                               value="@(Model.Deposito is decimal d ? d.ToString("0.00", inv) : "")" />
+                    </span>
+                    <span class="hint">Solo para gastos reservados: lo que ya adelantaste, en la moneda del gasto.</span>
+                    <span asp-validation-for="Deposito" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-acciones">
+                <a asp-action="Index" asp-route-id="@Model.ViajeID" class="btn ghost">Cancelar</a>
+                <button type="submit" class="btn primary">Guardar</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // El depósito solo aplica cuando el gasto está reservado.
+        (function () {
+            var estado = document.getElementById('Estado');
+            var campo = document.getElementById('campo-deposito');
+            if (!estado || !campo) return;
+
+            function actualizar() {
+                campo.style.display = estado.value === 'Reservado' ? '' : 'none';
+            }
+
+            estado.addEventListener('change', actualizar);
+            actualizar();
+        })();
+    </script>
+}

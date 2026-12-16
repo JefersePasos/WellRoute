@@ -1,0 +1,1562 @@
+﻿[
+    {
+        "codigo":  "AD",
+        "codigoNumerico":  20,
+        "nombre":  "Andorra",
+        "continente":  "Europa",
+        "latitud":  42.5,
+        "longitud":  1.5
+    },
+    {
+        "codigo":  "AE",
+        "codigoNumerico":  784,
+        "nombre":  "Emiratos Árabes Unidos",
+        "continente":  "Asia",
+        "latitud":  24,
+        "longitud":  54
+    },
+    {
+        "codigo":  "AF",
+        "codigoNumerico":  4,
+        "nombre":  "Afganistán",
+        "continente":  "Asia",
+        "latitud":  33,
+        "longitud":  65
+    },
+    {
+        "codigo":  "AG",
+        "codigoNumerico":  28,
+        "nombre":  "Antigua y Barbuda",
+        "continente":  "América",
+        "latitud":  17.05,
+        "longitud":  -61.8
+    },
+    {
+        "codigo":  "AL",
+        "codigoNumerico":  8,
+        "nombre":  "Albania",
+        "continente":  "Europa",
+        "latitud":  41,
+        "longitud":  20
+    },
+    {
+        "codigo":  "AM",
+        "codigoNumerico":  51,
+        "nombre":  "Armenia",
+        "continente":  "Asia",
+        "latitud":  40,
+        "longitud":  45
+    },
+    {
+        "codigo":  "AO",
+        "codigoNumerico":  24,
+        "nombre":  "Angola",
+        "continente":  "África",
+        "latitud":  -12.5,
+        "longitud":  18.5
+    },
+    {
+        "codigo":  "AR",
+        "codigoNumerico":  32,
+        "nombre":  "Argentina",
+        "continente":  "América",
+        "latitud":  -34,
+        "longitud":  -64
+    },
+    {
+        "codigo":  "AT",
+        "codigoNumerico":  40,
+        "nombre":  "Austria",
+        "continente":  "Europa",
+        "latitud":  47.33333333,
+        "longitud":  13.33333333
+    },
+    {
+        "codigo":  "AU",
+        "codigoNumerico":  36,
+        "nombre":  "Australia",
+        "continente":  "Oceanía",
+        "latitud":  -27,
+        "longitud":  133
+    },
+    {
+        "codigo":  "AZ",
+        "codigoNumerico":  31,
+        "nombre":  "Azerbaiyán",
+        "continente":  "Asia",
+        "latitud":  40.5,
+        "longitud":  47.5
+    },
+    {
+        "codigo":  "BA",
+        "codigoNumerico":  70,
+        "nombre":  "Bosnia y Herzegovina",
+        "continente":  "Europa",
+        "latitud":  44,
+        "longitud":  18
+    },
+    {
+        "codigo":  "BB",
+        "codigoNumerico":  52,
+        "nombre":  "Barbados",
+        "continente":  "América",
+        "latitud":  13.16666666,
+        "longitud":  -59.53333333
+    },
+    {
+        "codigo":  "BD",
+        "codigoNumerico":  50,
+        "nombre":  "Bangladesh",
+        "continente":  "Asia",
+        "latitud":  24,
+        "longitud":  90
+    },
+    {
+        "codigo":  "BE",
+        "codigoNumerico":  56,
+        "nombre":  "Bélgica",
+        "continente":  "Europa",
+        "latitud":  50.83333333,
+        "longitud":  4
+    },
+    {
+        "codigo":  "BF",
+        "codigoNumerico":  854,
+        "nombre":  "Burkina Faso",
+        "continente":  "África",
+        "latitud":  13,
+        "longitud":  -2
+    },
+    {
+        "codigo":  "BG",
+        "codigoNumerico":  100,
+        "nombre":  "Bulgaria",
+        "continente":  "Europa",
+        "latitud":  43,
+        "longitud":  25
+    },
+    {
+        "codigo":  "BH",
+        "codigoNumerico":  48,
+        "nombre":  "Bahrein",
+        "continente":  "Asia",
+        "latitud":  26,
+        "longitud":  50.55
+    },
+    {
+        "codigo":  "BI",
+        "codigoNumerico":  108,
+        "nombre":  "Burundi",
+        "continente":  "África",
+        "latitud":  -3.5,
+        "longitud":  30
+    },
+    {
+        "codigo":  "BJ",
+        "codigoNumerico":  204,
+        "nombre":  "Benín",
+        "continente":  "África",
+        "latitud":  9.5,
+        "longitud":  2.25
+    },
+    {
+        "codigo":  "BN",
+        "codigoNumerico":  96,
+        "nombre":  "Brunei",
+        "continente":  "Asia",
+        "latitud":  4.5,
+        "longitud":  114.66666666
+    },
+    {
+        "codigo":  "BO",
+        "codigoNumerico":  68,
+        "nombre":  "Bolivia",
+        "continente":  "América",
+        "latitud":  -17,
+        "longitud":  -65
+    },
+    {
+        "codigo":  "BR",
+        "codigoNumerico":  76,
+        "nombre":  "Brasil",
+        "continente":  "América",
+        "latitud":  -10,
+        "longitud":  -55
+    },
+    {
+        "codigo":  "BS",
+        "codigoNumerico":  44,
+        "nombre":  "Bahamas",
+        "continente":  "América",
+        "latitud":  24.25,
+        "longitud":  -76
+    },
+    {
+        "codigo":  "BT",
+        "codigoNumerico":  64,
+        "nombre":  "Bután",
+        "continente":  "Asia",
+        "latitud":  27.5,
+        "longitud":  90.5
+    },
+    {
+        "codigo":  "BW",
+        "codigoNumerico":  72,
+        "nombre":  "Botswana",
+        "continente":  "África",
+        "latitud":  -22,
+        "longitud":  24
+    },
+    {
+        "codigo":  "BY",
+        "codigoNumerico":  112,
+        "nombre":  "Bielorrusia",
+        "continente":  "Europa",
+        "latitud":  53,
+        "longitud":  28
+    },
+    {
+        "codigo":  "BZ",
+        "codigoNumerico":  84,
+        "nombre":  "Belice",
+        "continente":  "América",
+        "latitud":  17.25,
+        "longitud":  -88.75
+    },
+    {
+        "codigo":  "CA",
+        "codigoNumerico":  124,
+        "nombre":  "Canadá",
+        "continente":  "América",
+        "latitud":  60,
+        "longitud":  -95
+    },
+    {
+        "codigo":  "CD",
+        "codigoNumerico":  180,
+        "nombre":  "Congo (Rep. Dem.)",
+        "continente":  "África",
+        "latitud":  0,
+        "longitud":  25
+    },
+    {
+        "codigo":  "CF",
+        "codigoNumerico":  140,
+        "nombre":  "República Centroafricana",
+        "continente":  "África",
+        "latitud":  7,
+        "longitud":  21
+    },
+    {
+        "codigo":  "CG",
+        "codigoNumerico":  178,
+        "nombre":  "Congo",
+        "continente":  "África",
+        "latitud":  -1,
+        "longitud":  15
+    },
+    {
+        "codigo":  "CH",
+        "codigoNumerico":  756,
+        "nombre":  "Suiza",
+        "continente":  "Europa",
+        "latitud":  47,
+        "longitud":  8
+    },
+    {
+        "codigo":  "CI",
+        "codigoNumerico":  384,
+        "nombre":  "Costa de Marfil",
+        "continente":  "África",
+        "latitud":  8,
+        "longitud":  -5
+    },
+    {
+        "codigo":  "CL",
+        "codigoNumerico":  152,
+        "nombre":  "Chile",
+        "continente":  "América",
+        "latitud":  -30,
+        "longitud":  -71
+    },
+    {
+        "codigo":  "CM",
+        "codigoNumerico":  120,
+        "nombre":  "Camerún",
+        "continente":  "África",
+        "latitud":  6,
+        "longitud":  12
+    },
+    {
+        "codigo":  "CN",
+        "codigoNumerico":  156,
+        "nombre":  "China",
+        "continente":  "Asia",
+        "latitud":  35,
+        "longitud":  105
+    },
+    {
+        "codigo":  "CO",
+        "codigoNumerico":  170,
+        "nombre":  "Colombia",
+        "continente":  "América",
+        "latitud":  4,
+        "longitud":  -72
+    },
+    {
+        "codigo":  "CR",
+        "codigoNumerico":  188,
+        "nombre":  "Costa Rica",
+        "continente":  "América",
+        "latitud":  10,
+        "longitud":  -84
+    },
+    {
+        "codigo":  "CU",
+        "codigoNumerico":  192,
+        "nombre":  "Cuba",
+        "continente":  "América",
+        "latitud":  21.5,
+        "longitud":  -80
+    },
+    {
+        "codigo":  "CV",
+        "codigoNumerico":  132,
+        "nombre":  "Cabo Verde",
+        "continente":  "África",
+        "latitud":  16,
+        "longitud":  -24
+    },
+    {
+        "codigo":  "CY",
+        "codigoNumerico":  196,
+        "nombre":  "Chipre",
+        "continente":  "Europa",
+        "latitud":  35,
+        "longitud":  33
+    },
+    {
+        "codigo":  "CZ",
+        "codigoNumerico":  203,
+        "nombre":  "Chequia",
+        "continente":  "Europa",
+        "latitud":  49.75,
+        "longitud":  15.5
+    },
+    {
+        "codigo":  "DE",
+        "codigoNumerico":  276,
+        "nombre":  "Alemania",
+        "continente":  "Europa",
+        "latitud":  51,
+        "longitud":  9
+    },
+    {
+        "codigo":  "DJ",
+        "codigoNumerico":  262,
+        "nombre":  "Djibouti",
+        "continente":  "África",
+        "latitud":  11.5,
+        "longitud":  43
+    },
+    {
+        "codigo":  "DK",
+        "codigoNumerico":  208,
+        "nombre":  "Dinamarca",
+        "continente":  "Europa",
+        "latitud":  56,
+        "longitud":  10
+    },
+    {
+        "codigo":  "DM",
+        "codigoNumerico":  212,
+        "nombre":  "Dominica",
+        "continente":  "América",
+        "latitud":  15.41666666,
+        "longitud":  -61.33333333
+    },
+    {
+        "codigo":  "DO",
+        "codigoNumerico":  214,
+        "nombre":  "República Dominicana",
+        "continente":  "América",
+        "latitud":  19,
+        "longitud":  -70.66666666
+    },
+    {
+        "codigo":  "DZ",
+        "codigoNumerico":  12,
+        "nombre":  "Argelia",
+        "continente":  "África",
+        "latitud":  28,
+        "longitud":  3
+    },
+    {
+        "codigo":  "EC",
+        "codigoNumerico":  218,
+        "nombre":  "Ecuador",
+        "continente":  "América",
+        "latitud":  -2,
+        "longitud":  -77.5
+    },
+    {
+        "codigo":  "EE",
+        "codigoNumerico":  233,
+        "nombre":  "Estonia",
+        "continente":  "Europa",
+        "latitud":  59,
+        "longitud":  26
+    },
+    {
+        "codigo":  "EG",
+        "codigoNumerico":  818,
+        "nombre":  "Egipto",
+        "continente":  "África",
+        "latitud":  27,
+        "longitud":  30
+    },
+    {
+        "codigo":  "ER",
+        "codigoNumerico":  232,
+        "nombre":  "Eritrea",
+        "continente":  "África",
+        "latitud":  15,
+        "longitud":  39
+    },
+    {
+        "codigo":  "ES",
+        "codigoNumerico":  724,
+        "nombre":  "España",
+        "continente":  "Europa",
+        "latitud":  40,
+        "longitud":  -4
+    },
+    {
+        "codigo":  "ET",
+        "codigoNumerico":  231,
+        "nombre":  "Etiopía",
+        "continente":  "África",
+        "latitud":  8,
+        "longitud":  38
+    },
+    {
+        "codigo":  "FI",
+        "codigoNumerico":  246,
+        "nombre":  "Finlandia",
+        "continente":  "Europa",
+        "latitud":  64,
+        "longitud":  26
+    },
+    {
+        "codigo":  "FJ",
+        "codigoNumerico":  242,
+        "nombre":  "Fiyi",
+        "continente":  "Oceanía",
+        "latitud":  -18,
+        "longitud":  175
+    },
+    {
+        "codigo":  "FM",
+        "codigoNumerico":  583,
+        "nombre":  "Micronesia",
+        "continente":  "Oceanía",
+        "latitud":  6.91666666,
+        "longitud":  158.25
+    },
+    {
+        "codigo":  "FR",
+        "codigoNumerico":  250,
+        "nombre":  "Francia",
+        "continente":  "Europa",
+        "latitud":  46,
+        "longitud":  2
+    },
+    {
+        "codigo":  "GA",
+        "codigoNumerico":  266,
+        "nombre":  "Gabón",
+        "continente":  "África",
+        "latitud":  -1,
+        "longitud":  11.75
+    },
+    {
+        "codigo":  "GB",
+        "codigoNumerico":  826,
+        "nombre":  "Reino Unido",
+        "continente":  "Europa",
+        "latitud":  54,
+        "longitud":  -2
+    },
+    {
+        "codigo":  "GD",
+        "codigoNumerico":  308,
+        "nombre":  "Grenada",
+        "continente":  "América",
+        "latitud":  12.11666666,
+        "longitud":  -61.66666666
+    },
+    {
+        "codigo":  "GE",
+        "codigoNumerico":  268,
+        "nombre":  "Georgia",
+        "continente":  "Asia",
+        "latitud":  42,
+        "longitud":  43.5
+    },
+    {
+        "codigo":  "GH",
+        "codigoNumerico":  288,
+        "nombre":  "Ghana",
+        "continente":  "África",
+        "latitud":  8,
+        "longitud":  -2
+    },
+    {
+        "codigo":  "GM",
+        "codigoNumerico":  270,
+        "nombre":  "Gambia",
+        "continente":  "África",
+        "latitud":  13.46666666,
+        "longitud":  -16.56666666
+    },
+    {
+        "codigo":  "GN",
+        "codigoNumerico":  324,
+        "nombre":  "Guinea",
+        "continente":  "África",
+        "latitud":  11,
+        "longitud":  -10
+    },
+    {
+        "codigo":  "GQ",
+        "codigoNumerico":  226,
+        "nombre":  "Guinea Ecuatorial",
+        "continente":  "África",
+        "latitud":  2,
+        "longitud":  10
+    },
+    {
+        "codigo":  "GR",
+        "codigoNumerico":  300,
+        "nombre":  "Grecia",
+        "continente":  "Europa",
+        "latitud":  39,
+        "longitud":  22
+    },
+    {
+        "codigo":  "GT",
+        "codigoNumerico":  320,
+        "nombre":  "Guatemala",
+        "continente":  "América",
+        "latitud":  15.5,
+        "longitud":  -90.25
+    },
+    {
+        "codigo":  "GW",
+        "codigoNumerico":  624,
+        "nombre":  "Guinea-Bisáu",
+        "continente":  "África",
+        "latitud":  12,
+        "longitud":  -15
+    },
+    {
+        "codigo":  "GY",
+        "codigoNumerico":  328,
+        "nombre":  "Guyana",
+        "continente":  "América",
+        "latitud":  5,
+        "longitud":  -59
+    },
+    {
+        "codigo":  "HN",
+        "codigoNumerico":  340,
+        "nombre":  "Honduras",
+        "continente":  "América",
+        "latitud":  15,
+        "longitud":  -86.5
+    },
+    {
+        "codigo":  "HR",
+        "codigoNumerico":  191,
+        "nombre":  "Croacia",
+        "continente":  "Europa",
+        "latitud":  45.16666666,
+        "longitud":  15.5
+    },
+    {
+        "codigo":  "HT",
+        "codigoNumerico":  332,
+        "nombre":  "Haití",
+        "continente":  "América",
+        "latitud":  19,
+        "longitud":  -72.41666666
+    },
+    {
+        "codigo":  "HU",
+        "codigoNumerico":  348,
+        "nombre":  "Hungría",
+        "continente":  "Europa",
+        "latitud":  47,
+        "longitud":  20
+    },
+    {
+        "codigo":  "ID",
+        "codigoNumerico":  360,
+        "nombre":  "Indonesia",
+        "continente":  "Asia",
+        "latitud":  -5,
+        "longitud":  120
+    },
+    {
+        "codigo":  "IE",
+        "codigoNumerico":  372,
+        "nombre":  "Irlanda",
+        "continente":  "Europa",
+        "latitud":  53,
+        "longitud":  -8
+    },
+    {
+        "codigo":  "IL",
+        "codigoNumerico":  376,
+        "nombre":  "Israel",
+        "continente":  "Asia",
+        "latitud":  31.47,
+        "longitud":  35.13
+    },
+    {
+        "codigo":  "IN",
+        "codigoNumerico":  356,
+        "nombre":  "India",
+        "continente":  "Asia",
+        "latitud":  20,
+        "longitud":  77
+    },
+    {
+        "codigo":  "IQ",
+        "codigoNumerico":  368,
+        "nombre":  "Irak",
+        "continente":  "Asia",
+        "latitud":  33,
+        "longitud":  44
+    },
+    {
+        "codigo":  "IR",
+        "codigoNumerico":  364,
+        "nombre":  "Iran",
+        "continente":  "Asia",
+        "latitud":  32,
+        "longitud":  53
+    },
+    {
+        "codigo":  "IS",
+        "codigoNumerico":  352,
+        "nombre":  "Islandia",
+        "continente":  "Europa",
+        "latitud":  65,
+        "longitud":  -18
+    },
+    {
+        "codigo":  "IT",
+        "codigoNumerico":  380,
+        "nombre":  "Italia",
+        "continente":  "Europa",
+        "latitud":  42.83333333,
+        "longitud":  12.83333333
+    },
+    {
+        "codigo":  "JM",
+        "codigoNumerico":  388,
+        "nombre":  "Jamaica",
+        "continente":  "América",
+        "latitud":  18.25,
+        "longitud":  -77.5
+    },
+    {
+        "codigo":  "JO",
+        "codigoNumerico":  400,
+        "nombre":  "Jordania",
+        "continente":  "Asia",
+        "latitud":  31,
+        "longitud":  36
+    },
+    {
+        "codigo":  "JP",
+        "codigoNumerico":  392,
+        "nombre":  "Japón",
+        "continente":  "Asia",
+        "latitud":  36,
+        "longitud":  138
+    },
+    {
+        "codigo":  "KE",
+        "codigoNumerico":  404,
+        "nombre":  "Kenia",
+        "continente":  "África",
+        "latitud":  1,
+        "longitud":  38
+    },
+    {
+        "codigo":  "KG",
+        "codigoNumerico":  417,
+        "nombre":  "Kirguizistán",
+        "continente":  "Asia",
+        "latitud":  41,
+        "longitud":  75
+    },
+    {
+        "codigo":  "KH",
+        "codigoNumerico":  116,
+        "nombre":  "Camboya",
+        "continente":  "Asia",
+        "latitud":  13,
+        "longitud":  105
+    },
+    {
+        "codigo":  "KI",
+        "codigoNumerico":  296,
+        "nombre":  "Kiribati",
+        "continente":  "Oceanía",
+        "latitud":  1.41666666,
+        "longitud":  173
+    },
+    {
+        "codigo":  "KM",
+        "codigoNumerico":  174,
+        "nombre":  "Comoras",
+        "continente":  "África",
+        "latitud":  -12.16666666,
+        "longitud":  44.25
+    },
+    {
+        "codigo":  "KN",
+        "codigoNumerico":  659,
+        "nombre":  "San Cristóbal y Nieves",
+        "continente":  "América",
+        "latitud":  17.33333333,
+        "longitud":  -62.75
+    },
+    {
+        "codigo":  "KP",
+        "codigoNumerico":  408,
+        "nombre":  "Corea del Norte",
+        "continente":  "Asia",
+        "latitud":  40,
+        "longitud":  127
+    },
+    {
+        "codigo":  "KR",
+        "codigoNumerico":  410,
+        "nombre":  "Corea del Sur",
+        "continente":  "Asia",
+        "latitud":  37,
+        "longitud":  127.5
+    },
+    {
+        "codigo":  "KW",
+        "codigoNumerico":  414,
+        "nombre":  "Kuwait",
+        "continente":  "Asia",
+        "latitud":  29.5,
+        "longitud":  45.75
+    },
+    {
+        "codigo":  "KZ",
+        "codigoNumerico":  398,
+        "nombre":  "Kazajistán",
+        "continente":  "Asia",
+        "latitud":  48,
+        "longitud":  68
+    },
+    {
+        "codigo":  "LA",
+        "codigoNumerico":  418,
+        "nombre":  "Laos",
+        "continente":  "Asia",
+        "latitud":  18,
+        "longitud":  105
+    },
+    {
+        "codigo":  "LB",
+        "codigoNumerico":  422,
+        "nombre":  "Líbano",
+        "continente":  "Asia",
+        "latitud":  33.83333333,
+        "longitud":  35.83333333
+    },
+    {
+        "codigo":  "LC",
+        "codigoNumerico":  662,
+        "nombre":  "Santa Lucía",
+        "continente":  "América",
+        "latitud":  13.88333333,
+        "longitud":  -60.96666666
+    },
+    {
+        "codigo":  "LI",
+        "codigoNumerico":  438,
+        "nombre":  "Liechtenstein",
+        "continente":  "Europa",
+        "latitud":  47.26666666,
+        "longitud":  9.53333333
+    },
+    {
+        "codigo":  "LK",
+        "codigoNumerico":  144,
+        "nombre":  "Sri Lanka",
+        "continente":  "Asia",
+        "latitud":  7,
+        "longitud":  81
+    },
+    {
+        "codigo":  "LR",
+        "codigoNumerico":  430,
+        "nombre":  "Liberia",
+        "continente":  "África",
+        "latitud":  6.5,
+        "longitud":  -9.5
+    },
+    {
+        "codigo":  "LS",
+        "codigoNumerico":  426,
+        "nombre":  "Lesotho",
+        "continente":  "África",
+        "latitud":  -29.5,
+        "longitud":  28.5
+    },
+    {
+        "codigo":  "LT",
+        "codigoNumerico":  440,
+        "nombre":  "Lituania",
+        "continente":  "Europa",
+        "latitud":  56,
+        "longitud":  24
+    },
+    {
+        "codigo":  "LU",
+        "codigoNumerico":  442,
+        "nombre":  "Luxemburgo",
+        "continente":  "Europa",
+        "latitud":  49.75,
+        "longitud":  6.16666666
+    },
+    {
+        "codigo":  "LV",
+        "codigoNumerico":  428,
+        "nombre":  "Letonia",
+        "continente":  "Europa",
+        "latitud":  57,
+        "longitud":  25
+    },
+    {
+        "codigo":  "LY",
+        "codigoNumerico":  434,
+        "nombre":  "Libia",
+        "continente":  "África",
+        "latitud":  25,
+        "longitud":  17
+    },
+    {
+        "codigo":  "MA",
+        "codigoNumerico":  504,
+        "nombre":  "Marruecos",
+        "continente":  "África",
+        "latitud":  32,
+        "longitud":  -5
+    },
+    {
+        "codigo":  "MC",
+        "codigoNumerico":  492,
+        "nombre":  "Mónaco",
+        "continente":  "Europa",
+        "latitud":  43.73333333,
+        "longitud":  7.4
+    },
+    {
+        "codigo":  "MD",
+        "codigoNumerico":  498,
+        "nombre":  "Moldavia",
+        "continente":  "Europa",
+        "latitud":  47,
+        "longitud":  29
+    },
+    {
+        "codigo":  "ME",
+        "codigoNumerico":  499,
+        "nombre":  "Montenegro",
+        "continente":  "Europa",
+        "latitud":  42.5,
+        "longitud":  19.3
+    },
+    {
+        "codigo":  "MG",
+        "codigoNumerico":  450,
+        "nombre":  "Madagascar",
+        "continente":  "África",
+        "latitud":  -20,
+        "longitud":  47
+    },
+    {
+        "codigo":  "MH",
+        "codigoNumerico":  584,
+        "nombre":  "Islas Marshall",
+        "continente":  "Oceanía",
+        "latitud":  9,
+        "longitud":  168
+    },
+    {
+        "codigo":  "MK",
+        "codigoNumerico":  807,
+        "nombre":  "Macedonia del Norte",
+        "continente":  "Europa",
+        "latitud":  41.83333333,
+        "longitud":  22
+    },
+    {
+        "codigo":  "ML",
+        "codigoNumerico":  466,
+        "nombre":  "Mali",
+        "continente":  "África",
+        "latitud":  17,
+        "longitud":  -4
+    },
+    {
+        "codigo":  "MM",
+        "codigoNumerico":  104,
+        "nombre":  "Myanmar",
+        "continente":  "Asia",
+        "latitud":  22,
+        "longitud":  98
+    },
+    {
+        "codigo":  "MN",
+        "codigoNumerico":  496,
+        "nombre":  "Mongolia",
+        "continente":  "Asia",
+        "latitud":  46,
+        "longitud":  105
+    },
+    {
+        "codigo":  "MR",
+        "codigoNumerico":  478,
+        "nombre":  "Mauritania",
+        "continente":  "África",
+        "latitud":  20,
+        "longitud":  -12
+    },
+    {
+        "codigo":  "MT",
+        "codigoNumerico":  470,
+        "nombre":  "Malta",
+        "continente":  "Europa",
+        "latitud":  35.83333333,
+        "longitud":  14.58333333
+    },
+    {
+        "codigo":  "MU",
+        "codigoNumerico":  480,
+        "nombre":  "Mauricio",
+        "continente":  "África",
+        "latitud":  -20.28333333,
+        "longitud":  57.55
+    },
+    {
+        "codigo":  "MV",
+        "codigoNumerico":  462,
+        "nombre":  "Maldivas",
+        "continente":  "Asia",
+        "latitud":  3.25,
+        "longitud":  73
+    },
+    {
+        "codigo":  "MW",
+        "codigoNumerico":  454,
+        "nombre":  "Malawi",
+        "continente":  "África",
+        "latitud":  -13.5,
+        "longitud":  34
+    },
+    {
+        "codigo":  "MX",
+        "codigoNumerico":  484,
+        "nombre":  "México",
+        "continente":  "América",
+        "latitud":  23,
+        "longitud":  -102
+    },
+    {
+        "codigo":  "MY",
+        "codigoNumerico":  458,
+        "nombre":  "Malasia",
+        "continente":  "Asia",
+        "latitud":  2.5,
+        "longitud":  112.5
+    },
+    {
+        "codigo":  "MZ",
+        "codigoNumerico":  508,
+        "nombre":  "Mozambique",
+        "continente":  "África",
+        "latitud":  -18.25,
+        "longitud":  35
+    },
+    {
+        "codigo":  "NA",
+        "codigoNumerico":  516,
+        "nombre":  "Namibia",
+        "continente":  "África",
+        "latitud":  -22,
+        "longitud":  17
+    },
+    {
+        "codigo":  "NE",
+        "codigoNumerico":  562,
+        "nombre":  "Níger",
+        "continente":  "África",
+        "latitud":  16,
+        "longitud":  8
+    },
+    {
+        "codigo":  "NG",
+        "codigoNumerico":  566,
+        "nombre":  "Nigeria",
+        "continente":  "África",
+        "latitud":  10,
+        "longitud":  8
+    },
+    {
+        "codigo":  "NI",
+        "codigoNumerico":  558,
+        "nombre":  "Nicaragua",
+        "continente":  "América",
+        "latitud":  13,
+        "longitud":  -85
+    },
+    {
+        "codigo":  "NL",
+        "codigoNumerico":  528,
+        "nombre":  "Países Bajos",
+        "continente":  "Europa",
+        "latitud":  52.5,
+        "longitud":  5.75
+    },
+    {
+        "codigo":  "NO",
+        "codigoNumerico":  578,
+        "nombre":  "Noruega",
+        "continente":  "Europa",
+        "latitud":  62,
+        "longitud":  10
+    },
+    {
+        "codigo":  "NP",
+        "codigoNumerico":  524,
+        "nombre":  "Nepal",
+        "continente":  "Asia",
+        "latitud":  28,
+        "longitud":  84
+    },
+    {
+        "codigo":  "NR",
+        "codigoNumerico":  520,
+        "nombre":  "Nauru",
+        "continente":  "Oceanía",
+        "latitud":  -0.53333333,
+        "longitud":  166.91666666
+    },
+    {
+        "codigo":  "NZ",
+        "codigoNumerico":  554,
+        "nombre":  "Nueva Zelanda",
+        "continente":  "Oceanía",
+        "latitud":  -41,
+        "longitud":  174
+    },
+    {
+        "codigo":  "OM",
+        "codigoNumerico":  512,
+        "nombre":  "Omán",
+        "continente":  "Asia",
+        "latitud":  21,
+        "longitud":  57
+    },
+    {
+        "codigo":  "PA",
+        "codigoNumerico":  591,
+        "nombre":  "Panamá",
+        "continente":  "América",
+        "latitud":  9,
+        "longitud":  -80
+    },
+    {
+        "codigo":  "PE",
+        "codigoNumerico":  604,
+        "nombre":  "Perú",
+        "continente":  "América",
+        "latitud":  -10,
+        "longitud":  -76
+    },
+    {
+        "codigo":  "PG",
+        "codigoNumerico":  598,
+        "nombre":  "Papúa Nueva Guinea",
+        "continente":  "Oceanía",
+        "latitud":  -6,
+        "longitud":  147
+    },
+    {
+        "codigo":  "PH",
+        "codigoNumerico":  608,
+        "nombre":  "Filipinas",
+        "continente":  "Asia",
+        "latitud":  13,
+        "longitud":  122
+    },
+    {
+        "codigo":  "PK",
+        "codigoNumerico":  586,
+        "nombre":  "Pakistán",
+        "continente":  "Asia",
+        "latitud":  30,
+        "longitud":  70
+    },
+    {
+        "codigo":  "PL",
+        "codigoNumerico":  616,
+        "nombre":  "Polonia",
+        "continente":  "Europa",
+        "latitud":  52,
+        "longitud":  20
+    },
+    {
+        "codigo":  "PS",
+        "codigoNumerico":  275,
+        "nombre":  "Palestina",
+        "continente":  "Asia",
+        "latitud":  31.9,
+        "longitud":  35.2
+    },
+    {
+        "codigo":  "PT",
+        "codigoNumerico":  620,
+        "nombre":  "Portugal",
+        "continente":  "Europa",
+        "latitud":  39.5,
+        "longitud":  -8
+    },
+    {
+        "codigo":  "PW",
+        "codigoNumerico":  585,
+        "nombre":  "Palau",
+        "continente":  "Oceanía",
+        "latitud":  7.5,
+        "longitud":  134.5
+    },
+    {
+        "codigo":  "PY",
+        "codigoNumerico":  600,
+        "nombre":  "Paraguay",
+        "continente":  "América",
+        "latitud":  -23,
+        "longitud":  -58
+    },
+    {
+        "codigo":  "QA",
+        "codigoNumerico":  634,
+        "nombre":  "Catar",
+        "continente":  "Asia",
+        "latitud":  25.5,
+        "longitud":  51.25
+    },
+    {
+        "codigo":  "RO",
+        "codigoNumerico":  642,
+        "nombre":  "Rumania",
+        "continente":  "Europa",
+        "latitud":  46,
+        "longitud":  25
+    },
+    {
+        "codigo":  "RS",
+        "codigoNumerico":  688,
+        "nombre":  "Serbia",
+        "continente":  "Europa",
+        "latitud":  44,
+        "longitud":  21
+    },
+    {
+        "codigo":  "RU",
+        "codigoNumerico":  643,
+        "nombre":  "Rusia",
+        "continente":  "Europa",
+        "latitud":  60,
+        "longitud":  100
+    },
+    {
+        "codigo":  "RW",
+        "codigoNumerico":  646,
+        "nombre":  "Ruanda",
+        "continente":  "África",
+        "latitud":  -2,
+        "longitud":  30
+    },
+    {
+        "codigo":  "SA",
+        "codigoNumerico":  682,
+        "nombre":  "Arabia Saudí",
+        "continente":  "Asia",
+        "latitud":  25,
+        "longitud":  45
+    },
+    {
+        "codigo":  "SB",
+        "codigoNumerico":  90,
+        "nombre":  "Islas Salomón",
+        "continente":  "Oceanía",
+        "latitud":  -8,
+        "longitud":  159
+    },
+    {
+        "codigo":  "SC",
+        "codigoNumerico":  690,
+        "nombre":  "Seychelles",
+        "continente":  "África",
+        "latitud":  -4.58333333,
+        "longitud":  55.66666666
+    },
+    {
+        "codigo":  "SD",
+        "codigoNumerico":  729,
+        "nombre":  "Sudán",
+        "continente":  "África",
+        "latitud":  15,
+        "longitud":  30
+    },
+    {
+        "codigo":  "SE",
+        "codigoNumerico":  752,
+        "nombre":  "Suecia",
+        "continente":  "Europa",
+        "latitud":  62,
+        "longitud":  15
+    },
+    {
+        "codigo":  "SG",
+        "codigoNumerico":  702,
+        "nombre":  "Singapur",
+        "continente":  "Asia",
+        "latitud":  1.36666666,
+        "longitud":  103.8
+    },
+    {
+        "codigo":  "SI",
+        "codigoNumerico":  705,
+        "nombre":  "Eslovenia",
+        "continente":  "Europa",
+        "latitud":  46.11666666,
+        "longitud":  14.81666666
+    },
+    {
+        "codigo":  "SK",
+        "codigoNumerico":  703,
+        "nombre":  "Eslovaquia",
+        "continente":  "Europa",
+        "latitud":  48.66666666,
+        "longitud":  19.5
+    },
+    {
+        "codigo":  "SL",
+        "codigoNumerico":  694,
+        "nombre":  "Sierra Leone",
+        "continente":  "África",
+        "latitud":  8.5,
+        "longitud":  -11.5
+    },
+    {
+        "codigo":  "SM",
+        "codigoNumerico":  674,
+        "nombre":  "San Marino",
+        "continente":  "Europa",
+        "latitud":  43.76666666,
+        "longitud":  12.41666666
+    },
+    {
+        "codigo":  "SN",
+        "codigoNumerico":  686,
+        "nombre":  "Senegal",
+        "continente":  "África",
+        "latitud":  14,
+        "longitud":  -14
+    },
+    {
+        "codigo":  "SO",
+        "codigoNumerico":  706,
+        "nombre":  "Somalia",
+        "continente":  "África",
+        "latitud":  10,
+        "longitud":  49
+    },
+    {
+        "codigo":  "SR",
+        "codigoNumerico":  740,
+        "nombre":  "Surinam",
+        "continente":  "América",
+        "latitud":  4,
+        "longitud":  -56
+    },
+    {
+        "codigo":  "SS",
+        "codigoNumerico":  728,
+        "nombre":  "Sudán del Sur",
+        "continente":  "África",
+        "latitud":  7,
+        "longitud":  30
+    },
+    {
+        "codigo":  "ST",
+        "codigoNumerico":  678,
+        "nombre":  "Santo Tomé y Príncipe",
+        "continente":  "África",
+        "latitud":  1,
+        "longitud":  7
+    },
+    {
+        "codigo":  "SV",
+        "codigoNumerico":  222,
+        "nombre":  "El Salvador",
+        "continente":  "América",
+        "latitud":  13.83333333,
+        "longitud":  -88.91666666
+    },
+    {
+        "codigo":  "SY",
+        "codigoNumerico":  760,
+        "nombre":  "Siria",
+        "continente":  "Asia",
+        "latitud":  35,
+        "longitud":  38
+    },
+    {
+        "codigo":  "SZ",
+        "codigoNumerico":  748,
+        "nombre":  "Esuatini",
+        "continente":  "África",
+        "latitud":  -26.5,
+        "longitud":  31.5
+    },
+    {
+        "codigo":  "TD",
+        "codigoNumerico":  148,
+        "nombre":  "Chad",
+        "continente":  "África",
+        "latitud":  15,
+        "longitud":  19
+    },
+    {
+        "codigo":  "TG",
+        "codigoNumerico":  768,
+        "nombre":  "Togo",
+        "continente":  "África",
+        "latitud":  8,
+        "longitud":  1.16666666
+    },
+    {
+        "codigo":  "TH",
+        "codigoNumerico":  764,
+        "nombre":  "Tailandia",
+        "continente":  "Asia",
+        "latitud":  15,
+        "longitud":  100
+    },
+    {
+        "codigo":  "TJ",
+        "codigoNumerico":  762,
+        "nombre":  "Tayikistán",
+        "continente":  "Asia",
+        "latitud":  39,
+        "longitud":  71
+    },
+    {
+        "codigo":  "TL",
+        "codigoNumerico":  626,
+        "nombre":  "Timor Oriental",
+        "continente":  "Asia",
+        "latitud":  -8.83333333,
+        "longitud":  125.91666666
+    },
+    {
+        "codigo":  "TM",
+        "codigoNumerico":  795,
+        "nombre":  "Turkmenistán",
+        "continente":  "Asia",
+        "latitud":  40,
+        "longitud":  60
+    },
+    {
+        "codigo":  "TN",
+        "codigoNumerico":  788,
+        "nombre":  "Túnez",
+        "continente":  "África",
+        "latitud":  34,
+        "longitud":  9
+    },
+    {
+        "codigo":  "TO",
+        "codigoNumerico":  776,
+        "nombre":  "Tonga",
+        "continente":  "Oceanía",
+        "latitud":  -20,
+        "longitud":  -175
+    },
+    {
+        "codigo":  "TR",
+        "codigoNumerico":  792,
+        "nombre":  "Turquía",
+        "continente":  "Asia",
+        "latitud":  39,
+        "longitud":  35
+    },
+    {
+        "codigo":  "TT",
+        "codigoNumerico":  780,
+        "nombre":  "Trinidad y Tobago",
+        "continente":  "América",
+        "latitud":  11,
+        "longitud":  -61
+    },
+    {
+        "codigo":  "TV",
+        "codigoNumerico":  798,
+        "nombre":  "Tuvalu",
+        "continente":  "Oceanía",
+        "latitud":  -8,
+        "longitud":  178
+    },
+    {
+        "codigo":  "TZ",
+        "codigoNumerico":  834,
+        "nombre":  "Tanzania",
+        "continente":  "África",
+        "latitud":  -6,
+        "longitud":  35
+    },
+    {
+        "codigo":  "UA",
+        "codigoNumerico":  804,
+        "nombre":  "Ucrania",
+        "continente":  "Europa",
+        "latitud":  49,
+        "longitud":  32
+    },
+    {
+        "codigo":  "UG",
+        "codigoNumerico":  800,
+        "nombre":  "Uganda",
+        "continente":  "África",
+        "latitud":  1,
+        "longitud":  32
+    },
+    {
+        "codigo":  "US",
+        "codigoNumerico":  840,
+        "nombre":  "Estados Unidos",
+        "continente":  "América",
+        "latitud":  38,
+        "longitud":  -97
+    },
+    {
+        "codigo":  "UY",
+        "codigoNumerico":  858,
+        "nombre":  "Uruguay",
+        "continente":  "América",
+        "latitud":  -33,
+        "longitud":  -56
+    },
+    {
+        "codigo":  "UZ",
+        "codigoNumerico":  860,
+        "nombre":  "Uzbekistán",
+        "continente":  "Asia",
+        "latitud":  41,
+        "longitud":  64
+    },
+    {
+        "codigo":  "VA",
+        "codigoNumerico":  336,
+        "nombre":  "Ciudad del Vaticano",
+        "continente":  "Europa",
+        "latitud":  41.9,
+        "longitud":  12.45
+    },
+    {
+        "codigo":  "VC",
+        "codigoNumerico":  670,
+        "nombre":  "San Vicente y Granadinas",
+        "continente":  "América",
+        "latitud":  13.25,
+        "longitud":  -61.2
+    },
+    {
+        "codigo":  "VE",
+        "codigoNumerico":  862,
+        "nombre":  "Venezuela",
+        "continente":  "América",
+        "latitud":  8,
+        "longitud":  -66
+    },
+    {
+        "codigo":  "VN",
+        "codigoNumerico":  704,
+        "nombre":  "Vietnam",
+        "continente":  "Asia",
+        "latitud":  16.16666666,
+        "longitud":  107.83333333
+    },
+    {
+        "codigo":  "VU",
+        "codigoNumerico":  548,
+        "nombre":  "Vanuatu",
+        "continente":  "Oceanía",
+        "latitud":  -16,
+        "longitud":  167
+    },
+    {
+        "codigo":  "WS",
+        "codigoNumerico":  882,
+        "nombre":  "Samoa",
+        "continente":  "Oceanía",
+        "latitud":  -13.58333333,
+        "longitud":  -172.33333333
+    },
+    {
+        "codigo":  "YE",
+        "codigoNumerico":  887,
+        "nombre":  "Yemen",
+        "continente":  "Asia",
+        "latitud":  15,
+        "longitud":  48
+    },
+    {
+        "codigo":  "ZA",
+        "codigoNumerico":  710,
+        "nombre":  "Sudáfrica",
+        "continente":  "África",
+        "latitud":  -29,
+        "longitud":  24
+    },
+    {
+        "codigo":  "ZM",
+        "codigoNumerico":  894,
+        "nombre":  "Zambia",
+        "continente":  "África",
+        "latitud":  -15,
+        "longitud":  30
+    },
+    {
+        "codigo":  "ZW",
+        "codigoNumerico":  716,
+        "nombre":  "Zimbabue",
+        "continente":  "África",
+        "latitud":  -20,
+        "longitud":  30
+    }
+]

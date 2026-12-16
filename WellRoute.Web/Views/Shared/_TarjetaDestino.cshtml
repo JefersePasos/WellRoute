@@ -1,26 +1,49 @@
 @model WellRoute.Web.Models.TarjetaDestinoViewModel
 
-<div class="collage-item">
-    <a class="collage-link" asp-controller="Destinos" asp-action="Detalle" asp-route-id="@Model.Destino.DestinoID"
-       title="@Model.Destino.Nombre, @Model.Destino.Pais">
-        <img src="@Model.Destino.ImagenUrl" alt="@Model.Destino.Nombre" loading="lazy" referrerpolicy="no-referrer" />
-        <span class="collage-nombre">
-            @Model.Destino.Nombre
-            <span class="collage-pais">@Model.Destino.Pais</span>
-        </span>
+@{
+    var destino = Model.Destino;
+    var claseFondo = destino.Categoria switch
+    {
+        "Playa" => "ph-playa",
+        "Aventura" => "ph-aventura",
+        "Gastronomía" => "ph-gastronomia",
+        _ => "ph-cultura"
+    };
+}
+
+<article class="card ccard">
+    <a class="ccard-link"
+       asp-controller="Destinos" asp-action="Detalle" asp-route-id="@destino.DestinoID"
+       aria-label="Ver @destino.Nombre, @destino.Pais">
+        <div class="ph @claseFondo">
+            @if (!string.IsNullOrWhiteSpace(destino.ImagenUrl))
+            {
+                <img src="@destino.ImagenUrl" alt="" loading="lazy" referrerpolicy="no-referrer" />
+            }
+            <span class="chip tag"><span class="dot"></span>@destino.Categoria</span>
+        </div>
+        <div class="info">
+            <h3 class="serif">@destino.Nombre</h3>
+            <span class="cap">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                @destino.Pais
+            </span>
+        </div>
     </a>
 
     @if (Model.MostrarFavorito)
     {
-        <form asp-controller="Favoritos" asp-action="Alternar" method="post" class="collage-favorito">
-            <input type="hidden" name="destinoId" value="@Model.Destino.DestinoID" />
+        <form asp-controller="Favoritos" asp-action="Alternar" method="post" class="save-form">
+            <input type="hidden" name="destinoId" value="@destino.DestinoID" />
             <input type="hidden" name="agregar" value="@((!Model.EsFavorito).ToString().ToLowerInvariant())" />
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
-            <button type="submit" class="btn-favorito @(Model.EsFavorito ? "activo" : "")"
+            <button type="submit"
+                    class="save @(Model.EsFavorito ? "on" : "")"
+                    aria-pressed="@(Model.EsFavorito ? "true" : "false")"
                     aria-label="@(Model.EsFavorito ? "Quitar de favoritos" : "Guardar en favoritos")"
                     title="@(Model.EsFavorito ? "Quitar de favoritos" : "Guardar en favoritos")">
-                @(Model.EsFavorito ? "♥" : "♡")
+                <svg class="i" aria-hidden="true"><use href="#i-bookmark" /></svg>
             </button>
         </form>
     }
-</div>
+</article>

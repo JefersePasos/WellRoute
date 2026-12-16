@@ -8,5 +8,6 @@
 		public const string Rol = "role";
 		public const string Permiso = "permiso";
 		public const string DebeCambiarContrasena = "debe_cambiar_contrasena";
-	}
+        public const string SelloSeguridad = "sello_seguridad";
+    }
 }

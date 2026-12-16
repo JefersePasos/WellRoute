@@ -4,73 +4,93 @@
     ViewData["Title"] = "Usuarios";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Usuarios</h1>
-    <a asp-action="Crear" class="btn btn-primary">Nuevo usuario</a>
+<div class="page-head">
+    <div>
+        <h1>Usuarios</h1>
+        <p>Administra las cuentas, sus roles y su acceso a WellRoute.</p>
+    </div>
+    <a asp-action="Crear" class="btn primary">
+        <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
+        Nuevo usuario
+    </a>
 </div>
 
 @if (ViewBag.Error is string errorCarga)
 {
-    <div class="alert alert-danger" role="alert">@errorCarga</div>
+    <div class="alerta error" role="alert">
+        <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+        <span>@errorCarga</span>
+    </div>
 }
 
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Nombre</th>
-                <th>Correo</th>
-                <th>Roles</th>
-                <th>Estado</th>
-                <th>Último acceso</th>
-                <th class="text-end">Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var usuario in Model)
-            {
+<section class="card tabla-card">
+    <div class="tabla-wrap">
+        <table class="tabla">
+            <thead>
                 <tr>
-                    <td>@usuario.Nombre</td>
-                    <td>@usuario.Email</td>
-                    <td>@string.Join(", ", usuario.Roles)</td>
-                    <td>
-                        @if (usuario.Activo)
-                        {
-                            <span class="badge bg-success">Activo</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Inactivo</span>
-                        }
-                    </td>
-                    <td>@(usuario.FechaUltimoLogin?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "Nunca")</td>
-                    <td class="text-end">
-                        <a asp-action="Editar" asp-route-id="@usuario.UsuarioID"
-                           class="btn btn-sm btn-outline-primary">Editar</a>
-
-                        <form asp-action="RestablecerContrasena" asp-route-id="@usuario.UsuarioID"
-                              method="post" class="d-inline"
-                              onsubmit="return confirm('Se generará una contraseña temporal nueva para este usuario. ¿Continuar?');">
-                            <button type="submit" class="btn btn-sm btn-outline-warning">Restablecer contraseña</button>
-                        </form>
-
-                        <form asp-action="CambiarEstado" asp-route-id="@usuario.UsuarioID"
-                              method="post" class="d-inline">
-                            <input type="hidden" name="activo" value="@((!usuario.Activo).ToString().ToLowerInvariant())" />
-                            <button type="submit"
-                                    class="btn btn-sm @(usuario.Activo ? "btn-outline-danger" : "btn-outline-success")">
-                                @(usuario.Activo ? "Desactivar" : "Activar")
-                            </button>
-                        </form>
-                    </td>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Roles</th>
+                    <th>Estado</th>
+                    <th>Último acceso</th>
+                    <th class="text-end">Acciones</th>
                 </tr>
-            }
-            @if (Model.Count == 0)
-            {
-                <tr>
-                    <td colspan="6" class="text-center text-muted">No hay usuarios para mostrar.</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td><b>@usuario.Nombre</b></td>
+                        <td>@usuario.Email</td>
+                        <td>
+                            <div class="row wrap gap-2">
+                                @foreach (var rol in usuario.Roles)
+                                {
+                                    <span class="chip t-primary">@rol</span>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            @if (usuario.Activo)
+                            {
+                                <span class="chip t-teal">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="chip t-grey">Inactivo</span>
+                            }
+                        </td>
+                        <td class="muted">@(usuario.FechaUltimoLogin?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "Nunca")</td>
+                        <td>
+                            <div class="acciones">
+                                <a asp-action="Editar" asp-route-id="@usuario.UsuarioID" class="btn ghost sm">
+                                    <svg class="i" aria-hidden="true"><use href="#i-pencil" /></svg>
+                                    Editar
+                                </a>
+
+                                <form asp-action="RestablecerContrasena" asp-route-id="@usuario.UsuarioID" method="post"
+                                      onsubmit="return confirm('Se generará una contraseña temporal nueva para este usuario. ¿Continuar?');">
+                                    <button type="submit" class="btn sm soft">Restablecer contraseña</button>
+                                </form>
+
+                                <form asp-action="CambiarEstado" asp-route-id="@usuario.UsuarioID" method="post">
+                                    <input type="hidden" name="activo" value="@((!usuario.Activo).ToString().ToLowerInvariant())" />
+                                    <button type="submit" class="btn sm @(usuario.Activo ? "ghost" : "soft")">
+                                        @(usuario.Activo ? "Desactivar" : "Activar")
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center muted">No hay usuarios para mostrar.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

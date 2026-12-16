@@ -176,23 +176,33 @@ namespace WellRoute.Arquitecture.Auth
 
             var hashAnterior = usuario.PasswordHash;
             var saltAnterior = usuario.PasswordSalt;
-            var (hashNuevo, saltNuevo) = _hasher.Hashear(solicitud.ContrasenaNueva);
+            var selloAnterior = usuario.SelloSeguridad;
 
-            // Guarda el cambio solo si la cuenta sigue en el estado verificado.
+            var (hashNuevo, saltNuevo) =
+                _hasher.Hashear(solicitud.ContrasenaNueva);
+
+            var selloNuevo = Guid.NewGuid().ToString();
+
+            // Guarda solo si la cuenta sigue en el estado que verificamos.
             var filas = await _context.Usuarios
-                .Where(u => u.UsuarioID == usuarioId &&
+                .Where(u =>
+                    u.UsuarioID == usuarioId &&
                     u.Activo &&
                     u.DebeCambiarContrasena &&
+                    u.SelloSeguridad == selloAnterior &&
                     u.PasswordHash == hashAnterior &&
                     u.PasswordSalt == saltAnterior &&
-                    (u.FechaBloqueoHasta == null || u.FechaBloqueoHasta <= ahora))
+                    (u.FechaBloqueoHasta == null ||
+                     u.FechaBloqueoHasta <= ahora))
                 .ExecuteUpdateAsync(cambios => cambios
                     .SetProperty(u => u.PasswordHash, hashNuevo)
                     .SetProperty(u => u.PasswordSalt, saltNuevo)
+                    .SetProperty(u => u.SelloSeguridad, selloNuevo)
                     .SetProperty(u => u.DebeCambiarContrasena, false)
                     .SetProperty(u => u.IntentosFallidos, 0)
                     .SetProperty(u => u.FechaBloqueoHasta, (DateTime?)null)
-                    .SetProperty(u => u.FechaActualizacion, (DateTime?)ahora), ct);
+                    .SetProperty(u => u.FechaActualizacion, (DateTime?)ahora),
+                    ct);
 
             if (filas != 1)
                 return EstadoCambioContrasena.CambioNoPendiente;

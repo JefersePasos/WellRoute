@@ -1,7 +1,87 @@
 ﻿@{
     ViewData["Title"] = "Mi cuenta";
+
+    var nombre = User.Identity?.Name ?? "Usuario";
+    var correo = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+    var roles = User.FindAll(System.Security.Claims.ClaimTypes.Role).Select(r => r.Value).ToList();
+    var iniciales = string.Concat(
+        nombre.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+              .Take(2)
+              .Select(p => char.ToUpperInvariant(p[0])));
 }
 
-<h1>Mi cuenta</h1>
-<p>Sesión iniciada como <strong>@(User.Identity?.Name)</strong>.</p>
-<p>Ya puedes acceder a las páginas que requieren inicio de sesión.</p>
+<div class="page-head">
+    <div>
+        <h1>Mi cuenta</h1>
+        <p>Revisa tus datos y administra tu sesión.</p>
+    </div>
+</div>
+
+<div class="cuenta-grid">
+    <section class="card sec">
+        <div class="perfil-id">
+            <span class="avatar-xl" aria-hidden="true">@iniciales</span>
+            <div>
+                <h2 class="serif" style="font-size:26px">@nombre</h2>
+                <span class="muted">@(correo ?? "Sin correo registrado")</span>
+            </div>
+        </div>
+
+        <dl class="facts">
+            <div>
+                <dt>Nombre</dt>
+                <dd>@nombre</dd>
+            </div>
+            <div>
+                <dt>Correo electrónico</dt>
+                <dd>@(correo ?? "No disponible")</dd>
+            </div>
+            <div>
+                <dt>Roles</dt>
+                <dd class="row wrap gap-2">
+                    @if (roles.Count == 0)
+                    {
+                        <span class="muted">Sin roles asignados</span>
+                    }
+                    @foreach (var rol in roles)
+                    {
+                        <span class="chip t-primary">@rol</span>
+                    }
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="card sec" aria-labelledby="titulo-seguridad">
+        <h2 id="titulo-seguridad" style="font-size:20px">Accesos rápidos</h2>
+
+        <div class="accion-fila">
+            <div>
+                <b>Mis favoritos</b>
+                <small>Destinos que guardaste</small>
+            </div>
+            <a asp-controller="Favoritos" asp-action="Index" class="btn ghost sm">
+                Abrir
+                <svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+        </div>
+
+        <div class="accion-fila">
+            <div>
+                <b>Cambiar contraseña</b>
+                <small>Próximamente</small>
+            </div>
+            <button type="button" class="btn ghost sm" disabled>Cambiar</button>
+        </div>
+
+        <div class="accion-fila">
+            <div>
+                <b>Cerrar sesión</b>
+                <small>Saldrás de esta cuenta en este navegador</small>
+            </div>
+            <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" asp-antiforgery="true" class="m-0">
+                <button type="submit" class="btn danger sm">Cerrar sesión</button>
+            </form>
+        </div>
+    </section>
+</div>

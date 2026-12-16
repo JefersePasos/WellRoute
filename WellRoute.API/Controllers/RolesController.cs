@@ -2,14 +2,16 @@ using Microsoft.AspNetCore.Mvc;
 using WellRoute.API.Authorization;
 using WellRoute.Arquitecture.Roles;
 using WellRoute.Models.Dtos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WellRoute.API.Controllers
 {
-	// La gestión de roles es del panel administrativo, por eso pide admin.access.
-	[ApiController]
-	[Route("api/[controller]")]
-	[RequierePermiso(RolesSistema.PermisoAdmin)]
-	public class RolesController : ControllerBase
+    // La gestión de roles es del panel administrativo, por eso pide admin.access.
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize(Roles = RolesSistema.Administrador)]
+    [RequierePermiso(RolesSistema.PermisoAdmin)]
+    public class RolesController : ControllerBase
 	{
 		private readonly IRolService _roles;
 

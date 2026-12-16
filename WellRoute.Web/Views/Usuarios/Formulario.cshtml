@@ -5,65 +5,80 @@
     ViewData["Title"] = esEdicion ? "Editar usuario" : "Nuevo usuario";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <h1 class="mb-3">@ViewData["Title"]</h1>
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="Index">Usuarios</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@ViewData["Title"]</b>
+    </nav>
 
-        @if (!esEdicion)
-        {
-            <p class="text-muted">
-                Al guardar se genera una contraseña temporal. El usuario deberá cambiarla en su primer inicio de sesión.
-            </p>
-        }
-
-        <form asp-action="@(esEdicion ? "Editar" : "Crear")" asp-route-id="@Model.UsuarioID" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-
-            <div class="mb-3">
-                <label asp-for="Nombre" class="form-label"></label>
-                <input asp-for="Nombre" class="form-control" autocomplete="off" />
-                <span asp-validation-for="Nombre" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" type="email" class="form-control" autocomplete="off" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="Telefono" class="form-label"></label>
-                <input asp-for="Telefono" class="form-control" autocomplete="off" />
-                <span asp-validation-for="Telefono" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Roles</label>
-                @foreach (var rol in Model.RolesDisponibles)
-                {
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="RolIds"
-                               value="@rol.RolID" id="rol-@rol.RolID"
-                               checked="@Model.RolIds.Contains(rol.RolID)" />
-                        <label class="form-check-label" for="rol-@rol.RolID">
-                            @rol.Nombre
-                            @if (!string.IsNullOrWhiteSpace(rol.Descripcion))
-                            {
-                                <span class="text-muted">- @rol.Descripcion</span>
-                            }
-                        </label>
-                    </div>
-                }
-                @if (Model.RolesDisponibles.Count == 0)
-                {
-                    <div class="text-muted">No hay roles activos disponibles.</div>
-                }
-            </div>
-
-            <button type="submit" class="btn btn-primary">Guardar</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-        </form>
+    <div class="page-head">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            @if (!esEdicion)
+            {
+                <p>Al guardar se genera una contraseña temporal. El usuario deberá cambiarla en su primer inicio de sesión.</p>
+            }
+        </div>
     </div>
+
+    <section class="card sec">
+        <form asp-action="@(esEdicion ? "Editar" : "Crear")" asp-route-id="@Model.UsuarioID" method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label asp-for="Nombre"></label>
+                    <span class="inp"><input asp-for="Nombre" autocomplete="off" /></span>
+                    <span asp-validation-for="Nombre" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <span class="inp">
+                        <svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>
+                        <input asp-for="Email" type="email" autocomplete="off" />
+                    </span>
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+
+                <div class="field completo">
+                    <label asp-for="Telefono"></label>
+                    <span class="inp"><input asp-for="Telefono" autocomplete="off" /></span>
+                    <span asp-validation-for="Telefono" class="field-error"></span>
+                </div>
+
+                <div class="field completo">
+                    <span class="field-titulo">Roles</span>
+                    <div class="check-list">
+                        @foreach (var rol in Model.RolesDisponibles)
+                        {
+                            <label class="check-item" for="rol-@rol.RolID">
+                                <input type="checkbox" name="RolIds" value="@rol.RolID" id="rol-@rol.RolID"
+                                       checked="@Model.RolIds.Contains(rol.RolID)" />
+                                <span>
+                                    <b>@rol.Nombre</b>
+                                    @if (!string.IsNullOrWhiteSpace(rol.Descripcion))
+                                    {
+                                        <small>@rol.Descripcion</small>
+                                    }
+                                </span>
+                            </label>
+                        }
+                        @if (Model.RolesDisponibles.Count == 0)
+                        {
+                            <span class="muted">No hay roles activos disponibles.</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-acciones">
+                <a asp-action="Index" class="btn ghost">Cancelar</a>
+                <button type="submit" class="btn primary">Guardar</button>
+            </div>
+        </form>
+    </section>
 </div>
 
 @section Scripts {

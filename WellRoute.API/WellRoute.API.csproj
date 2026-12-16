@@ -23,4 +23,11 @@
     <ProjectReference Include="..\WellRoute.Models\WellRoute.Models.csproj" />
   </ItemGroup>
 
+	<ItemGroup>
+		<Content Update="Data\paises.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+
 </Project>

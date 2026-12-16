@@ -1,0 +1,232 @@
+@model WellRoute.Web.Models.PresupuestoPaginaViewModel
+
+@{
+    ViewData["Title"] = "Mi presupuesto";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    Func<decimal, string, string> dinero = (v, moneda) => v.ToString("#,0.00", es) + " " + moneda;
+    var p = Model.Actual;
+}
+
+<div class="page-head">
+    <div>
+        <span class="eyebrow-ej" style="color:var(--teal-ink)">Plan de viaje</span>
+        <h1>Mi presupuesto</h1>
+        <p>Entiende cuánto cuesta tu viaje, qué ya has pagado y si te queda margen antes de reservar.</p>
+    </div>
+    <a asp-action="CrearViaje" class="btn primary">
+        <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
+        Nuevo viaje
+    </a>
+</div>
+
+@if (ViewBag.Error is string errorCarga)
+{
+    <div class="alerta error" role="alert">
+        <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+        <span>@errorCarga</span>
+    </div>
+}
+
+@if (Model.Viajes.Count == 0)
+{
+    if (ViewBag.Error is null)
+    {
+        <section class="empty">
+            <p>Todavía no tienes ningún viaje. Crea uno para empezar a llevar tus gastos.</p>
+            <a asp-action="CrearViaje" class="btn primary sm mt-3">Crear mi primer viaje</a>
+        </section>
+    }
+}
+else if (p is not null)
+{
+    var ok = p.Restante >= 0;
+    var fechas = p.FechaInicio is not null && p.FechaFin is not null
+        ? $"{p.FechaInicio.Value.ToString("d MMM yyyy", es)} – {p.FechaFin.Value.ToString("d MMM yyyy", es)}"
+        : p.FechaInicio is not null ? $"Desde {p.FechaInicio.Value.ToString("d MMM yyyy", es)}" : null;
+
+    <div class="row wrap gap-2" style="justify-content:space-between;margin-bottom:16px">
+        <div class="row wrap gap-2">
+            @foreach (var v in Model.Viajes)
+            {
+                <a asp-action="Index" asp-route-id="@v.ViajeID"
+                   class="chip @(v.ViajeID == p.ViajeID ? "t-primary" : "t-grey")">@v.Nombre</a>
+            }
+        </div>
+        <div class="row wrap gap-2">
+            <a asp-action="EditarViaje" asp-route-id="@p.ViajeID" class="btn ghost sm">
+                <svg class="i" aria-hidden="true"><use href="#i-pencil" /></svg>
+                Editar viaje
+            </a>
+            <form asp-action="EliminarViaje" asp-route-id="@p.ViajeID" method="post"
+                  onsubmit="return confirm('¿Eliminar este viaje y todos sus gastos?');">
+                <button type="submit" class="btn ghost sm">Eliminar viaje</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row wrap gap-2" style="margin-bottom:16px">
+        <span class="chip t-grey">@p.Nombre</span>
+        @if (!string.IsNullOrEmpty(p.DestinoNombre))
+        {
+            <a asp-controller="Destinos" asp-action="Detalle" asp-route-id="@p.DestinoID" class="chip t-grey">@p.DestinoNombre</a>
+        }
+        @if (fechas is not null)
+        {
+            <span class="chip t-grey">@fechas</span>
+        }
+        <span class="chip t-grey">@p.Personas @(p.Personas == 1 ? "persona" : "personas")</span>
+        <span class="chip t-grey">@p.Moneda</span>
+    </div>
+
+    @if (!p.ConversionCompleta)
+    {
+        <div class="alerta info" role="status">
+            <svg class="i" aria-hidden="true"><use href="#i-info" /></svg>
+            <span>No se pudo consultar el tipo de cambio. Los gastos en otra moneda no están sumados en los totales por ahora.</span>
+        </div>
+    }
+
+    <div class="kpis">
+        <div class="card kpi" style="background:var(--primary-soft)">
+            <span class="kpi-t" style="color:var(--primary)">Presupuesto máximo</span>
+            <b>@dinero(p.PresupuestoMaximo, p.Moneda)</b>
+            <small>Límite orientativo para @p.Personas @(p.Personas == 1 ? "persona" : "personas")</small>
+        </div>
+        <div class="card kpi" style="background:var(--violet-soft)">
+            <span class="kpi-t" style="color:var(--violet-ink)">Coste total previsto</span>
+            <b>@dinero(p.Total, p.Moneda)</b>
+            <small>Reservas, estimaciones y gastos</small>
+        </div>
+        <div class="card kpi" style="background:var(--sun-soft)">
+            <span class="kpi-t" style="color:var(--sun-ink)">Ya pagado</span>
+            <b>@dinero(p.Pagado, p.Moneda)</b>
+            <small>Pagos completos y depósitos</small>
+        </div>
+        <div class="card kpi @(ok ? "ok" : "bad")">
+            <span class="kpi-t">Dinero disponible</span>
+            <b>@(ok ? "" : "−")@dinero(Math.Abs(p.Restante), p.Moneda)</b>
+            <small>@(ok ? "Margen restante" : "Por encima del límite")</small>
+        </div>
+    </div>
+
+    <div class="bmain">
+        <section class="card tabla-card">
+            <div class="row" style="padding:20px 24px 8px;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+                <div>
+                    <h2 class="serif" style="font-size:22px">Lista de gastos</h2>
+                    <small class="muted">@p.Gastos.Count @(p.Gastos.Count == 1 ? "gasto" : "gastos") · @dinero(p.Total, p.Moneda) total previsto</small>
+                </div>
+                <a asp-action="CrearGasto" asp-route-viajeId="@p.ViajeID" class="btn soft sm">
+                    <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
+                    Agregar gasto
+                </a>
+            </div>
+            <div class="tabla-wrap">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Categoría</th>
+                            <th class="text-end">Coste</th>
+                            <th>Estado</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var g in p.Gastos)
+                        {
+                            var claseEstado = g.Estado switch
+                            {
+                                "Pagado" => "t-teal",
+                                "Reservado" => "t-primary",
+                                _ => "t-sun"
+                            };
+
+                            <tr>
+                                <td>
+                                    <b>@g.Concepto</b>
+                                    @if (!string.IsNullOrWhiteSpace(g.Detalle))
+                                    {
+                                        <div class="muted" style="font-size:13px">@g.Detalle</div>
+                                    }
+                                </td>
+                                <td><span class="chip t-primary">@g.Categoria</span></td>
+                                <td class="text-end">
+                                    <b>@dinero(g.Monto, g.Moneda)</b>
+                                    @if (g.Moneda != p.Moneda)
+                                    {
+                                        <div class="muted" style="font-size:13px">
+                                            @(g.MontoConvertido is decimal convertido ? "≈ " + dinero(convertido, p.Moneda) : "Sin conversión")
+                                        </div>
+                                    }
+                                    @if (g.Estado == "Reservado" && g.Deposito is decimal deposito)
+                                    {
+                                        <div class="muted" style="font-size:13px">Depósito @dinero(deposito, g.Moneda)</div>
+                                    }
+                                </td>
+                                <td><span class="chip @claseEstado">@g.Estado</span></td>
+                                <td>
+                                    <div class="acciones">
+                                        <a asp-action="EditarGasto" asp-route-viajeId="@p.ViajeID" asp-route-gastoId="@g.GastoID" class="btn ghost sm">
+                                            <svg class="i" aria-hidden="true"><use href="#i-pencil" /></svg>
+                                            Editar
+                                        </a>
+                                        <form asp-action="EliminarGasto" method="post"
+                                              onsubmit="return confirm('¿Eliminar este gasto?');">
+                                            <input type="hidden" name="viajeId" value="@p.ViajeID" />
+                                            <input type="hidden" name="gastoId" value="@g.GastoID" />
+                                            <button type="submit" class="btn ghost sm">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                        @if (p.Gastos.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center muted">Todavía no hay gastos. Agrega el primero.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="side">
+            <section class="card sec">
+                <h2 style="font-size:20px">Distribución del coste</h2>
+                @foreach (var c in p.Distribucion)
+                {
+                    <div class="cat-fila">
+                        <div class="row" style="justify-content:space-between">
+                            <span>@c.Categoria</span>
+                            <b>@c.Porcentaje.ToString("0", es) %</b>
+                        </div>
+                        <div class="track"><i style="width:@c.Porcentaje.ToString("0.0", inv)%"></i></div>
+                    </div>
+                }
+            </section>
+
+            <section class="card sec">
+                <h2 style="font-size:20px">Más herramientas</h2>
+                <p class="muted" style="font-size:13px;margin-bottom:12px">Próximamente, con enlaces a proveedores.</p>
+                <div class="stack" style="gap:10px">
+                    <div class="tool">
+                        <span class="ib t-primary"><svg class="i"><use href="#i-plane" /></svg></span>
+                        <span class="tx"><b>Buscar vuelos</b><small>@(fechas ?? p.Nombre)</small></span>
+                    </div>
+                    <div class="tool">
+                        <span class="ib t-violet"><svg class="i"><use href="#i-bed" /></svg></span>
+                        <span class="tx"><b>Buscar alojamiento</b><small>@(p.DestinoNombre ?? p.Nombre) · @p.Personas @(p.Personas == 1 ? "persona" : "personas")</small></span>
+                    </div>
+                    <div class="tool">
+                        <span class="ib t-coral"><svg class="i"><use href="#i-ticket" /></svg></span>
+                        <span class="tx"><b>Buscar entradas</b><small>Atracciones y actividades</small></span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+    </div>
+}

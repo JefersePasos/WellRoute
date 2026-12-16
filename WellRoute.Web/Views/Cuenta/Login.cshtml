@@ -4,36 +4,99 @@
     ViewData["Title"] = "Iniciar sesión";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <h1 class="mb-3">Iniciar sesión</h1>
+<section class="login">
+    <aside class="brand" aria-hidden="false">
+        <span class="orb o1"></span>
+        <span class="orb o2"></span>
+        <span class="orb o3"></span>
 
-        @if (TempData["MensajeCuenta"] is string mensaje)
-        {
-            <div class="alert alert-info" role="status">@mensaje</div>
-        }
-
-        <form asp-controller="Cuenta" asp-action="Login" method="post" asp-antiforgery="true">
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label">Correo electrónico</label>
-                <input asp-for="Email" type="email" class="form-control" autocomplete="username" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+        <div class="brand-in">
+            <span class="eyebrow">WellRoute</span>
+            <h1 class="serif">Cada destino,<br />en un solo lugar.<br /><span>Tu próximo viaje empieza aquí.</span></h1>
+            <p>Descubre qué ver, cuándo ir y qué noticias hay sobre cada destino. Guarda tus favoritos y vuelve a ellos cuando quieras.</p>
+            <div class="feat">
+                <span><svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>Destinos</span>
+                <span><svg class="i" aria-hidden="true"><use href="#i-bookmark" /></svg>Favoritos</span>
+                <span><svg class="i" aria-hidden="true"><use href="#i-globe" /></svg>Noticias</span>
             </div>
+        </div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label">Contraseña</label>
-                <input asp-for="Password" type="password" class="form-control"
-                       autocomplete="current-password" />
-                <span asp-validation-for="Password" class="text-danger"></span>
+        <div class="pcs">
+            <div class="pc pc1">
+                <div class="ph ph-playa"></div>
+                <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>Cancún</span>
             </div>
+            <div class="pc pc2">
+                <div class="ph ph-cultura"></div>
+                <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>París</span>
+            </div>
+            <div class="pc pc3">
+                <div class="ph ph-gastronomia"></div>
+                <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>Roma</span>
+            </div>
+        </div>
+    </aside>
 
-            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
-        </form>
-    </div>
-</div>
+    <section class="formside">
+        <div class="form-box">
+            <h2 class="serif">Qué bueno<br />verte de nuevo.</h2>
+            <p class="muted">Inicia sesión para guardar tus favoritos y administrar los destinos.</p>
+
+            @if (TempData["MensajeCuenta"] is string mensaje)
+            {
+                <div class="alerta info" role="status">@mensaje</div>
+            }
+
+            <form asp-controller="Cuenta" asp-action="Login" method="post" asp-antiforgery="true" class="form-stack">
+                <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+
+                <div class="field">
+                    <label asp-for="Email">Correo electrónico</label>
+                    <span class="inp">
+                        <svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>
+                        <input asp-for="Email" type="email" placeholder="tu@ejemplo.com" autocomplete="username" />
+                    </span>
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Password">Contraseña</label>
+                    <span class="inp">
+                        <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                        <input asp-for="Password" type="password" autocomplete="current-password" />
+                        <button type="button" class="lnk" id="mostrar-clave" aria-pressed="false">Mostrar</button>
+                    </span>
+                    <span asp-validation-for="Password" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn primary block grande">
+                    Iniciar sesión
+                    <svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+            </form>
+
+            <a asp-controller="Home" asp-action="Index" class="volver">
+                Explorar destinos sin cuenta
+                <svg class="i" aria-hidden="true" style="width:16px;height:16px"><use href="#i-arrow" /></svg>
+            </a>
+        </div>
+    </section>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var boton = document.getElementById('mostrar-clave');
+            var campo = document.querySelector('input[name="Password"]');
+            if (!boton || !campo) return;
+
+            boton.addEventListener('click', function () {
+                var mostrar = campo.type === 'password';
+                campo.type = mostrar ? 'text' : 'password';
+                boton.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+                boton.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+            });
+        })();
+    </script>
 }

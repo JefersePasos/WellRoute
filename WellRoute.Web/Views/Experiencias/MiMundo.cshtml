@@ -1,0 +1,271 @@
+﻿@model WellRoute.Web.Models.MiMundoViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Mi mundo";
+    var mundo = Model.Mundo;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/lib/leaflet/leaflet.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mi-mundo.css"
+          asp-append-version="true" />
+}
+
+<div class="page-head">
+    <div>
+        <h1>Mi mundo</h1>
+        <p>Marca los países que has visitado y sigue tu recorrido.</p>
+    </div>
+</div>
+
+@if (mundo is null)
+{
+    <div class="alerta error" role="alert">
+        @(Model.Error ?? "No se pudo cargar tu recorrido.")
+    </div>
+
+    <a asp-action="MiMundo" class="btn primary">
+        Intentar nuevamente
+    </a>
+}
+else
+{
+    var visitados = mundo.Paises
+        .Where(p => p.Visitado)
+        .OrderBy(p => p.Nombre)
+        .ToList();
+
+    <div class="mm-grid">
+        <div class="mm-principal">
+            <section class="card sec">
+                <h2>Un mundo por recorrer</h2>
+
+                <p class="muted">
+                    Selecciona un país en el mapa o en la lista.
+                    Luego marca o retira su visita.
+                </p>
+
+                <div class="mm-leyenda">
+                    <span>
+                        <i class="mm-color mm-visitado"></i>
+                        Visitado
+                    </span>
+
+                    <span>
+                        <i class="mm-color mm-pendiente"></i>
+                        Sin marcar
+                    </span>
+                </div>
+
+                <button id="mm-ver-mundo"
+                        type="button"
+                        class="btn ghost sm">
+                    Ver mundo completo
+                </button>
+
+                <div id="mapa-mundo"
+                     class="mm-mapa"
+                     role="region"
+                     aria-label="Mapa mundial de países visitados"
+                     data-mapa-url="@Url.Content("~/data/mapa-mundo.json")">
+                </div>
+
+                <p id="mm-estado" class="muted" role="status">
+                    Cargando mapa…
+                </p>
+
+                <noscript>
+                    <p>
+                        Activa JavaScript para utilizar el mapa.
+                        Puedes registrar tus visitas con el formulario inferior.
+                    </p>
+                </noscript>
+
+                <p class="mm-fuentes">
+                    Geografía:
+                    <a href="https://www.naturalearthdata.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">Natural Earth</a>
+                    y
+                    <a href="https://github.com/topojson/world-atlas"
+                       target="_blank"
+                       rel="noopener noreferrer">world-atlas</a>.
+                    Catálogo:
+                    <a href="https://github.com/mledoze/countries"
+                       target="_blank"
+                       rel="noopener noreferrer">mledoze/countries</a>,
+                    ODbL.
+                    <a href="~/data/paises-catalogo.json" download>
+                        Descargar catálogo geográfico
+                    </a>.
+                    <a href="~/data/LICENSE-countries.txt">
+                        Licencia del catálogo
+                    </a>.
+                </p>
+            </section>
+
+            <section class="card sec">
+                <h2>Registrar una visita</h2>
+
+                <p class="muted">
+                    La lista incluye los 195 países del catálogo.
+                    También permite seleccionar los países pequeños.
+                </p>
+
+                <form id="mm-formulario"
+                      asp-controller="Experiencias"
+                      asp-action="GuardarPais"
+                      method="post"
+                      asp-antiforgery="true">
+
+                    <label for="mm-pais">País</label>
+
+                    <select id="mm-pais"
+                            name="codigoPais"
+                            class="mm-selector"
+                            required>
+                        <option value="">Selecciona un país</option>
+
+                        @foreach (var pais in mundo.Paises)
+                        {
+                            <option value="@pais.Codigo">
+                                @pais.Nombre
+                                @(pais.Visitado ? "— Visitado" : "")
+                            </option>
+                        }
+                    </select>
+
+                    <p id="mm-seleccion"
+                       class="muted"
+                       role="status">
+                        Selecciona un país.
+                    </p>
+
+                    <div class="mm-acciones">
+                        <button id="mm-marcar"
+                                type="submit"
+                                name="visitado"
+                                value="true"
+                                class="btn primary">
+                            Marcar visitado
+                        </button>
+
+                        <button id="mm-quitar"
+                                type="submit"
+                                name="visitado"
+                                value="false"
+                                class="btn ghost">
+                            Quitar visita
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <aside class="mm-lateral">
+            <section class="card sec">
+                <h2>Tu recorrido</h2>
+
+                <p class="mm-contador">
+                    <strong>@mundo.Visitados</strong>
+                    de @mundo.TotalPaises
+                </p>
+
+                <p>países visitados</p>
+
+                <progress value="@mundo.Visitados"
+                          max="@mundo.TotalPaises"
+                          aria-label="Progreso total">
+                </progress>
+
+                <p>
+                    Has recorrido
+                    <strong>
+                        @mundo.Porcentaje.ToString("0.0", es) %
+                    </strong>
+                    del catálogo.
+                </p>
+            </section>
+
+            <section class="card sec">
+                <h2>Por continente</h2>
+
+                @foreach (var continente in mundo.Continentes)
+                {
+                    <div class="mm-continente">
+                        <div class="mm-fila">
+                            <strong>@continente.Nombre</strong>
+
+                            <span>
+                                @continente.Visitados / @continente.Total
+                            </span>
+                        </div>
+
+                        <progress value="@continente.Visitados"
+                                  max="@continente.Total"
+                                  aria-label="Progreso en @continente.Nombre">
+                        </progress>
+
+                        <small>
+                            @continente.Porcentaje.ToString("0.0", es) %
+                        </small>
+                    </div>
+                }
+            </section>
+
+            <section class="card sec">
+                <h2>Países visitados</h2>
+
+                @if (visitados.Count == 0)
+                {
+                    <p class="muted">
+                        Todavía no has registrado visitas.
+                    </p>
+                }
+                else
+                {
+                    <ul class="mm-lista">
+                        @foreach (var pais in visitados)
+                        {
+                            <li>
+                                <div>
+                                    <strong>@pais.Nombre</strong>
+                                    <small>@pais.Continente</small>
+                                </div>
+
+                                <button type="button"
+                                        class="btn ghost sm"
+                                        data-mm-pais="@pais.Codigo">
+                                    Ver
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+        </aside>
+    </div>
+
+    <script id="mimundo-datos" type="application/json">
+        @Html.Raw(JsonSerializer.Serialize(
+            mundo,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web)))
+    </script>
+}
+
+@section Scripts {
+    <script src="~/lib/leaflet/leaflet.js"
+            asp-append-version="true"></script>
+
+    <script src="~/lib/topojson/topojson-client.min.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/mi-mundo.js"
+            asp-append-version="true"></script>
+}

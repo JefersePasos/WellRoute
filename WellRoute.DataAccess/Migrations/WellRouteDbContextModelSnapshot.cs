@@ -155,6 +155,59 @@ namespace WellRoute.DataAccess.Migrations
                     b.ToTable("Favoritos", (string)null);
                 });
 
+            modelBuilder.Entity("WellRoute.Models.Entities.Gasto", b =>
+                {
+                    b.Property<int>("GastoID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GastoID"));
+
+                    b.Property<string>("Categoria")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Concepto")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal?>("Deposito")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Detalle")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ViajeID")
+                        .HasColumnType("int");
+
+                    b.HasKey("GastoID");
+
+                    b.HasIndex("ViajeID");
+
+                    b.ToTable("Gastos", (string)null);
+                });
+
             modelBuilder.Entity("WellRoute.Models.Entities.Historial_Acceso", b =>
                 {
                     b.Property<int>("HistorialAccesoID")
@@ -195,6 +248,26 @@ namespace WellRoute.DataAccess.Migrations
                     b.HasIndex("UsuarioID");
 
                     b.ToTable("Historial_Accesos", (string)null);
+                });
+
+            modelBuilder.Entity("WellRoute.Models.Entities.PaisVisitado", b =>
+                {
+                    b.Property<int>("UsuarioID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodigoPais")
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(2)");
+
+                    b.Property<DateTime>("FechaRegistroUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.HasKey("UsuarioID", "CodigoPais");
+
+                    b.ToTable("PaisesVisitados", (string)null);
                 });
 
             modelBuilder.Entity("WellRoute.Models.Entities.Permiso", b =>
@@ -543,6 +616,13 @@ namespace WellRoute.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("SelloSeguridad")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("CONVERT(nvarchar(36), NEWID())");
+
                     b.Property<string>("Telefono")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -576,6 +656,58 @@ namespace WellRoute.DataAccess.Migrations
                     b.ToTable("UsuarioRoles");
                 });
 
+            modelBuilder.Entity("WellRoute.Models.Entities.Viaje", b =>
+                {
+                    b.Property<int>("ViajeID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ViajeID"));
+
+                    b.Property<int?>("DestinoID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<DateOnly?>("FechaFin")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("FechaInicio")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("Personas")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<decimal>("PresupuestoMaximo")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("UsuarioID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ViajeID");
+
+                    b.HasIndex("DestinoID");
+
+                    b.HasIndex("UsuarioID");
+
+                    b.ToTable("Viajes", (string)null);
+                });
+
             modelBuilder.Entity("WellRoute.Models.Entities.Bitacora", b =>
                 {
                     b.HasOne("WellRoute.Models.Entities.Usuario", "Usuario")
@@ -605,12 +737,34 @@ namespace WellRoute.DataAccess.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("WellRoute.Models.Entities.Gasto", b =>
+                {
+                    b.HasOne("WellRoute.Models.Entities.Viaje", "Viaje")
+                        .WithMany("Gastos")
+                        .HasForeignKey("ViajeID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Viaje");
+                });
+
             modelBuilder.Entity("WellRoute.Models.Entities.Historial_Acceso", b =>
                 {
                     b.HasOne("WellRoute.Models.Entities.Usuario", "Usuario")
                         .WithMany()
                         .HasForeignKey("UsuarioID")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("WellRoute.Models.Entities.PaisVisitado", b =>
+                {
+                    b.HasOne("WellRoute.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Usuario");
                 });
@@ -653,6 +807,24 @@ namespace WellRoute.DataAccess.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("WellRoute.Models.Entities.Viaje", b =>
+                {
+                    b.HasOne("WellRoute.Models.Entities.Destino", "Destino")
+                        .WithMany()
+                        .HasForeignKey("DestinoID")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("WellRoute.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Destino");
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("WellRoute.Models.Entities.Permiso", b =>
                 {
                     b.Navigation("RolPermisos");
@@ -668,6 +840,11 @@ namespace WellRoute.DataAccess.Migrations
             modelBuilder.Entity("WellRoute.Models.Entities.Usuario", b =>
                 {
                     b.Navigation("UsuarioRoles");
+                });
+
+            modelBuilder.Entity("WellRoute.Models.Entities.Viaje", b =>
+                {
+                    b.Navigation("Gastos");
                 });
 #pragma warning restore 612, 618
         }
