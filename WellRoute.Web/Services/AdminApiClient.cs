@@ -96,6 +96,35 @@ public sealed class AdminApiClient(HttpClient http)
     public Task<RespuestaApi<bool>> QuitarFavoritoAsync(string token, int destinoId, CancellationToken ct) =>
         EnviarAsync<bool>(HttpMethod.Delete, $"api/favoritos/{destinoId}", token, null, ct);
 
+    // ---------- Viajes y presupuesto ----------
+    public Task<RespuestaApi<List<ViajeListaDto>>> ListarViajesAsync(string token, CancellationToken ct) =>
+        EnviarAsync<List<ViajeListaDto>>(HttpMethod.Get, "api/viajes", token, null, ct);
+
+    public Task<RespuestaApi<PresupuestoDto>> ObtenerPresupuestoAsync(string token, int viajeId, CancellationToken ct) =>
+        EnviarAsync<PresupuestoDto>(HttpMethod.Get, $"api/viajes/{viajeId}", token, null, ct);
+
+    public Task<RespuestaApi<ViajeListaDto>> CrearViajeAsync(
+        string token, GuardarViajeRequest solicitud, CancellationToken ct) =>
+        EnviarAsync<ViajeListaDto>(HttpMethod.Post, "api/viajes", token, solicitud, ct);
+
+    public Task<RespuestaApi<ViajeListaDto>> ActualizarViajeAsync(
+        string token, int viajeId, GuardarViajeRequest solicitud, CancellationToken ct) =>
+        EnviarAsync<ViajeListaDto>(HttpMethod.Put, $"api/viajes/{viajeId}", token, solicitud, ct);
+
+    public Task<RespuestaApi<bool>> EliminarViajeAsync(string token, int viajeId, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Delete, $"api/viajes/{viajeId}", token, null, ct);
+
+    public Task<RespuestaApi<bool>> AgregarGastoAsync(
+        string token, int viajeId, GuardarGastoRequest solicitud, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Post, $"api/viajes/{viajeId}/gastos", token, solicitud, ct);
+
+    public Task<RespuestaApi<bool>> ActualizarGastoAsync(
+        string token, int viajeId, int gastoId, GuardarGastoRequest solicitud, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Put, $"api/viajes/{viajeId}/gastos/{gastoId}", token, solicitud, ct);
+
+    public Task<RespuestaApi<bool>> EliminarGastoAsync(string token, int viajeId, int gastoId, CancellationToken ct) =>
+        EnviarAsync<bool>(HttpMethod.Delete, $"api/viajes/{viajeId}/gastos/{gastoId}", token, null, ct);
+
     // ---------- Roles ----------
     public Task<RespuestaApi<List<RolListaDto>>> ListarRolesAsync(string token, CancellationToken ct) =>
         EnviarAsync<List<RolListaDto>>(HttpMethod.Get, "api/roles", token, null, ct);

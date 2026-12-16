@@ -17,5 +17,5 @@ public sealed class ExperienciasController : Controller
         View(DatosDemo.Bucket(categoria, estado));
 
     [HttpGet]
-    public IActionResult Presupuesto() => View(DatosDemo.Presupuesto);
+    public IActionResult Presupuesto() => RedirectToAction("Index", "Presupuesto");
 }

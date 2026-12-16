@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Net.Http.Headers;
 using Microsoft.Extensions.Options;
 using WellRoute.Arquitecture.Paises;
+using WellRoute.Arquitecture.Presupuestos;
 using WellRoute.API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -70,6 +71,16 @@ builder.Services.AddHttpClient<ILugaresService, LugaresService>(cliente =>
 });
 
 builder.Services.AddScoped<IFichaExternaService, FichaExternaService>();
+
+// Tipos de cambio (Frankfurter, gratis y sin llave) y presupuesto de viajes.
+builder.Services.AddHttpClient<ITasasCambioService, FrankfurterClient>(cliente =>
+{
+	cliente.BaseAddress = new Uri("https://api.frankfurter.dev/");
+	cliente.Timeout = TimeSpan.FromSeconds(8);
+	cliente.DefaultRequestHeaders.UserAgent.ParseAdd(userAgentExterno);
+});
+
+builder.Services.AddScoped<IPresupuestoService, PresupuestoService>();
 
 // Historial de accesos y bitácora (issue #7)
 builder.Services.AddHttpContextAccessor();

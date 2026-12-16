@@ -31,7 +31,7 @@
                 {
                     <a asp-controller="Experiencias" asp-action="MiMundo">Mi mundo</a>
                     <a asp-controller="Experiencias" asp-action="BucketList">Bucket list</a>
-                    <a asp-controller="Experiencias" asp-action="Presupuesto">Mi presupuesto</a>
+                    <a asp-controller="Presupuesto" asp-action="Index">Mi presupuesto</a>
                 }
                 @if (User.IsInRole("Administrador") || User.IsInRole("Editor"))
                 {

@@ -8,6 +8,7 @@ namespace WellRoute.Arquitecture.Auditoria
 		public const string Usuarios = "Usuarios";
 		public const string Destinos = "Destinos";
 		public const string Favoritos = "Favoritos";
+		public const string Presupuesto = "Presupuesto";
 	}
 
 	public static class AccionesBitacora

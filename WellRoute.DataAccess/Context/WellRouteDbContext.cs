@@ -21,6 +21,8 @@ namespace WellRoute.DataAccess.Context
         public DbSet<Bitacora> Bitacoras { get; set; }
         public DbSet<Destino> Destinos { get; set; }
         public DbSet<Favorito> Favoritos { get; set; }
+        public DbSet<Viaje> Viajes { get; set; }
+        public DbSet<Gasto> Gastos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -292,6 +294,89 @@ namespace WellRoute.DataAccess.Context
                     .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasIndex(e => e.DestinoID);
+            });
+
+            // ==================== CONFIGURACIÓN VIAJE ====================
+            modelBuilder.Entity<Viaje>(entity =>
+            {
+                entity.ToTable("Viajes");
+
+                entity.HasKey(e => e.ViajeID);
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(150);
+
+                entity.Property(e => e.Moneda)
+                    .IsRequired()
+                    .HasMaxLength(3);
+
+                entity.Property(e => e.PresupuestoMaximo)
+                    .HasColumnType("decimal(18,2)");
+
+                entity.Property(e => e.Personas)
+                    .HasDefaultValue(1);
+
+                entity.Property(e => e.FechaCreacion)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                // Si se borra el usuario, sus viajes y gastos ya no tienen sentido
+                entity.HasOne(e => e.Usuario)
+                    .WithMany()
+                    .HasForeignKey(e => e.UsuarioID)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                // Si se borra el destino, el viaje se queda sin enlace pero no se pierde
+                entity.HasOne(e => e.Destino)
+                    .WithMany()
+                    .HasForeignKey(e => e.DestinoID)
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasIndex(e => e.UsuarioID);
+            });
+
+            // ==================== CONFIGURACIÓN GASTO ====================
+            modelBuilder.Entity<Gasto>(entity =>
+            {
+                entity.ToTable("Gastos");
+
+                entity.HasKey(e => e.GastoID);
+
+                entity.Property(e => e.Concepto)
+                    .IsRequired()
+                    .HasMaxLength(150);
+
+                entity.Property(e => e.Detalle)
+                    .HasMaxLength(300);
+
+                entity.Property(e => e.Categoria)
+                    .IsRequired()
+                    .HasMaxLength(30);
+
+                entity.Property(e => e.Monto)
+                    .HasColumnType("decimal(18,2)");
+
+                entity.Property(e => e.Deposito)
+                    .HasColumnType("decimal(18,2)");
+
+                entity.Property(e => e.Moneda)
+                    .IsRequired()
+                    .HasMaxLength(3);
+
+                // Se guarda el nombre (Pagado, Reservado, Estimado) para que sea legible en SQL
+                entity.Property(e => e.Estado)
+                    .IsRequired()
+                    .HasMaxLength(20);
+
+                entity.Property(e => e.FechaCreacion)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                entity.HasOne(e => e.Viaje)
+                    .WithMany(v => v.Gastos)
+                    .HasForeignKey(e => e.ViajeID)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(e => e.ViajeID);
             });
 
             // ==================== SEED DATA: PERMISOS ====================

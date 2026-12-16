@@ -1,0 +1,113 @@
+@model WellRoute.Web.Models.ViajeFormViewModel
+@using WellRoute.Models.Dtos
+
+@{
+    var esEdicion = Model.ViajeID.HasValue;
+    ViewData["Title"] = esEdicion ? "Editar viaje" : "Nuevo viaje";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<div class="pagina-estrecha">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+        <a asp-action="Index" asp-route-id="@Model.ViajeID">Mi presupuesto</a>
+        <svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-right" /></svg>
+        <b>@ViewData["Title"]</b>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p>Define el viaje, la moneda en la que quieres ver los totales y tu límite de gasto.</p>
+        </div>
+    </div>
+
+    <section class="card sec">
+        <form asp-action="@(esEdicion ? "EditarViaje" : "CrearViaje")" asp-route-id="@Model.ViajeID"
+              method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="field-error" role="alert"></div>
+
+            <div class="form-grid">
+                <div class="field completo">
+                    <label asp-for="Nombre"></label>
+                    <span class="inp">
+                        <input asp-for="Nombre" autocomplete="off" placeholder="Ej. Escapada a París" />
+                    </span>
+                    <span asp-validation-for="Nombre" class="field-error"></span>
+                </div>
+
+                <div class="field completo">
+                    <label asp-for="DestinoID"></label>
+                    <span class="inp">
+                        <select asp-for="DestinoID">
+                            <option value="">Sin destino del catálogo</option>
+                            @foreach (var destino in Model.DestinosDisponibles)
+                            {
+                                <option value="@destino.DestinoID">@destino.Nombre · @destino.Pais</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="DestinoID" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="FechaInicio">Salida (opcional)</label>
+                    <span class="inp">
+                        <input type="date" id="FechaInicio" name="FechaInicio"
+                               value="@(Model.FechaInicio?.ToString("yyyy-MM-dd", inv))" />
+                    </span>
+                    <span asp-validation-for="FechaInicio" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="FechaFin">Regreso (opcional)</label>
+                    <span class="inp">
+                        <input type="date" id="FechaFin" name="FechaFin"
+                               value="@(Model.FechaFin?.ToString("yyyy-MM-dd", inv))" />
+                    </span>
+                    <span asp-validation-for="FechaFin" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Personas"></label>
+                    <span class="inp">
+                        <input asp-for="Personas" type="number" min="1" max="50" step="1" />
+                    </span>
+                    <span asp-validation-for="Personas" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Moneda"></label>
+                    <span class="inp">
+                        <select asp-for="Moneda">
+                            @foreach (var moneda in MonedasPresupuesto.Soportadas)
+                            {
+                                <option value="@moneda">@moneda</option>
+                            }
+                        </select>
+                    </span>
+                    <span asp-validation-for="Moneda" class="field-error"></span>
+                </div>
+
+                <div class="field completo">
+                    <label for="PresupuestoMaximo">Presupuesto máximo</label>
+                    <span class="inp">
+                        <input type="number" id="PresupuestoMaximo" name="PresupuestoMaximo"
+                               min="0" step="0.01" inputmode="decimal"
+                               value="@Model.PresupuestoMaximo.ToString("0.00", inv)" />
+                    </span>
+                    <span class="hint">En la moneda del viaje. Es solo un límite orientativo.</span>
+                    <span asp-validation-for="PresupuestoMaximo" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-acciones">
+                <a asp-action="Index" asp-route-id="@Model.ViajeID" class="btn ghost">Cancelar</a>
+                <button type="submit" class="btn primary">Guardar</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
