@@ -18,6 +18,7 @@ using Microsoft.Extensions.Options;
 using WellRoute.Arquitecture.Paises;
 using WellRoute.Arquitecture.Presupuestos;
 using WellRoute.API.Authentication;
+using WellRoute.Arquitecture.MiMundo;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -179,6 +180,19 @@ builder.Services.AddHttpClient<IPaisService, RestCountriesClient>(
                     configuracion.ApiKey.Trim());
         }
     });
+
+// Catálogo geográfico compartido, sin datos personales.
+var rutaCatalogoPaises = Path.Combine(
+    AppContext.BaseDirectory,
+    "Data",
+    "paises.json");
+
+var catalogoPaises = new CatalogoPaises(rutaCatalogoPaises);
+
+builder.Services.AddSingleton<ICatalogoPaises>(catalogoPaises);
+
+// Servicio con DbContext por solicitud.
+builder.Services.AddScoped<IMiMundoService, MiMundoService>();
 
 var app = builder.Build();
 

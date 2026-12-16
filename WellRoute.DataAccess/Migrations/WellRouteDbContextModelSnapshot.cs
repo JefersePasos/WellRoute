@@ -250,6 +250,26 @@ namespace WellRoute.DataAccess.Migrations
                     b.ToTable("Historial_Accesos", (string)null);
                 });
 
+            modelBuilder.Entity("WellRoute.Models.Entities.PaisVisitado", b =>
+                {
+                    b.Property<int>("UsuarioID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodigoPais")
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(2)");
+
+                    b.Property<DateTime>("FechaRegistroUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.HasKey("UsuarioID", "CodigoPais");
+
+                    b.ToTable("PaisesVisitados", (string)null);
+                });
+
             modelBuilder.Entity("WellRoute.Models.Entities.Permiso", b =>
                 {
                     b.Property<int>("PermisoID")
@@ -734,6 +754,17 @@ namespace WellRoute.DataAccess.Migrations
                         .WithMany()
                         .HasForeignKey("UsuarioID")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("WellRoute.Models.Entities.PaisVisitado", b =>
+                {
+                    b.HasOne("WellRoute.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Usuario");
                 });

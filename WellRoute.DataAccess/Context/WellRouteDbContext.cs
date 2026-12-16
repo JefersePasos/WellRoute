@@ -23,6 +23,7 @@ namespace WellRoute.DataAccess.Context
         public DbSet<Favorito> Favoritos { get; set; }
         public DbSet<Viaje> Viajes { get; set; }
         public DbSet<Gasto> Gastos { get; set; }
+        public DbSet<PaisVisitado> PaisesVisitados { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -377,6 +378,32 @@ namespace WellRoute.DataAccess.Context
                     .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasIndex(e => e.ViajeID);
+            });
+
+            // ==================== PAÍSES VISITADOS ====================
+            modelBuilder.Entity<PaisVisitado>(entity =>
+            {
+                entity.ToTable("PaisesVisitados");
+
+                // Impide registrar dos veces el mismo país para un usuario.
+                entity.HasKey(p => new
+                {
+                    p.UsuarioID,
+                    p.CodigoPais
+                });
+
+                entity.Property(p => p.CodigoPais)
+                    .IsRequired()
+                    .HasMaxLength(2)
+                    .IsUnicode(false);
+
+                entity.Property(p => p.FechaRegistroUtc)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                entity.HasOne(p => p.Usuario)
+                    .WithMany()
+                    .HasForeignKey(p => p.UsuarioID)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             // ==================== SEED DATA: PERMISOS ====================
