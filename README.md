@@ -35,6 +35,7 @@ La idea central es responder a la pregunta: **"Quiero ir a París, ¿y ahora qu�
 | Actividades | Tours, experiencias y cosas que hacer | GetYourGuide / Viator API |
 | Compra de entradas | Boletos a atracciones (ej. Torre Eiffel, Coliseo) | Viator API / Tiqets API |
 | Presupuesto de viaje | Conversión de moneda para estimar gastos | ExchangeRate API |
+| Noticias del destino | Noticias recientes y artículos de viaje sobre el destino | NewsData.io / The Guardian Open Platform |
 
 ## ✨ Funcionalidades principales
 
@@ -153,48 +154,42 @@ locales y muestra un aviso en la sección del país.
 
 Esta integración no requiere migraciones adicionales.
 
-### Mi mundo
+### Noticias del destino con NewsData.io y The Guardian
 
-Cada usuario puede marcar y desmarcar países visitados.
-Las visitas se guardan en SQL Server y se muestran mediante
-un mapa con Leaflet 1.9.4.
+La ficha de un destino muestra noticias recientes (NewsData.io) y
+artículos de viaje (sección *travel* de The Guardian) sobre el destino.
+Se buscan por el nombre del destino, con y sin tildes.
 
-La pantalla calcula el progreso total y por continente
-a partir de un catálogo fijo de 195 países.
-
-Antes de ejecutar:
+Cada integrante debe obtener una clave propia en
+[newsdata.io](https://newsdata.io/) y en
+[open-platform.theguardian.com](https://open-platform.theguardian.com/access/)
+y guardarlas en los secretos de usuario de la API.
+Desde la raíz del repositorio, ejecutar:
 
 ```powershell
-dotnet ef database update --project WellRoute.DataAccess --startup-project WellRoute.API
+dotnet user-secrets set "NewsData:ApiKey" "TU_CLAVE" --project WellRoute.API
+dotnet user-secrets set "Guardian:ApiKey" "TU_CLAVE" --project WellRoute.API
 ```
 
-Endpoints autenticados:
+Las claves reales deben permanecer en los secretos de usuario y no
+deben incluirse en este README ni en archivos del repositorio.
 
-- GET /api/mimundo
-- PUT /api/mimundo/paises/{codigo}
+El endpoint de WellRoute es:
 
-El cuerpo del PUT es:
-
-```json
-{
-  "visitado": true
-}
+```http
+GET /api/destinos/{id}/noticias
 ```
 
-Usar false para retirar la visita.
+Los planes gratuitos tienen cupo diario limitado, por eso las consultas
+exitosas se guardan en memoria (una hora para NewsData.io y dos horas
+para The Guardian con la configuración predeterminada). Las secciones
+`NewsData` y `Guardian` de `appsettings.json` permiten cambiar la URL,
+el tiempo de espera, la caché y la cantidad de noticias.
 
-El usuario se identifica mediante su JWT; no se recibe
-un UsuarioID desde el cliente.
+Si un proveedor falla, se muestran las noticias del otro. Si fallan los
+dos, la ficha conserva sus datos locales y muestra un aviso.
 
-Fuentes geográficas:
-- Natural Earth / world-atlas 2.0.2.
-- mledoze/countries, versión
-  f25f71e68111ea6f28144aa7dd83a56685419057, licencia ODbL.
-- Leaflet y topojson-client; licencias conservadas
-  junto a los archivos descargados.
-
-El catálogo derivado de países se distribuye bajo ODbL.
-Los datos geográficos no incluyen las visitas personales.
+Esta integración no requiere migraciones adicionales.
 
 ## 👥 Integrantes del grupo
 

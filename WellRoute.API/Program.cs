@@ -16,9 +16,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Net.Http.Headers;
 using Microsoft.Extensions.Options;
 using WellRoute.Arquitecture.Paises;
-using WellRoute.Arquitecture.Presupuestos;
-using WellRoute.API.Authentication;
-using WellRoute.Arquitecture.MiMundo;
+using WellRoute.Arquitecture.Noticias;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -181,18 +179,70 @@ builder.Services.AddHttpClient<IPaisService, RestCountriesClient>(
         }
     });
 
-// Catálogo geográfico compartido, sin datos personales.
-var rutaCatalogoPaises = Path.Combine(
-    AppContext.BaseDirectory,
-    "Data",
-    "paises.json");
+// Noticias del destino: NewsData.io y The Guardian.
+builder.Services.Configure<NewsDataOptions>(
+    builder.Configuration.GetSection(NewsDataOptions.Seccion));
 
-var catalogoPaises = new CatalogoPaises(rutaCatalogoPaises);
+builder.Services.Configure<GuardianOptions>(
+    builder.Configuration.GetSection(GuardianOptions.Seccion));
 
-builder.Services.AddSingleton<ICatalogoPaises>(catalogoPaises);
+builder.Services.AddHttpClient<NewsDataClient>(
+    (servicios, cliente) =>
+    {
+        var configuracion = servicios
+            .GetRequiredService<IOptions<NewsDataOptions>>()
+            .Value;
 
-// Servicio con DbContext por solicitud.
-builder.Services.AddScoped<IMiMundoService, MiMundoService>();
+        ConfigurarClienteNoticias(
+            cliente,
+            configuracion.BaseUrl,
+            configuracion.TimeoutSegundos,
+            "NewsData:BaseUrl");
+    });
+
+builder.Services.AddHttpClient<GuardianClient>(
+    (servicios, cliente) =>
+    {
+        var configuracion = servicios
+            .GetRequiredService<IOptions<GuardianOptions>>()
+            .Value;
+
+        ConfigurarClienteNoticias(
+            cliente,
+            configuracion.BaseUrl,
+            configuracion.TimeoutSegundos,
+            "Guardian:BaseUrl");
+    });
+
+// Cada cliente se registra como proveedor; el servicio consulta a todos.
+builder.Services.AddTransient<INoticiaProveedor>(
+    servicios => servicios.GetRequiredService<NewsDataClient>());
+
+builder.Services.AddTransient<INoticiaProveedor>(
+    servicios => servicios.GetRequiredService<GuardianClient>());
+
+builder.Services.AddScoped<INoticiaService, NoticiasService>();
+
+static void ConfigurarClienteNoticias(
+    HttpClient cliente,
+    string baseUrl,
+    int timeoutSegundos,
+    string nombreConfiguracion)
+{
+    var direccion = baseUrl.TrimEnd('/') + "/";
+
+    if (!Uri.TryCreate(direccion, UriKind.Absolute, out var url) ||
+        url.Scheme != Uri.UriSchemeHttps)
+    {
+        throw new InvalidOperationException(
+            $"{nombreConfiguracion} debe ser una dirección HTTPS válida.");
+    }
+
+    cliente.BaseAddress = url;
+    cliente.Timeout = TimeSpan.FromSeconds(Math.Clamp(timeoutSegundos, 1, 10));
+    cliente.DefaultRequestHeaders.Accept.Add(
+        new MediaTypeWithQualityHeaderValue("application/json"));
+}
 
 var app = builder.Build();
 
